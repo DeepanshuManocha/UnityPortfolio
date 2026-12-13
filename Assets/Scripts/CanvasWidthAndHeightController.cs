@@ -1,56 +1,40 @@
-using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(CanvasScaler))]
-public class CanvasWidthAndHeightController : MonoBehaviour
+public class CanvasWidthAndHeightController : UIBehaviour
 {
-    public static event Action OnResolutionChanged;
-
     private CanvasScaler _canvasScaler;
-    
-    private int _lastScreenWidth;
-    private int _lastScreenHeight;
+    private Vector2Int _lastSize;
 
-    void Start()
+    protected override void OnEnable()
     {
+        base.OnEnable();
         _canvasScaler = GetComponent<CanvasScaler>();
-        
         UpdateCanvasScaler();
-        OnResolutionChanged?.Invoke();
     }
 
-    void Update()
+    protected override void OnRectTransformDimensionsChange()
     {
-        if (Screen.width != _lastScreenWidth || Screen.height != _lastScreenHeight)
-        {
+        base.OnRectTransformDimensionsChange();
+        if (isActiveAndEnabled && (_lastSize.x != Screen.width || _lastSize.y != Screen.height))
             UpdateCanvasScaler();
-        }
     }
 
     public void UpdateCanvasScaler()
     {
-        if (_canvasScaler == null) return;
-
-        float value = CalculateMatchFloatValue();
-        _canvasScaler.matchWidthOrHeight = value;
-
-        _lastScreenWidth = Screen.width;
-        _lastScreenHeight = Screen.height;
+        if (!_canvasScaler || Screen.width <= 0 || Screen.height <= 0) return;
+        _lastSize = new Vector2Int(Screen.width, Screen.height);
+        _canvasScaler.matchWidthOrHeight = CalculateMatchFloatValue();
     }
 
     public float CalculateMatchFloatValue()
     {
-        float value = (float)Screen.width / Screen.height;
-        value -= 1f;
-
-        // Used 0.35f for better results on Ipad and almost square res
-        // Used 0.85f for better results on stretched res
-        if (value < 0.35f)
-            value = 0f;
-        else if (value > 0.85f)
-            value = 1f;
-
+        // Keep the original tablet, desktop and wide phone breakpoints.
+        float value = (float)Screen.width / Screen.height - 1f;
+        if (value < 0.35f) return 0f;
+        if (value > 0.85f) return 1f;
         return value;
     }
 }
