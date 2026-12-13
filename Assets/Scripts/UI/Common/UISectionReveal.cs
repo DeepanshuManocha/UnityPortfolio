@@ -56,7 +56,34 @@ public sealed class UISectionReveal : MonoBehaviour
     private bool _isActivationCameraActive;
     private bool _hasRevealed;
 
+    private CanvasGroup _inputGroup;
+
     public bool IsRevealed => _hasRevealed;
+    public bool CanInteract => isActiveAndEnabled && _isActivationCameraActive && _hasRevealed &&
+                               _sequence == null && !UIModalTracker.IsAnyOpen &&
+                               (cameraSwitcher == null || !cameraSwitcher.IsInputLocked);
+
+    private void Awake()
+    {
+        // One gate on the section root preserves individual button and pagination states.
+        if (!TryGetComponent(out _inputGroup))
+            _inputGroup = gameObject.AddComponent<CanvasGroup>();
+        RefreshInput();
+    }
+
+    private void RefreshInput()
+    {
+        bool allow = CanInteract;
+        _inputGroup.interactable = allow;
+        _inputGroup.blocksRaycasts = allow;
+    }
+
+    private void HandleModalChanged(bool _) => RefreshInput();
+
+    public void HoldInputDuring(Tween animation)
+    {
+        if (cameraSwitcher != null) cameraSwitcher.HoldInputDuring(animation);
+    }
 
     private readonly struct RevealElement
     {
@@ -76,13 +103,18 @@ public sealed class UISectionReveal : MonoBehaviour
     {
         _hasRevealed = false;
         _isActivationCameraActive = false;
+        UIModalTracker.AnyOpenChanged += HandleModalChanged;
         SubscribeToCameraSwitcher();
         RefreshCameraState();
+        RefreshInput();
     }
 
     private void OnDisable()
     {
+        UIModalTracker.AnyOpenChanged -= HandleModalChanged;
         UnsubscribeFromCameraSwitcher();
+        _hasRevealed = false;
+        RefreshInput();
         KillSequence();
         ApplyVisibleState();
     }
@@ -92,9 +124,11 @@ public sealed class UISectionReveal : MonoBehaviour
         KillSequence();
         CollectElements();
         ApplyHiddenState();
-        _hasRevealed = true;
+        _hasRevealed = false;
+        RefreshInput();
 
         _sequence = CreateSequence();
+        HoldInputDuring(_sequence);
         for (int i = 0; i < _elements.Count; i++)
         {
             RevealElement element = _elements[i];
@@ -106,6 +140,8 @@ public sealed class UISectionReveal : MonoBehaviour
         _sequence.OnComplete(() =>
         {
             _sequence = null;
+            _hasRevealed = true;
+            RefreshInput();
             revealCompleted?.Invoke();
         });
     }
@@ -115,6 +151,7 @@ public sealed class UISectionReveal : MonoBehaviour
         KillSequence();
         CollectElements();
         _hasRevealed = false;
+        RefreshInput();
 
         if (immediate || hideDuration <= 0f)
         {
@@ -123,6 +160,7 @@ public sealed class UISectionReveal : MonoBehaviour
         }
 
         _sequence = CreateSequence();
+        HoldInputDuring(_sequence);
         for (int i = 0; i < _elements.Count; i++)
             _sequence.Join(_elements[i].Group.DOFade(0f, hideDuration).SetEase(easing));
 
@@ -139,6 +177,7 @@ public sealed class UISectionReveal : MonoBehaviour
         CollectElements();
         ApplyVisibleState();
         _hasRevealed = true;
+        RefreshInput();
     }
 
     private Sequence CreateSequence()
@@ -216,13 +255,19 @@ public sealed class UISectionReveal : MonoBehaviour
     private void SubscribeToCameraSwitcher()
     {
         if (cameraSwitcher != null)
+        {
             cameraSwitcher.OnCameraChanged.AddListener(HandleCameraChanged);
+            cameraSwitcher.InputLockChanged += RefreshInput;
+        }
     }
 
     private void UnsubscribeFromCameraSwitcher()
     {
         if (cameraSwitcher != null)
+        {
             cameraSwitcher.OnCameraChanged.RemoveListener(HandleCameraChanged);
+            cameraSwitcher.InputLockChanged -= RefreshInput;
+        }
     }
 
     private void RefreshCameraState()
@@ -246,6 +291,7 @@ public sealed class UISectionReveal : MonoBehaviour
             return;
 
         _isActivationCameraActive = isActive;
+        RefreshInput();
         if (isActive)
         {
             if (playOnEnable && !_hasRevealed)
@@ -253,7 +299,7 @@ public sealed class UISectionReveal : MonoBehaviour
             return;
         }
 
-        if (replayOnReactivate && _hasRevealed)
+        if (replayOnReactivate && (_hasRevealed || _sequence != null))
             Hide();
     }
 }

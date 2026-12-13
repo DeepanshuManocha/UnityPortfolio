@@ -1,27 +1,108 @@
 mergeInto(LibraryManager.library, {
-    // Opens the link on the next pointer release, i.e. inside a real browser user gesture,
-    // so pop-up blockers allow new tabs and downloads. mode: 0 = new tab, 1 = same window, 2 = download.
-    PortfolioOpenLinkOnRelease: function (urlPtr, fileNamePtr, mode) {
-        var url = UTF8ToString(urlPtr);
-        var fileName = UTF8ToString(fileNamePtr);
-
-        var open = function () {
-            document.removeEventListener('pointerup', open, true);
-
-            if (mode === 2) {
+    // Unity can process pointer-down a frame later. Keep one physical gesture and
+    // match it to the control Unity hit, even if a fast tap has already ended.
+    $PortfolioLinks: {
+        press: null,
+        installed: false,
+        cancel: function () { PortfolioLinks.press = null; },
+        open: function (link) {
+            if (link.mode === 2) {
                 var anchor = document.createElement('a');
-                anchor.href = url;
-                anchor.download = fileName;
+                anchor.href = link.url;
+                anchor.download = link.fileName;
                 document.body.appendChild(anchor);
                 anchor.click();
-                document.body.removeChild(anchor);
-            } else if (mode === 1) {
-                window.location.href = url;
+                anchor.remove();
+            } else if (link.mode === 1) {
+                window.location.href = link.url;
             } else {
-                window.open(url, '_blank', 'noopener');
+                window.open(link.url, '_blank', 'noopener');
             }
-        };
+        },
+        inside: function (p, x, y) {
+            var link = p.link;
+            return !link || (x >= link.left && x <= link.right && y >= link.top && y <= link.bottom);
+        },
+        finish: function (p) {
+            if (!p.link || !p.released) return;
+            PortfolioLinks.cancel();
+            if (PortfolioLinks.inside(p, p.x, p.y) && performance.now() - p.time < 400)
+                PortfolioLinks.open(p.link);
+        }
+    },
 
-        document.addEventListener('pointerup', open, true);
+    PortfolioInstallLinks__deps: ['$PortfolioLinks'],
+    PortfolioInstallLinks: function () {
+        if (PortfolioLinks.installed) return;
+        PortfolioLinks.installed = true;
+        var canvas = Module['canvas'];
+        var cancel = PortfolioLinks.cancel;
+        var track = function (e) {
+            var p = PortfolioLinks.press;
+            if (!p || p.released || e.pointerId !== p.id) return;
+            var dx = e.clientX - p.startX, dy = e.clientY - p.startY;
+            if (dx * dx + dy * dy > p.limit2 ||
+                !PortfolioLinks.inside(p, e.clientX, e.clientY)) {
+                cancel();
+                return;
+            }
+            p.x = e.clientX;
+            p.y = e.clientY;
+            if (e.type !== 'pointerup') return;
+            if (e.button !== 0 || document.elementFromPoint(p.x, p.y) !== canvas) {
+                cancel();
+                return;
+            }
+            p.released = true;
+            p.time = performance.now();
+            PortfolioLinks.finish(p);
+        };
+        window.addEventListener('pointerdown', function (e) {
+            cancel();
+            if (e.target !== canvas || e.button !== 0 || !e.isPrimary) return;
+            PortfolioLinks.press = {
+                id: e.pointerId, startX: e.clientX, startY: e.clientY,
+                x: e.clientX, y: e.clientY, limit2: e.pointerType === 'touch' ? 100 : 36
+            };
+        }, true);
+        window.addEventListener('pointermove', track, true);
+        window.addEventListener('pointerup', track, true);
+        window.addEventListener('pointercancel', cancel, true);
+        window.addEventListener('blur', cancel);
+        window.addEventListener('pagehide', cancel);
+        window.addEventListener('resize', cancel);
+        document.addEventListener('visibilitychange', cancel);
+        canvas.addEventListener('pointerleave', function () {
+            if (PortfolioLinks.press && !PortfolioLinks.press.released) cancel();
+        });
+    },
+
+    PortfolioArmLink__deps: ['$PortfolioLinks'],
+    PortfolioArmLink: function (url, name, mode, px, py, left, bottom, right, top) {
+        var p = PortfolioLinks.press;
+        if (!p || p.link) return;
+        var rect = Module['canvas'].getBoundingClientRect();
+        // Screen positions from Unity are normalized and start at the bottom left.
+        if (Math.abs(rect.left + px * rect.width - p.startX) > 5 ||
+            Math.abs(rect.bottom - py * rect.height - p.startY) > 5) return;
+        p.link = {
+            url: UTF8ToString(url), fileName: UTF8ToString(name), mode: mode,
+            left: rect.left + left * rect.width, right: rect.left + right * rect.width,
+            top: rect.bottom - top * rect.height, bottom: rect.bottom - bottom * rect.height
+        };
+        if (!PortfolioLinks.inside(p, p.startX, p.startY) || !PortfolioLinks.inside(p, p.x, p.y)) {
+            PortfolioLinks.cancel();
+            return;
+        }
+        PortfolioLinks.finish(p);
+    },
+
+    PortfolioCancelLink__deps: ['$PortfolioLinks'],
+    PortfolioCancelLink: function () { PortfolioLinks.cancel(); },
+
+    PortfolioSubmitLink__deps: ['$PortfolioLinks'],
+    PortfolioSubmitLink: function (url, name, mode) {
+        PortfolioLinks.cancel();
+        PortfolioLinks.open({url: UTF8ToString(url), fileName: UTF8ToString(name), mode: mode});
     }
 });

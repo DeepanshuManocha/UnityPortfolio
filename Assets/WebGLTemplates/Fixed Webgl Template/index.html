@@ -2,6 +2,7 @@
 <html lang="en-us">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 
     <meta
@@ -28,6 +29,7 @@
       <div id="unity-container">
         <canvas id="unity-canvas" width="1920" height="1080"></canvas>
       </div>
+      <button type="button" id="fullscreen-btn" aria-label="Enter fullscreen">⛶</button>
     </div>
 
     <!-- Loading screen -->
@@ -40,8 +42,6 @@
         <p id="loadingTip" class="loading-tip">Loading the room…</p>
       </div>
     </div>
-
-    <button id="fullscreen-btn" aria-label="Enter fullscreen">⛶</button>
 
     <script src="Build/{{{ LOADER_FILENAME }}}"></script>
     <script src="main.js"></script>

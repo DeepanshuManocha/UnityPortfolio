@@ -64,6 +64,9 @@ public class ProjectsSectionView : MonoBehaviour
 
     private ProjectsSectionData _boundData;
     private Sequence _transition;
+    private UISectionReveal _reveal;
+    private bool CanInteract => isActiveAndEnabled && _transition == null && !UIModalTracker.IsAnyOpen &&
+                                (_reveal == null || _reveal.CanInteract);
     private int _filterIndex = AllFilterIndex;
     private int _pageIndex;
     private int _pageCount = 1;
@@ -76,6 +79,7 @@ public class ProjectsSectionView : MonoBehaviour
 
     private void Awake()
     {
+        TryGetComponent(out _reveal);
         if (previousButton != null)
             previousButton.onClick.AddListener(PreviousPage);
         if (nextButton != null)
@@ -135,7 +139,11 @@ public class ProjectsSectionView : MonoBehaviour
         if (titleHighlightGradient != null)
             titleHighlightGradient.SetGradient(data.TitleGradient);
 
-        _filterIndex = Mathf.Clamp(_filterIndex, AllFilterIndex, data.Categories.Count);
+        if (!IsAvailableFilter(_filterIndex))
+        {
+            _filterIndex = AllFilterIndex;
+            _pageIndex = 0;
+        }
         RebuildFilteredProjects();
         BindFilters();
         BindPagination();
@@ -145,7 +153,7 @@ public class ProjectsSectionView : MonoBehaviour
     /// <param name="filterIndex">0 = All, then one per category in data order.</param>
     public void SelectFilter(int filterIndex)
     {
-        if (data == null || filterIndex == _filterIndex || filterIndex < AllFilterIndex || filterIndex > data.Categories.Count)
+        if (!CanInteract || data == null || filterIndex == _filterIndex || !IsAvailableFilter(filterIndex))
             return;
 
         _filterIndex = filterIndex;
@@ -157,7 +165,7 @@ public class ProjectsSectionView : MonoBehaviour
 
     public void ShowPage(int pageIndex)
     {
-        if (data == null || pageIndex == _pageIndex || pageIndex < 0 || pageIndex >= _pageCount)
+        if (!CanInteract || data == null || pageIndex == _pageIndex || pageIndex < 0 || pageIndex >= _pageCount)
             return;
 
         TransitionToPage(pageIndex);
@@ -201,6 +209,7 @@ public class ProjectsSectionView : MonoBehaviour
         _transition.AppendCallback(_bindCards);
         _transition.Append(cardsGroup.DOFade(1f, halfDuration).SetEase(Ease.OutQuad));
         _transition.OnComplete(_clearTransition);
+        if (_reveal != null) _reveal.HoldInputDuring(_transition);
     }
 
     private void KillTransition()
@@ -233,25 +242,35 @@ public class ProjectsSectionView : MonoBehaviour
         _pageIndex = Mathf.Clamp(_pageIndex, 0, _pageCount - 1);
     }
 
+    private bool IsAvailableFilter(int index)
+    {
+        if (index == AllFilterIndex) return true;
+        ProjectCategory category = GetCategory(index);
+        return category != null && CountProjects(category) > 0;
+    }
+
     private void BindFilters()
     {
         _filterModels.Clear();
-        _filterModels.Add(CreateFilterModel(AllFilterIndex, data.AllLabel, data.AllColor, null));
+        _filterModels.Add(CreateFilterModel(AllFilterIndex, data.AllLabel, data.AllColor, CountProjects(null)));
 
         IReadOnlyList<ProjectCategory> categories = data.Categories;
         for (int i = 0; i < categories.Count; i++)
         {
             ProjectCategory category = categories[i];
-            if (category != null)
-                _filterModels.Add(CreateFilterModel(i + 1, category.DisplayName, category.Color, category));
+            if (category == null) continue;
+            int count = CountProjects(category);
+            // Keep the original data index even when a category in the middle is empty.
+            if (count > 0)
+                _filterModels.Add(CreateFilterModel(i + 1, category.DisplayName, category.Color, count));
         }
 
         filters.Bind(_filterModels);
     }
 
-    private UIOptionModel CreateFilterModel(int index, string label, Color color, ProjectCategory category)
+    private UIOptionModel CreateFilterModel(int index, string label, Color color, int count)
     {
-        string text = string.Format(data.FilterLabelFormat, label, CountProjects(category));
+        string text = string.Format(data.FilterLabelFormat, label, count);
         return new UIOptionModel(index, text, color, index == _filterIndex, _filterClicked);
     }
 
@@ -326,7 +345,8 @@ public class ProjectsSectionView : MonoBehaviour
 
     private void HandleCardSelected(ProjectData project)
     {
-        projectSelected?.Invoke(project);
+        if (CanInteract && IsVisible(project) && _filteredProjects.Contains(project))
+            projectSelected?.Invoke(project);
     }
 
     private static bool IsVisible(ProjectData project)

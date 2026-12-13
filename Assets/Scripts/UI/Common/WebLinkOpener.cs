@@ -10,36 +10,50 @@ public enum WebLinkMode
     Download
 }
 
-/// <summary>
-/// Opens URLs in a way browsers accept. On WebGL, <see cref="ArmOnPointerDown"/> lets the page open the link
-/// on pointer release (inside the real click), which pop-up blockers allow; everywhere else it opens immediately.
-/// </summary>
+/// <summary>Web gestures are validated in the page. Keyboard submission is a separate action.</summary>
 public static class WebLinkOpener
 {
 #if UNITY_WEBGL && !UNITY_EDITOR
-    [DllImport("__Internal")]
-    private static extern void PortfolioOpenLinkOnRelease(string url, string fileName, int mode);
+    [DllImport("__Internal")] private static extern void PortfolioInstallLinks();
+    [DllImport("__Internal")] private static extern void PortfolioCancelLink();
+    [DllImport("__Internal")] private static extern void PortfolioSubmitLink(string url, string fileName, int mode);
+    [DllImport("__Internal")] private static extern void PortfolioArmLink(string url, string fileName, int mode,
+        float x, float y, float left, float bottom, float right, float top);
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void Initialize() => PortfolioInstallLinks();
+
+    private static readonly Vector3[] Corners = new Vector3[4];
+
+    public static void ArmOnPointerDown(string url, WebLinkMode mode, RectTransform target,
+        UnityEngine.EventSystems.PointerEventData pointer)
+    {
+        if (string.IsNullOrEmpty(url) || !target || Screen.width <= 0 || Screen.height <= 0) return;
+        target.GetWorldCorners(Corners);
+        Camera camera = pointer.pressEventCamera;
+        Vector2 min = RectTransformUtility.WorldToScreenPoint(camera, Corners[0]);
+        Vector2 max = RectTransformUtility.WorldToScreenPoint(camera, Corners[2]);
+        Vector2 press = pointer.pressPosition;
+        PortfolioArmLink(url, GetFileName(url), (int)mode, press.x / Screen.width, press.y / Screen.height,
+            min.x / Screen.width, min.y / Screen.height, max.x / Screen.width, max.y / Screen.height);
+    }
 #endif
 
-    /// <summary>Call from OnPointerDown. Returns true when the browser will open the link itself on release.</summary>
-    public static bool ArmOnPointerDown(string url, WebLinkMode mode)
+    public static void CancelPress()
     {
 #if UNITY_WEBGL && !UNITY_EDITOR
-        if (string.IsNullOrEmpty(url))
-            return false;
-
-        PortfolioOpenLinkOnRelease(url, GetFileName(url), (int)mode);
-        return true;
-#else
-        return false;
+        PortfolioCancelLink();
 #endif
     }
 
-    /// <summary>Opens straight away (editor, desktop, or keyboard/controller submit).</summary>
     public static void Open(string url, WebLinkMode mode)
     {
-        if (!string.IsNullOrEmpty(url))
-            Application.OpenURL(url);
+        if (string.IsNullOrEmpty(url)) return;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        PortfolioSubmitLink(url, GetFileName(url), (int)mode);
+#else
+        Application.OpenURL(url);
+#endif
     }
 
     private static string GetFileName(string url)

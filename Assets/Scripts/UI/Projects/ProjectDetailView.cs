@@ -148,7 +148,7 @@ public class ProjectDetailView : MonoBehaviour
 
         _animation?.Kill();
         _animation = null;
-        if (_isOpen)
+        if (_isRegisteredModal)
             SetBlockedBehaviours(false);
         SetRegisteredModal(false);
     }
@@ -169,7 +169,7 @@ public class ProjectDetailView : MonoBehaviour
         if (!wasOpen)
         {
             _isOpen = true;
-            SetBlockedBehaviours(true);
+            if (!_isRegisteredModal) SetBlockedBehaviours(true);
             SetRegisteredModal(true);
             UIBinding.SetActive(modalRoot, true);
         }
@@ -184,12 +184,11 @@ public class ProjectDetailView : MonoBehaviour
 
     public void Close()
     {
-        if (!_isOpen)
+        if (!_isOpen || _animation != null)
             return;
 
         _isOpen = false;
-        SetBlockedBehaviours(false);
-        SetRegisteredModal(false);
+        // Keep background controls and camera input locked through the closing fade.
         PlayAnimation(false);
         closed?.Invoke();
     }
@@ -307,8 +306,8 @@ public class ProjectDetailView : MonoBehaviour
         float duration = isOpening ? openDuration : closeDuration;
         if (modalGroup != null)
         {
-            modalGroup.interactable = isOpening;
-            modalGroup.blocksRaycasts = isOpening;
+            modalGroup.interactable = false;
+            modalGroup.blocksRaycasts = true;
         }
 
         if (duration <= 0f || modalGroup == null)
@@ -317,8 +316,8 @@ public class ProjectDetailView : MonoBehaviour
                 modalGroup.alpha = isOpening ? 1f : 0f;
             if (panel != null)
                 panel.localScale = _panelRestingScale;
-            if (!isOpening)
-                DeactivateModal();
+            if (isOpening) FinishOpening();
+            else DeactivateModal();
             return;
         }
 
@@ -339,15 +338,25 @@ public class ProjectDetailView : MonoBehaviour
             _animation.Join(panel.DOScale(targetScale, duration).SetEase(isOpening ? Ease.OutBack : Ease.InQuad));
         }
 
-        if (!isOpening)
-            _animation.OnComplete(_deactivateModal);
+        if (isOpening) _animation.OnComplete(FinishOpening);
+        else _animation.OnComplete(_deactivateModal);
+    }
+
+    private void FinishOpening()
+    {
+        _animation = null;
+        if (_isOpen && modalGroup != null)
+            modalGroup.interactable = true;
     }
 
     private void DeactivateModal()
     {
         _animation = null;
-        if (!_isOpen && modalRoot != null)
-            modalRoot.SetActive(false);
+        if (_isOpen) return;
+        if (modalGroup != null) modalGroup.blocksRaycasts = false;
+        if (modalRoot != null) modalRoot.SetActive(false);
+        if (_isRegisteredModal) SetBlockedBehaviours(false);
+        SetRegisteredModal(false);
     }
 
     private void SetBlockedBehaviours(bool isBlocked)

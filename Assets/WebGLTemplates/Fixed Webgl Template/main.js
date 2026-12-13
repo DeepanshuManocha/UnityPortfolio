@@ -1,3 +1,5 @@
+const page = document.querySelector("#unity-page");
+const container = document.querySelector("#unity-container");
 const canvas = document.querySelector("#unity-canvas");
 const loadingEl = document.querySelector("#loading");
 const loadingFill = document.querySelector("#loadingFill");
@@ -18,29 +20,27 @@ const config = {
   matchWebGLToCanvasSize: true,
 };
 
-if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-  const meta = document.createElement("meta");
-  meta.name = "viewport";
-  meta.content =
-    "width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes";
-  document.head.appendChild(meta);
+// Keep the Unity render surface at the authored aspect ratio. The fullscreen
+// element is the surrounding black page, so Safari never stretches the canvas.
+function resizeCanvasDisplay() {
+  const w = container.clientWidth;
+  const h = container.clientHeight;
+  if (!w || !h) return;
+  const scale = Math.min(w / 16, h / 9);
+  canvas.style.width = `${16 * scale}px`;
+  canvas.style.height = `${9 * scale}px`;
 }
 
-function resizeCanvasDisplay() {
-  const viewportWidth = window.innerWidth;
-  const viewportHeight = window.innerHeight;
-  const targetAspect = 16 / 9;
+function isFullscreen() {
+  return (document.fullscreenElement || document.webkitFullscreenElement) === page;
+}
 
-  let displayWidth = viewportWidth;
-  let displayHeight = viewportWidth / targetAspect;
-
-  if (displayHeight > viewportHeight) {
-    displayHeight = viewportHeight;
-    displayWidth = viewportHeight * targetAspect;
-  }
-
-  canvas.style.width = `${displayWidth}px`;
-  canvas.style.height = `${displayHeight}px`;
+function updateFullscreen() {
+  const active = isFullscreen();
+  fullscreenBtn.setAttribute("aria-label", active ? "Exit fullscreen" : "Enter fullscreen");
+  fullscreenBtn.textContent = active ? "×" : "⛶";
+  resizeCanvasDisplay();
+  requestAnimationFrame(resizeCanvasDisplay);
 }
 
 // Unity reports ~0-0.9 while downloading and the rest while starting up.
@@ -65,14 +65,28 @@ function revealExperience() {
   }, 900);
 }
 
-fullscreenBtn.addEventListener("click", () => {
-  if (myGameInstance) {
-    myGameInstance.SetFullscreen(1);
+fullscreenBtn.addEventListener("click", async () => {
+  if (!myGameInstance) return;
+  try {
+    if (isFullscreen()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      await exit.call(document);
+    } else {
+      const enter = page.requestFullscreen || page.webkitRequestFullscreen;
+      if (enter) await enter.call(page);
+      else myGameInstance.SetFullscreen(1); // Preserve Unity's fallback on older phones.
+    }
+  } catch (error) {
+    console.warn("Fullscreen unavailable", error);
   }
+  updateFullscreen();
 });
 
 resizeCanvasDisplay();
 window.addEventListener("resize", resizeCanvasDisplay);
+document.addEventListener("fullscreenchange", updateFullscreen);
+document.addEventListener("webkitfullscreenchange", updateFullscreen);
+if (window.ResizeObserver) new ResizeObserver(resizeCanvasDisplay).observe(container);
 
 createUnityInstance(canvas, config, setProgress)
   .then((instance) => {

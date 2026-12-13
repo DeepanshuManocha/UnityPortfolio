@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
@@ -42,6 +43,43 @@ public class CameraSwitcher : MonoBehaviour
     private int _currentIndex = -1;
     private bool _transitionRequested;
     private float _transitionStartTime;
+    private int _switchFrame;
+    private int _pendingAnimations;
+
+    // The tour waits for camera motion before starting its own entrance.
+    // Navigation and buttons wait for BOTH phases, including interrupted fades.
+    public bool IsInputLocked { get; private set; } = true;
+    public event Action InputLockChanged;
+
+    public void HoldInputDuring(Tween animation)
+    {
+        if (animation == null || !animation.IsActive()) return;
+        _pendingAnimations++;
+        animation.SetAutoKill(true).OnKill(ReleaseAnimation);
+        SetInputLocked(true);
+    }
+
+    private void ReleaseAnimation() => _pendingAnimations--;
+
+    private void SetInputLocked(bool locked)
+    {
+        if (IsInputLocked == locked) return;
+        IsInputLocked = locked;
+        InputLockChanged?.Invoke();
+    }
+
+    private void HandleModalChanged(bool open)
+    {
+        if (open) SetInputLocked(true);
+    }
+
+    private void LateUpdate()
+    {
+        // Release only after Update has had a chance to start the next panel animation.
+        if (_transitionRequested && !IsTransitioning) return;
+        if (IsInputLocked && !_transitionRequested && _pendingAnimations == 0 && !UIModalTracker.IsAnyOpen)
+            SetInputLocked(false);
+    }
 
     public int CurrentIndex => _currentIndex;
     public int Count => cameras?.Count ?? 0;
@@ -54,6 +92,7 @@ public class CameraSwitcher : MonoBehaviour
         get
         {
             if (!_transitionRequested) return false;
+            if (_switchFrame == Time.frameCount) return true;
             if (Time.unscaledTime - _transitionStartTime < minTransitionLock) return true;
             if (brain != null && brain.IsBlending) return true;
             _transitionRequested = false;
@@ -71,6 +110,7 @@ public class CameraSwitcher : MonoBehaviour
 
     private void OnEnable()
     {
+        UIModalTracker.AnyOpenChanged += HandleModalChanged;
         if (cameras == null || cameras.Count == 0) return;
 
         for (int i = 0; i < cameras.Count; i++)
@@ -80,9 +120,15 @@ public class CameraSwitcher : MonoBehaviour
         ApplyIndex(initial);
     }
 
+    private void OnDisable()
+    {
+        UIModalTracker.AnyOpenChanged -= HandleModalChanged;
+        SetInputLocked(true);
+    }
+
     public bool Next()
     {
-        if (Count == 0 || IsTransitioning) return false;
+        if (Count == 0 || IsInputLocked) return false;
         int next = _currentIndex + 1;
         if (next >= Count) next = 0;
         ApplyIndex(next);
@@ -91,7 +137,7 @@ public class CameraSwitcher : MonoBehaviour
 
     public bool Previous()
     {
-        if (Count == 0 || IsTransitioning) return false;
+        if (Count == 0 || IsInputLocked) return false;
         int prev = _currentIndex - 1;
         if (prev < 0)
         {
@@ -104,7 +150,7 @@ public class CameraSwitcher : MonoBehaviour
 
     public bool GoTo(int index)
     {
-        if (IsTransitioning || !IsValidIndex(index) || index == _currentIndex) return false;
+        if (IsInputLocked || !IsValidIndex(index) || index == _currentIndex) return false;
         ApplyIndex(index);
         return true;
     }
@@ -123,6 +169,8 @@ public class CameraSwitcher : MonoBehaviour
         _activator.Activate(cameras[_currentIndex]);
 
         _transitionRequested = true;
+        _switchFrame = Time.frameCount;
+        SetInputLocked(true);
         _transitionStartTime = Time.unscaledTime;
 
         OnCameraChanged?.Invoke(_currentIndex, cameras[_currentIndex]);

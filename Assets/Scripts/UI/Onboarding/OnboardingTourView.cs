@@ -129,7 +129,7 @@ public class OnboardingTourView : MonoBehaviour
     /// <summary>X button: hides the panel until the next camera transition finishes; on the last step it ends the tour.</summary>
     public void Dismiss()
     {
-        if (!_isRunning)
+        if (!CanInteract)
             return;
 
         // Closing the last step finishes the tour (which also brings back tour-hidden quick links).
@@ -146,7 +146,7 @@ public class OnboardingTourView : MonoBehaviour
     /// <summary>Moves the camera to the step's camera; the step shows once the transition settles.</summary>
     public void GoToStep(int stepIndex)
     {
-        if (!_isRunning || stepIndex < 0 || stepIndex >= data.Steps.Count)
+        if (!CanInteract || stepIndex < 0 || stepIndex >= data.Steps.Count)
             return;
 
         if (cameraSwitcher != null)
@@ -314,6 +314,17 @@ public class OnboardingTourView : MonoBehaviour
         PlayPanel(isVisible, delay);
     }
 
+    private bool CanInteract => _isRunning && _isPanelVisible && !_isWaitingForTransition &&
+                                _panelTween == null && !UIModalTracker.IsAnyOpen &&
+                                (cameraSwitcher == null || !cameraSwitcher.IsInputLocked);
+
+    private void RefreshInput()
+    {
+        if (panelGroup == null) return;
+        panelGroup.interactable = CanInteract;
+        panelGroup.blocksRaycasts = CanInteract;
+    }
+
     private void SetPanelHidden()
     {
         _isPanelVisible = false;
@@ -321,6 +332,7 @@ public class OnboardingTourView : MonoBehaviour
         {
             panelGroup.alpha = 0f;
             panelGroup.blocksRaycasts = false;
+            panelGroup.interactable = false;
         }
 
         if (panel != null)
@@ -339,8 +351,6 @@ public class OnboardingTourView : MonoBehaviour
 
         _isPanelVisible = show;
         _panelTween?.Kill();
-        if (panelGroup != null)
-            panelGroup.blocksRaycasts = show;
 
         Vector2 target = show ? _panelRestingPosition : _panelRestingPosition + Vector2.down * panelSlideDistance;
         _panelTween = DOTween.Sequence().SetUpdate(useUnscaledTime).SetLink(gameObject).SetDelay(delay);
@@ -351,11 +361,14 @@ public class OnboardingTourView : MonoBehaviour
 
         // A finished tour switches the whole object off once faded, so nothing is left rendering or listening.
         _panelTween.OnComplete(_isRunning ? _clearPanelTween : _deactivate);
+        if (cameraSwitcher != null) cameraSwitcher.HoldInputDuring(_panelTween);
+        RefreshInput();
     }
 
     private void ClearPanelTween()
     {
         _panelTween = null;
+        RefreshInput();
     }
 
     private void Deactivate()
@@ -367,7 +380,10 @@ public class OnboardingTourView : MonoBehaviour
     private void StartListening()
     {
         if (cameraSwitcher != null)
+        {
             cameraSwitcher.OnCameraChanged.AddListener(HandleCameraChanged);
+            cameraSwitcher.InputLockChanged += RefreshInput;
+        }
         UIModalTracker.AnyOpenChanged += _modalChanged;
 #if UNITY_EDITOR
         data.Changed += RefreshFromData;
@@ -377,7 +393,10 @@ public class OnboardingTourView : MonoBehaviour
     private void StopListening()
     {
         if (cameraSwitcher != null)
+        {
             cameraSwitcher.OnCameraChanged.RemoveListener(HandleCameraChanged);
+            cameraSwitcher.InputLockChanged -= RefreshInput;
+        }
         UIModalTracker.AnyOpenChanged -= _modalChanged;
 #if UNITY_EDITOR
         if (data != null)

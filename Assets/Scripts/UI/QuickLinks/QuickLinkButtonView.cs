@@ -28,7 +28,7 @@ public readonly struct QuickLinkModel
 /// </summary>
 [DisallowMultipleComponent]
 public class QuickLinkButtonView : MonoBehaviour, IUIItemView<QuickLinkModel>, IPointerEnterHandler,
-    IPointerExitHandler, IPointerDownHandler
+    IPointerExitHandler, IPointerDownHandler, ISubmitHandler
 {
     [SerializeField] private Button button;
     [Tooltip("Optional. Used to conceal the button without collapsing the layout; added at runtime if empty.")]
@@ -58,7 +58,8 @@ public class QuickLinkButtonView : MonoBehaviour, IUIItemView<QuickLinkModel>, I
     private Sequence _hoverTween;
     private float _expandedWidth;
 
-    private bool _isArmedForRelease;
+    private bool CanInteract => isActiveAndEnabled && !_model.IsConcealed && button != null &&
+                                button.isActiveAndEnabled && button.IsInteractable();
 
     private void Awake()
     {
@@ -75,6 +76,7 @@ public class QuickLinkButtonView : MonoBehaviour, IUIItemView<QuickLinkModel>, I
 
     private void OnDisable()
     {
+        WebLinkOpener.CancelPress();
         _hoverTween?.Kill();
         _hoverTween = null;
         SetExpanded(false, true);
@@ -82,6 +84,7 @@ public class QuickLinkButtonView : MonoBehaviour, IUIItemView<QuickLinkModel>, I
 
     public void Bind(QuickLinkModel model)
     {
+        WebLinkOpener.CancelPress();
         _model = model;
         QuickLink link = model.Link;
         UIBinding.SetIcon(iconImage, link?.Icon);
@@ -132,22 +135,32 @@ public class QuickLinkButtonView : MonoBehaviour, IUIItemView<QuickLinkModel>, I
 
     public void OnPointerDown(PointerEventData eventData)
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
         QuickLink link = _model.Link;
-        _isArmedForRelease = link != null && link.IsWebLink && (button == null || button.interactable) &&
-                             WebLinkOpener.ArmOnPointerDown(link.ResolveUrl(), link.Mode);
+        if (!CanInteract || link == null || !link.IsWebLink ||
+            eventData.button != PointerEventData.InputButton.Left) return;
+        // Include the label when its hover animation has expanded the hit area.
+        WebLinkOpener.ArmOnPointerDown(link.ResolveUrl(), link.Mode,
+            expander != null ? expander : (RectTransform)transform, eventData);
+#endif
+    }
+
+    public void OnSubmit(BaseEventData eventData)
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (CanInteract && _model.Link != null && _model.Link.IsWebLink)
+            _model.OnClick?.Invoke(_model.Link);
+#endif
     }
 
     private void HandleClick()
     {
-        // WebGL already opens armed links on release; everything else goes through the owner.
-        if (_isArmedForRelease)
-        {
-            _isArmedForRelease = false;
-            return;
-        }
-
-        if (_model.Link != null)
-            _model.OnClick?.Invoke(_model.Link);
+        if (!CanInteract || _model.Link == null) return;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // A canceled browser press must never fall back to a second Unity open.
+        if (_model.Link.IsWebLink) return;
+#endif
+        _model.OnClick?.Invoke(_model.Link);
     }
 
     private void SetExpanded(bool isExpanded, bool immediate)

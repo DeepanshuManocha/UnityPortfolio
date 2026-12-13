@@ -28,11 +28,13 @@ public class ScrollSwipeCameraInput : MonoBehaviour
         if (switcher == null) switcher = GetComponent<CameraSwitcher>();
     }
 
+    private void OnDisable() => _swipeTracking = false;
+
     private void Update()
     {
         // Drop all input while a transition is in flight. While locked we also
         // reset swipe tracking so the finger has to lift and re-press to switch again.
-        if (switcher.IsTransitioning)
+        if (switcher.IsInputLocked)
         {
             _swipeTracking = false;
             return;

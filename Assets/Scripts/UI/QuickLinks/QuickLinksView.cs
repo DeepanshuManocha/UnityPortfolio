@@ -96,6 +96,7 @@ public class QuickLinksView : MonoBehaviour
 #endif
         _fade?.Kill();
         _fade = null;
+        WebLinkOpener.CancelPress();
     }
 
     [ContextMenu("Refresh")]
@@ -138,6 +139,7 @@ public class QuickLinksView : MonoBehaviour
 
     private void HandleLinkClicked(QuickLink link)
     {
+        if (!isActiveAndEnabled || !_isVisible) return;
         if (link.Type == QuickLinkType.Custom)
             Invoke(link.Value);
         else
@@ -181,6 +183,7 @@ public class QuickLinksView : MonoBehaviour
 
         _isVisible = isVisible;
         _fade?.Kill();
+        if (!isVisible) WebLinkOpener.CancelPress();
         group.blocksRaycasts = isVisible;
         group.interactable = isVisible;
 
