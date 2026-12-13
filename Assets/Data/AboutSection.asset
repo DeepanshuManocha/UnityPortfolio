@@ -62,25 +62,25 @@ MonoBehaviour:
   - isHidden: 0
     title: Games
     subtitle: 
-    icon: {fileID: 658593774, guid: 5d3d94a820462044da6e554d1a8d0695, type: 3}
+    icon: {fileID: 145055209, guid: 403b005a0dbdf8241804d287e3133a3f, type: 3}
     iconColor: {r: 0.65882355, g: 0.33333334, b: 0.96862745, a: 1}
     outlineColor: {r: 0.65882355, g: 0.33333334, b: 0.96862745, a: 1}
   - isHidden: 0
     title: Healthcare
     subtitle: 
-    icon: {fileID: 2133091348, guid: 5d3d94a820462044da6e554d1a8d0695, type: 3}
+    icon: {fileID: -496516820, guid: 403b005a0dbdf8241804d287e3133a3f, type: 3}
     iconColor: {r: 0.23137255, g: 0.50980395, b: 0.9647059, a: 1}
     outlineColor: {r: 0.23137255, g: 0.50980395, b: 0.9647059, a: 1}
   - isHidden: 0
     title: Education
     subtitle: 
-    icon: {fileID: 408259884, guid: 5d3d94a820462044da6e554d1a8d0695, type: 3}
+    icon: {fileID: 2133091348, guid: 5d3d94a820462044da6e554d1a8d0695, type: 3}
     iconColor: {r: 0.13333334, g: 0.77254903, b: 0.36862746, a: 1}
     outlineColor: {r: 0.13333334, g: 0.77254903, b: 0.36862746, a: 1}
   - isHidden: 0
     title: Maritime
     subtitle: 
-    icon: {fileID: 1385938626, guid: 5d3d94a820462044da6e554d1a8d0695, type: 3}
+    icon: {fileID: -1263446661, guid: 403b005a0dbdf8241804d287e3133a3f, type: 3}
     iconColor: {r: 0.9254902, g: 0.28235295, b: 0.6, a: 1}
     outlineColor: {r: 0.9254902, g: 0.28235295, b: 0.6, a: 1}
   - isHidden: 1
@@ -107,13 +107,13 @@ MonoBehaviour:
   - isHidden: 0
     title: Engaging Gameplay
     subtitle: 
-    icon: {fileID: 658593774, guid: 5d3d94a820462044da6e554d1a8d0695, type: 3}
+    icon: {fileID: 145055209, guid: 403b005a0dbdf8241804d287e3133a3f, type: 3}
     iconColor: {r: 0.3764706, g: 0.64705884, b: 0.98039216, a: 1}
     outlineColor: {r: 0.09803922, g: 0.2509804, b: 0.4, a: 0.69803923}
   - isHidden: 0
     title: Immersive XR Experiences
     subtitle: 
-    icon: {fileID: 2133091348, guid: 5d3d94a820462044da6e554d1a8d0695, type: 3}
+    icon: {fileID: -1404353203, guid: 403b005a0dbdf8241804d287e3133a3f, type: 3}
     iconColor: {r: 0.3764706, g: 0.64705884, b: 0.98039216, a: 1}
     outlineColor: {r: 0.09803922, g: 0.2509804, b: 0.4, a: 0.69803923}
   - isHidden: 0

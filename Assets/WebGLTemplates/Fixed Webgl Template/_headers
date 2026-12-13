@@ -1,0 +1,23 @@
+# Netlify: serve Unity's pre-compressed Brotli files so the browser decompresses them natively
+# (and streams/compiles the .wasm while it downloads). Requires Player Settings > Publishing Settings:
+# Compression Format = Brotli, Decompression Fallback = OFF, Name Files As Hashes = OFF.
+# Unity copies this file into the root of every WebGL build made with this template.
+
+/Build/Build.data.br
+  Content-Encoding: br
+  Content-Type: application/octet-stream
+
+/Build/Build.wasm.br
+  Content-Encoding: br
+  Content-Type: application/wasm
+
+/Build/Build.framework.js.br
+  Content-Encoding: br
+  Content-Type: application/javascript
+
+/Build/Build.symbols.json.br
+  Content-Encoding: br
+  Content-Type: application/json
+
+/Build/Build.loader.js
+  Content-Type: application/javascript
