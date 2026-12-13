@@ -24,6 +24,7 @@ public class OnboardingTourView : MonoBehaviour
     [SerializeField] private RectTransform panel;
     [SerializeField] private CanvasGroup panelGroup;
     [SerializeField] private Button closeButton;
+    [SerializeField] private CanvasGroup completionNotice;
 
     [Header("Header")]
     [SerializeField] private TMP_Text eyebrowText;
@@ -69,7 +70,6 @@ public class OnboardingTourView : MonoBehaviour
     private bool _isRunning;
     private bool _isDismissed;
     private bool _isWaitingForTransition;
-    private bool _hasReachedLastStep;
     private bool _isPanelVisible = true;
 
     public bool IsRunning => _isRunning;
@@ -123,6 +123,13 @@ public class OnboardingTourView : MonoBehaviour
 
         _isWaitingForTransition = false;
         enabled = false;
+        // Finish only after arriving back home from Skills. Backtracking keeps the tour open.
+        if (_stepIndex == data.Steps.Count - 1 && _pendingCameraIndex == data.Steps[0].CameraIndex)
+        {
+            Complete();
+            return;
+        }
+
         ShowStepForCamera(_pendingCameraIndex, 0f);
     }
 
@@ -133,7 +140,7 @@ public class OnboardingTourView : MonoBehaviour
             return;
 
         // Closing the last step finishes the tour (which also brings back tour-hidden quick links).
-        if (_hasReachedLastStep && _stepIndex == data.Steps.Count - 1)
+        if (_stepIndex == data.Steps.Count - 1)
         {
             Complete();
             return;
@@ -184,8 +191,9 @@ public class OnboardingTourView : MonoBehaviour
         _isRunning = true;
         _isDismissed = false;
         _isWaitingForTransition = false;
-        _hasReachedLastStep = false;
         _stepIndex = -1;
+        if (completionNotice != null)
+            completionNotice.gameObject.SetActive(false);
         _highlightHex = ColorUtility.ToHtmlStringRGB(data.InstructionHighlightColor);
         UIBinding.SetText(eyebrowText, data.Eyebrow);
         UIBinding.SetText(totalStepsText, "/ " + data.Steps.Count.ToString("00"));
@@ -230,13 +238,6 @@ public class OnboardingTourView : MonoBehaviour
 
     private void HandleCameraChanged(int cameraIndex, CinemachineCamera _)
     {
-        // The step after the last one is "leaving" the tour.
-        if (_hasReachedLastStep)
-        {
-            Complete();
-            return;
-        }
-
         _pendingCameraIndex = cameraIndex;
         _isDismissed = false;
         _isWaitingForTransition = true;
@@ -265,9 +266,6 @@ public class OnboardingTourView : MonoBehaviour
     private void ShowStep(int stepIndex, float delay)
     {
         _stepIndex = stepIndex;
-        if (stepIndex == data.Steps.Count - 1)
-            _hasReachedLastStep = true;
-
         BindStep();
         RefreshVisibility(delay);
     }
@@ -301,10 +299,13 @@ public class OnboardingTourView : MonoBehaviour
 
     private string FormatInstruction(OnboardingStep step)
     {
-        if (string.IsNullOrEmpty(step.InstructionHighlight))
-            return step.Instruction;
+        bool touch = ScrollSwipeCameraInput.UsesTouch;
+        string action = touch ? step.TouchInstructionHighlight : step.InstructionHighlight;
+        string instruction = touch ? step.TouchInstruction : step.Instruction;
+        if (string.IsNullOrEmpty(action))
+            return instruction;
 
-        return $"<color=#{_highlightHex}>{step.InstructionHighlight}</color> {step.Instruction}";
+        return $"<color=#{_highlightHex}>{action}</color> {instruction}";
     }
 
     private void RefreshVisibility(float delay)
@@ -343,9 +344,9 @@ public class OnboardingTourView : MonoBehaviour
     {
         if (show == _isPanelVisible && _panelTween == null)
         {
-            // Already hidden when the tour ends (e.g. dismissed on the last step): switch off straight away.
+            // A camera transition may already have faded the last card out.
             if (!show && !_isRunning)
-                Deactivate();
+                ShowCompletionNotice();
             return;
         }
 
@@ -359,8 +360,7 @@ public class OnboardingTourView : MonoBehaviour
         if (panel != null)
             _panelTween.Join(panel.DOAnchorPos(target, panelFadeDuration).SetEase(show ? Ease.OutCubic : Ease.InCubic));
 
-        // A finished tour switches the whole object off once faded, so nothing is left rendering or listening.
-        _panelTween.OnComplete(_isRunning ? _clearPanelTween : _deactivate);
+        _panelTween.OnComplete(_isRunning ? _clearPanelTween : ShowCompletionNotice);
         if (cameraSwitcher != null) cameraSwitcher.HoldInputDuring(_panelTween);
         RefreshInput();
     }
@@ -369,6 +369,24 @@ public class OnboardingTourView : MonoBehaviour
     {
         _panelTween = null;
         RefreshInput();
+    }
+
+    private void ShowCompletionNotice()
+    {
+        if (completionNotice == null)
+        {
+            Deactivate();
+            return;
+        }
+
+        // The confirmation is passive. Navigation and replay remain available while it fades.
+        completionNotice.alpha = 0f;
+        completionNotice.gameObject.SetActive(true);
+        _panelTween = DOTween.Sequence().SetUpdate(useUnscaledTime).SetLink(gameObject)
+            .Append(completionNotice.DOFade(1f, 0.16f))
+            .AppendInterval(1.6f)
+            .Append(completionNotice.DOFade(0f, 0.24f))
+            .OnComplete(_deactivate);
     }
 
     private void Deactivate()

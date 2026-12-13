@@ -80,6 +80,102 @@ body {
     opacity: 1;
 }
 
+/* Touch navigation lives outside the 16:9 canvas. The transparent space
+   between the two controls passes touches through to Unity. */
+#room-nav:not([hidden]) {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 2vw, 18px);
+    pointer-events: none;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+#room-nav button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    min-width: 104px;
+    height: 44px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    font: 600 15px "Quicksand", sans-serif;
+    color: #f5f5ff;
+    background: rgba(34, 30, 73, 0.7);
+    border: 1px solid rgba(146, 128, 255, 0.65);
+    border-radius: 24px;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#room-nav svg {
+    width: 22px;
+    height: 22px;
+    stroke: #58e0ff;
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#room-position { color: #c1bce0; font-size: 15px; text-align: center; min-width: 42px; }
+
+[data-navigation="split"] #room-nav { justify-content: space-between; }
+[data-navigation="split"] #room-nav span { display: none; }
+[data-navigation="split"] #room-nav button {
+    min-width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    opacity: 0.85;
+}
+
+[data-navigation="split"] #room-nav svg {
+    width: 34px;
+    height: 34px;
+    box-sizing: border-box;
+    padding: 6px;
+    stroke: #a0e8ff;
+    border: 1px solid rgba(139, 132, 236, 0.55);
+    border-radius: 50%;
+    background: rgba(40, 36, 82, 0.55);
+}
+
+#room-nav button:disabled { opacity: 0.4; cursor: default; }
+#room-nav[data-swiped="true"] button:enabled { opacity: 0.62; }
+#room-nav button:enabled:active,
+#room-nav button:enabled:focus-visible { opacity: 1; }
+#room-nav button:focus-visible { outline: 2px solid #58e0ff; outline-offset: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+    #room-nav button { transition: none; }
+}
+
+[data-touch] #fullscreen-btn {
+    right: max(6px, env(safe-area-inset-right, 0px));
+    bottom: max(6px, env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+    padding: 0;
+}
+
+@media (max-width: 420px) {
+    [data-navigation="row"] #room-nav button {
+        min-width: 48px;
+        font-size: 14px;
+        padding: 0 8px;
+    }
+}
+
 /* =========================
    LOADING SCREEN
 ========================= */

@@ -13,8 +13,6 @@ MonoBehaviour:
   m_Name: OnboardingTour
   m_EditorClassIdentifier: Assembly-CSharp::OnboardingTourData
   eyebrow: PORTFOLIO TOUR
-  skipLabel: Skip Tour
-  finishLabel: Finish Tour
   titleHighlightGradient:
     serializedVersion: 2
     key0: {r: 0.37, g: 0.92, b: 0.83, a: 1}
@@ -53,15 +51,20 @@ MonoBehaviour:
     description: This interactive room is my portfolio. Each wall represents a different
       part of my journey, so feel free to look around and explore each section.
     instruction: to explore the room and click highlighted screens to learn more.
-    instructionHighlight: Scroll
+    instructionHighlight: Scroll down
+    touchInstructionHighlight: Swipe up
+    touchInstruction: to explore the room and tap highlighted screens to learn more.
     instructionIcon: {fileID: 0}
   - cameraIndex: 1
     titleLead: About Me &
     titleHighlight: Projects
-    description: Get to know what I do and explore some of the projects I've worked
-      on across games, XR, education, and interactive experiences.
+    description: Get to know what I do through my profile on the left monitor. On
+      the right monitor, explore some of the projects I've worked on across games,
+      XR, education, and interactive experiences.
     instruction: on any project to take a closer look.
     instructionHighlight: Click
+    touchInstructionHighlight: Tap
+    touchInstruction: 
     instructionIcon: {fileID: 0}
   - cameraIndex: 2
     titleLead: My Career
@@ -70,6 +73,8 @@ MonoBehaviour:
       shaped how I build games and experiences.'
     instruction: 
     instructionHighlight: 
+    touchInstructionHighlight: 
+    touchInstruction: 
     instructionIcon: {fileID: 0}
   - cameraIndex: 3
     titleLead: Beyond the
@@ -79,6 +84,8 @@ MonoBehaviour:
       work."
     instruction: 
     instructionHighlight: 
+    touchInstructionHighlight: 
+    touchInstruction: 
     instructionIcon: {fileID: 0}
   - cameraIndex: 4
     titleLead: Skills & Toolkit
@@ -87,4 +94,6 @@ MonoBehaviour:
       skills I use to turn ideas into interactive experiences.
     instruction: 
     instructionHighlight: 
+    touchInstructionHighlight: 
+    touchInstruction: 
     instructionIcon: {fileID: 0}

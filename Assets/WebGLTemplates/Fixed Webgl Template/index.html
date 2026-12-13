@@ -29,6 +29,17 @@
       <div id="unity-container">
         <canvas id="unity-canvas" width="1920" height="1080"></canvas>
       </div>
+      <nav id="room-nav" aria-label="Portfolio views" hidden>
+        <button type="button" id="room-previous" aria-label="Previous view" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          <span>Previous</span>
+        </button>
+        <span id="room-position" aria-live="polite"></span>
+        <button type="button" id="room-next" aria-label="Next view" disabled>
+          <span>Next</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </nav>
       <button type="button" id="fullscreen-btn" aria-label="Enter fullscreen">⛶</button>
     </div>
 

@@ -17,6 +17,10 @@ public class OnboardingStep
     [SerializeField, TextArea(1, 3)] private string instruction;
     [Tooltip("Optional word in front of the instruction, drawn in the highlight colour (e.g. \"Scroll\").")]
     [SerializeField] private string instructionHighlight;
+    [Tooltip("Action shown on touch devices. Leave empty to use the desktop wording.")]
+    [SerializeField] private string touchInstructionHighlight;
+    [Tooltip("Optional touch-specific wording after the action. Defaults to the desktop instruction.")]
+    [SerializeField, TextArea(1, 3)] private string touchInstruction;
     [SerializeField] private Sprite instructionIcon;
 
     public int CameraIndex => cameraIndex;
@@ -25,8 +29,12 @@ public class OnboardingStep
     public string Description => description;
     public string Instruction => instruction;
     public string InstructionHighlight => instructionHighlight;
+    public string TouchInstructionHighlight => string.IsNullOrEmpty(touchInstructionHighlight)
+        ? instructionHighlight : touchInstructionHighlight;
+    public string TouchInstruction => string.IsNullOrEmpty(touchInstruction) ? instruction : touchInstruction;
     public Sprite InstructionIcon => instructionIcon;
-    public bool HasInstruction => !string.IsNullOrEmpty(instruction) || !string.IsNullOrEmpty(instructionHighlight);
+    public bool HasInstruction => !string.IsNullOrEmpty(instruction) || !string.IsNullOrEmpty(instructionHighlight)
+                                  || !string.IsNullOrEmpty(touchInstructionHighlight);
 }
 
 [CreateAssetMenu(

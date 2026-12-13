@@ -106,3 +106,16 @@ mergeInto(LibraryManager.library, {
         PortfolioLinks.open({url: UTF8ToString(url), fileName: UTF8ToString(name), mode: mode});
     }
 });
+
+// Two-way navigation between Unity and the touch controls in the WebGL page.
+mergeInto(LibraryManager.library, {
+  PortfolioRoomHasTouch: function () {
+    var coarse = window.matchMedia("(pointer: coarse)").matches;
+    var mouse = window.matchMedia("(pointer: fine) and (hover: hover)").matches;
+    return coarse || (navigator.maxTouchPoints > 0 && !mouse) ? 1 : 0;
+  },
+  PortfolioRoomState: function (receiver, index, count, canGoBack, locked, hidden, hasSwiped) {
+    var update = window["updatePortfolioNavigation"];
+    if (update) update(UTF8ToString(receiver), index, count, !!canGoBack, !!locked, !!hidden, !!hasSwiped);
+  }
+});
