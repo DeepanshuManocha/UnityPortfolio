@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5005c4f8a5666e4d9771b2e1cacdfdd, type: 3}
+  m_Name: Pall-SENSE
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectData
+  isHidden: 0
+  title: Pall-SENSE
+  shortDescription: Palliative care training for doctors
+  thumbnail: {fileID: 0}
+  outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
+  categories:
+  - {fileID: 11400000, guid: 33490e2db5e612044a2e7c726d495b5f, type: 2}
+  tags:
+  - label: Patient Profiles
+    color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
+  - label: 3D Animation
+    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  - label: Palliative Care
+    color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
+  about: In Pall-SENSE, clinicians practise recognising <b>nonverbal signs of pain
+    and respiratory distress</b> in four virtual patients receiving palliative care.
+    They observe breathing patterns, respiratory rate and accessory muscle use, then
+    score pain with <b>PAINAD</b> and respiratory distress with <b>RDOS</b>.
+  role: As <b>Project Manager</b>, I translated TTSH clinicians' requirements into
+    behaviour for each patient. I coordinated one developer and the 3D artists, managed
+    client reviews and delivered the final build.
+  externalLinks:
+  - label: Instagram post
+    url: https://www.instagram.com/p/DeeDrOgE9lB/?img_index=1
+  media: []
+  techStack:
+  - {fileID: 11400000, guid: b0bb8462bad442c4b9141967b6094e3e, type: 2}

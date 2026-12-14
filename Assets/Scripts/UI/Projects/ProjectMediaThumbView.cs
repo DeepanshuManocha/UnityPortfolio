@@ -30,7 +30,7 @@ public readonly struct ProjectMediaThumbModel
 public class ProjectMediaThumbView : MonoBehaviour, IUIItemView<ProjectMediaThumbModel>
 {
     [SerializeField] private Image image;
-    [Tooltip("Optional. Envelope Parent makes the image fill (and crop to) its masked frame.")]
+    [Tooltip("Keeps the entire image visible, including the edges of wide screenshots.")]
     [SerializeField] private AspectRatioFitter imageFitter;
     [Tooltip("Shows a video's first frame when the media item has no image.")]
     [SerializeField] private RawImage posterImage;
@@ -60,6 +60,10 @@ public class ProjectMediaThumbView : MonoBehaviour, IUIItemView<ProjectMediaThum
     {
         _model = model;
         ProjectMedia media = model.Media;
+        // The original scene and thumbnail prefab use EnvelopeParent, which crops wide screenshots.
+        if (imageFitter != null) imageFitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        if (posterFitter != null) posterFitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        if (image != null) image.preserveAspect = true;
         UIBinding.SetSprite(image, media?.Image, imageFitter);
         UIBinding.SetActive(videoBadge, media != null && media.IsVideo);
         UIBinding.SetActive(selectedState, model.IsSelected);

@@ -32,6 +32,21 @@ public class ProjectDetailView : MonoBehaviour
     [Tooltip("Hidden when the project has no media, so the text takes the full width.")]
     [SerializeField] private GameObject heroRoot;
     [SerializeField] private ProjectMediaViewer heroViewer;
+    [Tooltip("Minimum preview height in canvas units. The column width and available height take priority to avoid cropping.")]
+    [SerializeField, Min(1f)] private float minMediaHeight = 320f;
+    [Tooltip("Maximum preview height before reserving space for the thumbnails.")]
+    [SerializeField, Min(1f)] private float maxMediaHeight = 620f;
+
+    [Header("Canvas Layout")]
+    [SerializeField] private RectTransform content;
+    [SerializeField] private HorizontalLayoutGroup columns;
+    [SerializeField] private ScrollRect description;
+    [SerializeField] private RectTransform linkRow;
+    [SerializeField] private VerticalLayoutGroup gallery;
+    [SerializeField] private LayoutElement mediaSlot;
+    [SerializeField] private RectTransform footer;
+    [SerializeField] private Button previousProject;
+    [SerializeField] private Button nextProject;
 
     [Header("About & Role")]
     [SerializeField] private GameObject aboutRoot;
@@ -80,8 +95,10 @@ public class ProjectDetailView : MonoBehaviour
     private readonly List<ProjectMediaThumbModel> _thumbModels = new();
     private readonly List<UIOptionModel> _dotModels = new();
     private readonly List<TechStackItem> _techItems = new();
+    private readonly List<ProjectLinkButton> _linkButtons = new();
 
-    private UnityAction<ProjectData> _openProject;
+    private readonly Dictionary<ProjectsSectionView, UnityAction<ProjectData>> _sourceListeners = new();
+    private ProjectsSectionView _source;
     private Action<int> _thumbClicked;
     private Action<int> _dotClicked;
     private TweenCallback _deactivateModal;
@@ -101,7 +118,7 @@ public class ProjectDetailView : MonoBehaviour
 
     private void Awake()
     {
-        _openProject = Open;
+        if (heroViewer != null) heroViewer.FrameChanged += SizeMedia;
         _thumbClicked = SelectMedia;
         _dotClicked = ShowMediaPage;
         _deactivateModal = DeactivateModal;
@@ -113,6 +130,8 @@ public class ProjectDetailView : MonoBehaviour
         AddListener(backdropButton, Close);
         AddListener(previousMediaButton, PreviousMediaPage);
         AddListener(nextMediaButton, NextMediaPage);
+        AddListener(previousProject, PreviousProject);
+        AddListener(nextProject, NextProject);
 
         if (!_isOpen && modalRoot != null)
             modalRoot.SetActive(false);
@@ -120,10 +139,13 @@ public class ProjectDetailView : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (heroViewer != null) heroViewer.FrameChanged -= SizeMedia;
         RemoveListener(closeButton, Close);
         RemoveListener(backdropButton, Close);
         RemoveListener(previousMediaButton, PreviousMediaPage);
         RemoveListener(nextMediaButton, NextMediaPage);
+        RemoveListener(previousProject, PreviousProject);
+        RemoveListener(nextProject, NextProject);
     }
 
     private void OnEnable()
@@ -131,20 +153,22 @@ public class ProjectDetailView : MonoBehaviour
         if (projectSources.Count == 0)
             projectSources.AddRange(FindObjectsByType<ProjectsSectionView>(FindObjectsInactive.Include));
 
-        for (int i = 0; i < projectSources.Count; i++)
+        foreach (ProjectsSectionView source in projectSources)
         {
-            if (projectSources[i] != null)
-                projectSources[i].ProjectSelected.AddListener(_openProject);
+            if (source == null || _sourceListeners.ContainsKey(source)) continue;
+            UnityAction<ProjectData> handler = project => OpenFrom(source, project);
+            _sourceListeners.Add(source, handler);
+            source.ProjectSelected.AddListener(handler);
         }
     }
 
     private void OnDisable()
     {
-        for (int i = 0; i < projectSources.Count; i++)
+        foreach (var pair in _sourceListeners)
         {
-            if (projectSources[i] != null)
-                projectSources[i].ProjectSelected.RemoveListener(_openProject);
+            if (pair.Key != null) pair.Key.ProjectSelected.RemoveListener(pair.Value);
         }
+        _sourceListeners.Clear();
 
         _animation?.Kill();
         _animation = null;
@@ -161,9 +185,22 @@ public class ProjectDetailView : MonoBehaviour
 
     public void Open(ProjectData project)
     {
+        // Direct calls can also use navigation when the project belongs to a bound section.
+        foreach (var source in projectSources)
+        {
+            if (source == null || !source.ContainsProject(project)) continue;
+            OpenFrom(source, project);
+            return;
+        }
+        OpenFrom(null, project);
+    }
+
+    private void OpenFrom(ProjectsSectionView source, ProjectData project)
+    {
         if (project == null)
             return;
 
+        _source = source;
         _project = project;
         bool wasOpen = _isOpen;
         if (!wasOpen)
@@ -175,7 +212,8 @@ public class ProjectDetailView : MonoBehaviour
         }
 
         // Bind while active so new views initialise and layouts rebuild this frame.
-        Bind(project);
+        Bind(project, source != null && source.AdjacentProject(project, false) != null,
+            source != null && source.AdjacentProject(project, true) != null);
         if (!wasOpen)
             PlayAnimation(true);
 
@@ -188,6 +226,7 @@ public class ProjectDetailView : MonoBehaviour
             return;
 
         _isOpen = false;
+        WebLinkOpener.CancelPress();
         // Keep background controls and camera input locked through the closing fade.
         PlayAnimation(false);
         closed?.Invoke();
@@ -226,15 +265,43 @@ public class ProjectDetailView : MonoBehaviour
         ShowMediaPage(_mediaPage - 1);
     }
 
-    private void Bind(ProjectData project)
+#if UNITY_EDITOR
+    // Use the normal data binding without opening a live modal, blocking input or playing a tween.
+    public void PreviewInEditor(ProjectData project, bool hasPrevious, bool hasNext)
     {
+        if (Application.isPlaying || project == null) return;
+
+        _linkButtons.Clear();
+        modalRoot.SetActive(true);
+        _project = project;
+        Bind(project, hasPrevious, hasNext);
+    }
+#endif
+
+    private void Bind(ProjectData project, bool hasPrevious, bool hasNext)
+    {
+        int mediaCount = project.Media.Count;
+        bool hasMedia = mediaCount > 0;
+        BindProjectNavigation(hasPrevious, hasNext);
+        // Text-only projects use the gallery's space. Reverse the type increase on
+        // leaving that layout, keeping the sizes authored on the actual TMP labels.
+        if (gallery.gameObject.activeSelf != hasMedia)
+        {
+            float change = hasMedia ? -5f : 5f;
+            if (aboutText != null) aboutText.fontSize += change;
+            if (roleText != null) roleText.fontSize += change;
+        }
+
         UIBinding.SetText(titleText, project.Title);
         UIBinding.SetText(subtitleText, project.ShortDescription);
         BindBlock(aboutRoot, aboutText, project.About);
         BindBlock(roleRoot, roleText, project.Role);
+        BindExternalLinks(project.ExternalLinks);
 
-        IReadOnlyList<ProjectMedia> media = project.Media;
-        int mediaCount = media.Count;
+        if (!hasMedia && heroViewer != null)
+            heroViewer.Show(null);
+        UIBinding.SetActive(gallery, hasMedia);
+
         UIBinding.SetActive(heroRoot, mediaCount > 0);
         UIBinding.SetActive(mediaRoot, mediaCount > 1);
 
@@ -245,14 +312,125 @@ public class ProjectDetailView : MonoBehaviour
             SelectMedia(0);
 
         BindTechStack(project.TechStack);
+        LayoutContent(hasMedia);
+    }
+
+    private float NavigationHeight => footer.gameObject.activeSelf ? footer.rect.height + gallery.spacing : 0f;
+
+    private void SizeMedia()
+    {
+        if (mediaSlot == null || heroViewer == null || heroViewer.Media == null) return;
+
+        // The gallery's padding and spacing are authored in the Canvas.
+        float available = ((RectTransform)gallery.transform).rect.height - gallery.padding.vertical - NavigationHeight;
+        if (mediaRoot.activeSelf)
+            available -= gallery.spacing + LayoutUtility.GetPreferredHeight((RectTransform)mediaRoot.transform);
+
+        var media = heroViewer.Media;
+        float height = !media.IsVideo && media.Image != null ? media.Image.rect.height : maxMediaHeight;
+        height = Mathf.Clamp(height, Mathf.Min(minMediaHeight, maxMediaHeight), maxMediaHeight);
+        float fit = Mathf.Min(((RectTransform)gallery.transform).rect.width / heroViewer.FrameAspect, available);
+        mediaSlot.preferredHeight = Mathf.Max(0f, Mathf.Min(height, fit));
+    }
+
+    private void SizeThumbnails(int count, bool hasPages)
+    {
+        if (gallery == null || count == 0 || mediaThumbs.Views.Count < count) return;
+
+        // The original 320 x 180 tiles were designed for a full-width row. Reserve
+        // space for both paging controls and keep the last page the same tile size.
+        var thumbs = mediaThumbs.Container;
+        var strip = (RectTransform)thumbs.parent;
+        var row = strip.GetComponent<HorizontalLayoutGroup>();
+        var tiles = thumbs.GetComponent<HorizontalLayoutGroup>();
+        int slots = hasPages ? Mathf.Max(1, thumbsPerPage) : count;
+        float space = ((RectTransform)gallery.transform).rect.width - row.padding.horizontal - tiles.padding.horizontal
+            - tiles.spacing * (slots - 1);
+        if (hasPages)
+        {
+            space -= 2f * row.spacing;
+            if (previousMediaButton != null)
+                space -= LayoutUtility.GetPreferredWidth((RectTransform)previousMediaButton.transform);
+            if (nextMediaButton != null)
+                space -= LayoutUtility.GetPreferredWidth((RectTransform)nextMediaButton.transform);
+        }
+        float width = Mathf.Clamp(Mathf.Floor(space / slots), 1f, 320f);
+        float height = width * 9f / 16f;
+        SetTileHeight(strip, height);
+        SetTileHeight(thumbs, height);
+        for (int i = 0; i < count; i++)
+        {
+            var tile = mediaThumbs.Views[i].GetComponent<LayoutElement>();
+            tile.minWidth = 0f;
+            tile.preferredWidth = width;
+            tile.minHeight = tile.preferredHeight = height;
+        }
+    }
+
+    private static void SetTileHeight(RectTransform target, float height)
+    {
+        var element = target.GetComponent<LayoutElement>();
+        element.minHeight = element.preferredHeight = height;
+    }
+
+    private void LayoutContent(bool hasMedia)
+    {
+        // Only a full-width description needs to clear the close and project buttons.
+        columns.padding.right = hasMedia ? 0 : Mathf.CeilToInt(((RectTransform)closeButton.transform).rect.width) + 10;
+        columns.padding.bottom = hasMedia ? 0 : Mathf.CeilToInt(NavigationHeight);
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+        if (hasMedia)
+        {
+            if (mediaRoot.activeSelf && mediaThumbs.IsValid)
+                SizeThumbnails(_thumbModels.Count, _mediaPageCount > 1);
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            SizeMedia();
+        }
+
+        // The viewport stays in place even when no scrolling is needed. Its Content
+        // Size Fitter measures the bound text at the final column width.
+        description.StopMovement();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(description.content);
+        description.content.anchoredPosition = Vector2.zero;
+        description.enabled = description.content.rect.height > description.viewport.rect.height + 0.5f;
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+    }
+
+    private void BindExternalLinks(IReadOnlyList<ProjectExternalLink> links)
+    {
+        if (linkRow == null) return;
+        if (Application.isPlaying) WebLinkOpener.CancelPress();
+        if (_linkButtons.Count == 0)
+            linkRow.GetComponentsInChildren(true, _linkButtons);
+        if (_linkButtons.Count == 0) return;
+
+        int count = 0;
+        foreach (var link in links)
+        {
+            if (link == null || !link.TryGetUrl(out string url)) continue;
+            if (count == _linkButtons.Count)
+                _linkButtons.Add(Instantiate(_linkButtons[0], linkRow, false));
+
+            var button = _linkButtons[count++];
+            UIBinding.SetActive(button, true);
+            button.Bind(link.Label, url);
+        }
+
+        for (int i = count; i < _linkButtons.Count; i++)
+            UIBinding.SetActive(_linkButtons[i], false);
+        UIBinding.SetActive(linkRow, count > 0);
     }
 
     private static void BindBlock(GameObject root, TMP_Text text, string value)
     {
         bool hasValue = !string.IsNullOrEmpty(value);
         UIBinding.SetActive(root, hasValue);
-        if (hasValue)
+        if (hasValue && text != null)
+        {
+            text.richText = true;
             UIBinding.SetText(text, value);
+        }
     }
 
     private void BindMediaStrip()
@@ -264,7 +442,7 @@ public class ProjectDetailView : MonoBehaviour
 
         _thumbModels.Clear();
         for (int i = start; i < end; i++)
-            _thumbModels.Add(new ProjectMediaThumbModel(i, media[i], i == _selectedMedia, _thumbClicked, posterCache));
+            _thumbModels.Add(new ProjectMediaThumbModel(i, media[i], i == _selectedMedia, _thumbClicked, Application.isPlaying ? posterCache : null));
         mediaThumbs.Bind(_thumbModels);
 
         bool hasPages = _mediaPageCount > 1;
@@ -294,10 +472,37 @@ public class ProjectDetailView : MonoBehaviour
                 _techItems.Add(items[i]);
         }
 
+        if (techStackRoot == null) return;
         bool isVisible = showTechStack && _techItems.Count > 0;
         UIBinding.SetActive(techStackRoot, isVisible);
         if (isVisible)
             techStack.Bind(_techItems);
+    }
+
+    private void BindProjectNavigation(bool previous, bool next)
+    {
+        UIBinding.SetActive(footer, previous || next);
+        SetDirectionEnabled(previousProject, previous);
+        SetDirectionEnabled(nextProject, next);
+    }
+
+    private void PreviousProject() => MoveProject(false);
+    private void NextProject() => MoveProject(true);
+
+    private void MoveProject(bool forward)
+    {
+        if (!_isOpen || _animation != null || _source == null) return;
+        ProjectData target = _source.AdjacentProject(_project, forward);
+        if (target == null) return;
+
+        _source.RevealProject(target);
+        OpenFrom(_source, target);
+    }
+
+    private static void SetDirectionEnabled(Button button, bool enabled)
+    {
+        button.interactable = enabled;
+        button.GetComponent<CanvasGroup>().alpha = enabled ? 1f : 0.45f;
     }
 
     private void PlayAnimation(bool isOpening)

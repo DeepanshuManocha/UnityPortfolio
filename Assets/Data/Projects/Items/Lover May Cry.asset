@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5005c4f8a5666e4d9771b2e1cacdfdd, type: 3}
+  m_Name: Lover May Cry
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectData
+  isHidden: 0
+  title: Lover May Cry
+  shortDescription: A game built around the theme of repair
+  thumbnail: {fileID: 0}
+  outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
+  categories:
+  - {fileID: 11400000, guid: cab6c937200124d4ebf36883ced82210, type: 2}
+  tags:
+  - label: Game Jam
+    color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
+  - label: 48 Hours
+    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  - label: 2020
+    color: {r: 0.93, g: 0.28, b: 0.6, a: 1}
+  about: A game made for the 2020 Hashstash Studios game jam, inspired by the theme
+    <b>Repair</b>.
+  role: I developed the game within the jam's <b>48-hour deadline</b>.
+  externalLinks: []
+  media: []
+  techStack: []

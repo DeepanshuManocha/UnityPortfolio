@@ -10,19 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c5005c4f8a5666e4d9771b2e1cacdfdd, type: 3}
-  m_Name: Childrens Imaging Prep App
+  m_Name: Space Rash
   m_EditorClassIdentifier: Assembly-CSharp::ProjectData
   isHidden: 0
-  title: Children's Imaging Prep App
-  shortDescription: Interactive app to prepare children for medical imaging
+  title: Space Rash
+  shortDescription: A 2D game set in space
   thumbnail: {fileID: 0}
-  outlineColor: {r: 0.09803922, g: 0.2509804, b: 0.4, a: 0.69803923}
+  outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
-  - {fileID: 11400000, guid: 33490e2db5e612044a2e7c726d495b5f, type: 2}
+  - {fileID: 11400000, guid: cab6c937200124d4ebf36883ced82210, type: 2}
   tags:
-  - label: Game-like Experience
+  - label: 2D
     color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
-  - label: Visual Storytelling
+  - label: Space
     color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
-  - label: Engagement
-    color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
+  - label: Game Dev
+    color: {r: 0.93, g: 0.28, b: 0.6, a: 1}
+  about: A personal <b>2D game</b> set in space.
+  role: I developed Space Rash in <b>Unity</b>.
+  externalLinks: []
+  media: []
+  techStack:
+  - {fileID: 11400000, guid: e81470a9a7897c445bdb82a53670261d, type: 2}

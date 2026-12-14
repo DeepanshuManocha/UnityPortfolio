@@ -14,7 +14,6 @@ public class UIItemViewList<TData, TView> where TView : Component, IUIItemView<T
     [SerializeField] private RectTransform container;
 
     private readonly List<TView> _views = new();
-    private bool _hasAdoptedExistingViews;
 
     public IReadOnlyList<TView> Views => _views;
     public RectTransform Container => container;
@@ -48,10 +47,12 @@ public class UIItemViewList<TData, TView> where TView : Component, IUIItemView<T
 
     private void AdoptExistingViews()
     {
-        if (_hasAdoptedExistingViews)
+        // Re-read the authored children when previewing after edits, undo or a
+        // script reload. In Play mode the populated pool is the cache.
+        if (_views.Count > 0 && Application.isPlaying)
             return;
 
-        _hasAdoptedExistingViews = true;
+        _views.Clear();
         for (int i = 0; i < container.childCount; i++)
         {
             if (container.GetChild(i).TryGetComponent(out TView view))

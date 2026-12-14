@@ -93,7 +93,8 @@ public static class UIBinding
         if (graphics == null)
             return;
 
-        if (baseAlphas == null)
+        // Unity can restore an uninitialised array as an empty one on script reload.
+        if (baseAlphas == null || baseAlphas.Length != graphics.Length)
         {
             baseAlphas = new float[graphics.Length];
             for (int i = 0; i < graphics.Length; i++)

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5005c4f8a5666e4d9771b2e1cacdfdd, type: 3}
+  m_Name: MicroMentor ICSI 2.0
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectData
+  isHidden: 0
+  title: MicroMentor ICSI 2.0
+  shortDescription: Portable simulator with custom controls
+  thumbnail: {fileID: 0}
+  outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
+  categories:
+  - {fileID: 11400000, guid: 33490e2db5e612044a2e7c726d495b5f, type: 2}
+  - {fileID: 11400000, guid: ac40cfb0280049741ad1d17757cfc3be, type: 2}
+  tags:
+  - label: Hardware
+    color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
+  - label: 3D Simulation
+    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  - label: Local AI
+    color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
+  about: 'MicroMentor helps trainees develop the micromanipulation skills needed
+    for intracytoplasmic sperm injection (ICSI). The simulator runs offline on a
+    <b>mini PC</b> and uses <b>custom 3D-printed hardware</b> to replicate the joysticks
+    and dials of an ICSI microscope. Trainees build spatial awareness through 3D
+    mini-games, then progress from guided tasks to independent practice and automated
+    assessment.
+
+
+    Instructors can compare individual and cohort results and review
+    personalised feedback from a <b>locally hosted language model</b>.'
+  role: As <b>Lead Developer</b>, I guided two junior developers through the second
+    version of MicroMentor. We integrated the physical controls with a 3D model that
+    responds to motion, contact and equipment faults, then connected assessment results
+    to the trainer dashboard.
+  externalLinks: []
+  media:
+  - image: {fileID: 1624076489, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
+    videoPath: 
+  - image: {fileID: -367616361, guid: f5cf43dc9f746e04cbd54dfcfe1db389, type: 3}
+    videoPath: 
+  - image: {fileID: -222115284, guid: f5cf43dc9f746e04cbd54dfcfe1db389, type: 3}
+    videoPath: 
+  - image: {fileID: -1264132083, guid: f5cf43dc9f746e04cbd54dfcfe1db389, type: 3}
+    videoPath: 
+  - image: {fileID: -442285021, guid: f5cf43dc9f746e04cbd54dfcfe1db389, type: 3}
+    videoPath: 
+  - image: {fileID: -772241310, guid: f5cf43dc9f746e04cbd54dfcfe1db389, type: 3}
+    videoPath: 
+  - image: {fileID: 2018233937, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
+    videoPath: 
+  techStack:
+  - {fileID: 11400000, guid: e81470a9a7897c445bdb82a53670261d, type: 2}
+  - {fileID: 11400000, guid: fb00238c781779446999af1af94708d2, type: 2}
+  - {fileID: 11400000, guid: bc055a346b122a044be171cdd77424c5, type: 2}
+  - {fileID: 11400000, guid: b592e94893a3c774a86a347d2df292d3, type: 2}

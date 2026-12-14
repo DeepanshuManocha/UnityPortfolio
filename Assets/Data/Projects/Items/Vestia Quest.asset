@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5005c4f8a5666e4d9771b2e1cacdfdd, type: 3}
+  m_Name: Vestia Quest
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectData
+  isHidden: 0
+  title: Vestia Quest
+  shortDescription: Vestibular training on mobile and in XR
+  thumbnail: {fileID: 0}
+  outlineColor: {r: 0.09803922, g: 0.2509804, b: 0.4, a: 0.69803923}
+  categories:
+  - {fileID: 11400000, guid: 3f388a2578df9ed42865eb65d44ebe11, type: 2}
+  - {fileID: 11400000, guid: 33490e2db5e612044a2e7c726d495b5f, type: 2}
+  tags:
+  - label: Mixed Reality
+    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  - label: QR Login
+    color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
+  - label: Clinical Training
+    color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
+  about: 'In Vestia Quest''s <b>flipped classroom</b>, physiotherapists complete
+    mobile lessons before assessing a virtual patient in an <b>IoT-enabled XR simulation</b>.
+    This blended approach includes <b>just-in-time (JIT) training</b> to help them
+    recognise physical signs of vestibular disorders and perform rehabilitation techniques
+    with accuracy and confidence.
+
+
+    In a pilot with 22 physiotherapists, the
+    mixed reality group scored <b>12.5 percentage points higher</b> on the clinical
+    assessment. Median scores were <b>70% for mixed reality</b> and <b>57.5% for
+    traditional training</b>.'
+  role: As <b>Lead Developer</b>, I connected the mobile app, headset and dashboard
+    for Khoo Teck Puat Hospital (KTPH). I worked with clinicians to translate the
+    angle, speed, sequence and timing of head movements into scoring rules.
+  externalLinks:
+  - label: Lianhe Zaobao
+    url: https://www.zaobao.com.sg/news/singapore/story20261006-9794467
+  - label: Instagram post
+    url: https://www.instagram.com/p/DgXCGcBE12E/?img_index=1
+  - label: Dashboard
+    url: https://vestiaquest.com/
+  media:
+  - image: {fileID: 1169886607, guid: 408ac83b90283654b8ac68f8548a2e03, type: 3}
+    videoPath: 
+  - image: {fileID: -636656556, guid: 408ac83b90283654b8ac68f8548a2e03, type: 3}
+    videoPath: 
+  - image: {fileID: -589655904, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
+    videoPath: 
+  - image: {fileID: 0}
+    videoPath: VestiaQuest.mp4
+  techStack:
+  - {fileID: 11400000, guid: e81470a9a7897c445bdb82a53670261d, type: 2}
+  - {fileID: 11400000, guid: 79fd5222694a0224380f41010e246bf3, type: 2}
+  - {fileID: 11400000, guid: 696dcfce6a3afe24cbe34e41572f64d8, type: 2}
+  - {fileID: 11400000, guid: 5b7e51e6b85c3564e9064353405e7f74, type: 2}

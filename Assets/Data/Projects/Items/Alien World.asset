@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5005c4f8a5666e4d9771b2e1cacdfdd, type: 3}
+  m_Name: Alien World
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectData
+  isHidden: 0
+  title: Alien World
+  shortDescription: A mining game with a virtual economy
+  thumbnail: {fileID: 0}
+  outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
+  categories:
+  - {fileID: 11400000, guid: cab6c937200124d4ebf36883ced82210, type: 2}
+  tags:
+  - label: Blockchain
+    color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
+  - label: Economy
+    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  - label: Mining
+    color: {r: 0.93, g: 0.28, b: 0.6, a: 1}
+  about: A mining game connects player actions to a <b>blockchain-based virtual economy</b>
+    that uses Trillium as its currency.
+  role: I worked on <b>mining gameplay</b> in Unity and connected it to the in-game
+    economy.
+  externalLinks: []
+  media: []
+  techStack:
+  - {fileID: 11400000, guid: e81470a9a7897c445bdb82a53670261d, type: 2}
+  - {fileID: 11400000, guid: cdcf657a9cd93ec4ba6b46e09f16258a, type: 2}

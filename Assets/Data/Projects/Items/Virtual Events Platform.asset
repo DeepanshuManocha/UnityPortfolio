@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5005c4f8a5666e4d9771b2e1cacdfdd, type: 3}
+  m_Name: Virtual Events Platform
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectData
+  isHidden: 0
+  title: Virtual Events Platform
+  shortDescription: Virtual exhibits and live seminars
+  thumbnail: {fileID: 0}
+  outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
+  categories:
+  - {fileID: 11400000, guid: ac40cfb0280049741ad1d17757cfc3be, type: 2}
+  - {fileID: 11400000, guid: 2679114f7ef98354f8305183debc68d0, type: 2}
+  tags:
+  - label: WebGL
+    color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
+  - label: Live Seminars
+    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  - label: Modular Design
+    color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
+  about: A browser-based exhibition venue offers <b>48 sponsor booths across two
+    halls</b> and an auditorium for live seminars. Visitors can explore sponsor materials
+    and attend talks in one place.
+  role: I built the WebGL halls with <b>reusable booth templates</b>. The events
+    team could replace sponsor content and onboard new exhibitors without rebuilding
+    the venue.
+  externalLinks: []
+  media: []
+  techStack:
+  - {fileID: 11400000, guid: d2ad63506bbd1f64fa475be37d109780, type: 2}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5005c4f8a5666e4d9771b2e1cacdfdd, type: 3}
+  m_Name: APSN PAHOM
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectData
+  isHidden: 0
+  title: APSN PAHOM
+  shortDescription: Self-paced hotel job training
+  thumbnail: {fileID: 0}
+  outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
+  categories:
+  - {fileID: 11400000, guid: 33490e2db5e612044a2e7c726d495b5f, type: 2}
+  tags:
+  - label: Accessibility
+    color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
+  - label: QR Login
+    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  - label: Job Skills
+    color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
+  about: An iPad app lets learners with special educational needs practise <b>hotel
+    and accommodation tasks</b> at their own pace. Each student has a personal QR
+    code for signing in on a shared device.
+  role: I was one of <b>two developers</b> on the app. I built the <b>training mission</b>
+    and created its animations.
+  externalLinks: []
+  media: []
+  techStack:
+  - {fileID: 11400000, guid: 5bf1f65e15739c0419cd75056ced8682, type: 2}
+  - {fileID: 11400000, guid: 5b7e51e6b85c3564e9064353405e7f74, type: 2}

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5005c4f8a5666e4d9771b2e1cacdfdd, type: 3}
+  m_Name: Dive & Discover
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectData
+  isHidden: 0
+  title: Dive & Discover
+  shortDescription: Explore the ocean in VR or a GeoDome
+  thumbnail: {fileID: 0}
+  outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
+  categories:
+  - {fileID: 11400000, guid: 3f388a2578df9ed42865eb65d44ebe11, type: 2}
+  - {fileID: 11400000, guid: 33490e2db5e612044a2e7c726d495b5f, type: 2}
+  tags:
+  - label: OceanX
+    color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
+  - label: VR Storytelling
+    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  - label: GeoDome
+    color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
+  about: 'Young players pilot a virtual <b>OceanX submersible</b> through deep waters
+    around the Seychelles. The expedition introduces them to local marine life and
+    careers in ocean science. They can dive solo in <b>VR</b> or share the expedition
+    inside a <b>GeoDome</b>.
+
+
+    The game ran aboard OceanXplorer and was showcased
+    at the <b>2025 UN Ocean Conference</b> in Nice, France.'
+  role: I handled <b>technical delivery and client communication</b>. I developed
+    the Quest 3 experience and adapted the same story for projection across multiple
+    GeoDome surfaces.
+  externalLinks: []
+  media:
+  - image: {fileID: 0}
+    videoPath: Dive-And-Discover.mp4
+  - image: {fileID: -1941874081, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
+    videoPath: 
+  - image: {fileID: -1604169301, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
+    videoPath: 
+  - image: {fileID: 1881729312, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
+    videoPath: 
+  techStack:
+  - {fileID: 11400000, guid: 83dc970f5ffd00e44894e8c89db26c2d, type: 2}
+  - {fileID: 11400000, guid: f14b40abbc19a8a41802f5cdc0aa69df, type: 2}

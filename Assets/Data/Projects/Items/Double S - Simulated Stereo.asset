@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5005c4f8a5666e4d9771b2e1cacdfdd, type: 3}
+  m_Name: Double S - Simulated Stereo
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectData
+  isHidden: 0
+  title: Double S
+  shortDescription: Simulated Stereo for the web
+  thumbnail: {fileID: 0}
+  outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
+  categories:
+  - {fileID: 11400000, guid: 3f388a2578df9ed42865eb65d44ebe11, type: 2}
+  - {fileID: 11400000, guid: ac40cfb0280049741ad1d17757cfc3be, type: 2}
+  tags:
+  - label: 360 Scenes
+    color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
+  - label: Stereoscopy
+    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  - label: Web 3D
+    color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
+  about: Double S, short for Simulated Stereo, brings <b>stereoscopic 360-degree
+    scenes</b> and 3D simulations together in a web browser. Visitors can start any
+    experience in one click.
+  role: I built the <b>Three.js and Node.js</b> application and gave the different
+    simulations a shared way to launch and switch scenes.
+  externalLinks: []
+  media: []
+  techStack:
+  - {fileID: 11400000, guid: cdfc0ccdad5dda04f9efaf40ff1bab43, type: 2}
+  - {fileID: 11400000, guid: 30b13f77eb58d7e4cb3408db1640cc78, type: 2}

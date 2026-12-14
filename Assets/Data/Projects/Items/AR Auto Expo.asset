@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5005c4f8a5666e4d9771b2e1cacdfdd, type: 3}
+  m_Name: AR Auto Expo
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectData
+  isHidden: 0
+  title: AR Auto Expo
+  shortDescription: An AR car exhibition at home
+  thumbnail: {fileID: 0}
+  outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
+  categories:
+  - {fileID: 11400000, guid: 3f388a2578df9ed42865eb65d44ebe11, type: 2}
+  - {fileID: 11400000, guid: cab6c937200124d4ebf36883ced82210, type: 2}
+  tags:
+  - label: AR
+    color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
+  - label: Vehicles
+    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  - label: Game Design
+    color: {r: 0.93, g: 0.28, b: 0.6, a: 1}
+  about: A personal prototype brings an <b>augmented reality car exhibition</b> into
+    the viewer's surroundings and combines the exhibits with a game.
+  role: I used <b>Unity and ARCore</b> to display the vehicles in the viewer's space
+    and built the interactive game component.
+  externalLinks: []
+  media: []
+  techStack:
+  - {fileID: 11400000, guid: e81470a9a7897c445bdb82a53670261d, type: 2}
+  - {fileID: 11400000, guid: fc2a12a7da6ad1243b2920ff3dcccca5, type: 2}

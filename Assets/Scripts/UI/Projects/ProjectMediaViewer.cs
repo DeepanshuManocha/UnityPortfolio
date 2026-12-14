@@ -12,8 +12,9 @@ using UnityEngine.Video;
 [DisallowMultipleComponent]
 public class ProjectMediaViewer : MonoBehaviour
 {
+    [SerializeField] private AspectRatioFitter frameFitter;
     [SerializeField] private Image image;
-    [Tooltip("Optional. Envelope Parent makes the image fill (and crop to) its masked frame.")]
+    [Tooltip("Keeps the entire image visible, including the edges of wide screenshots.")]
     [SerializeField] private AspectRatioFitter imageFitter;
 
     [Header("Video")]
@@ -48,6 +49,9 @@ public class ProjectMediaViewer : MonoBehaviour
     private float _seekStartTime;
     private int _shownSecond = -1;
     private int _shownLength = -1;
+
+    internal event Action FrameChanged;
+    internal float FrameAspect => frameFitter != null ? frameFitter.aspectRatio : 1f;
 
     public ProjectMedia Media => _media;
     public bool IsPlaying => videoPlayer != null && videoPlayer.isPlaying;
@@ -129,13 +133,24 @@ public class ProjectMediaViewer : MonoBehaviour
     {
         StopVideo();
         _media = media;
+        // The original scene and thumbnail prefab use EnvelopeParent, which crops wide screenshots.
+        if (imageFitter != null) imageFitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        if (videoFitter != null) videoFitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        if (image != null) image.preserveAspect = true;
         UIBinding.SetSprite(image, media?.Image, imageFitter);
+        if (frameFitter != null)
+        {
+            Sprite photo = media?.Image;
+            SetFrameAspect(photo != null
+                ? photo.rect.width / Mathf.Max(1f, photo.rect.height)
+                : videoResolution.x / (float)Mathf.Max(1, videoResolution.y));
+        }
 
         bool isVideo = CanPlayVideo;
         UIBinding.SetActive(controlsRoot, isVideo);
         RefreshPlayState();
 
-        if (isVideo && media.Image == null)
+        if (Application.isPlaying && isVideo && media.Image == null)
             ShowPoster();
     }
 
@@ -159,7 +174,9 @@ public class ProjectMediaViewer : MonoBehaviour
         }
 
         videoSurface.texture = _renderTexture;
-        SetVideoAspect(videoPlayer.width, videoPlayer.height);
+        if (videoPlayer.height > 0)
+            SetVideoAspect(videoPlayer.width / (float)videoPlayer.height);
+        if (image != null) image.enabled = false;
         videoSurface.enabled = true;
         videoPlayer.Play();
         RefreshPlayState();
@@ -192,13 +209,15 @@ public class ProjectMediaViewer : MonoBehaviour
 
     public void StopVideo()
     {
+        bool preparing = _playWhenPrepared;
         _playWhenPrepared = false;
         _isSeeking = false;
 
-        if (videoPlayer != null && (videoPlayer.isPlaying || videoPlayer.isPrepared))
+        if (videoPlayer != null && (preparing || videoPlayer.isPlaying || videoPlayer.isPrepared))
             videoPlayer.Stop();
         if (videoSurface != null)
             videoSurface.enabled = false;
+        if (image != null) image.enabled = image.sprite != null;
 
         if (seekSlider != null)
         {
@@ -219,6 +238,8 @@ public class ProjectMediaViewer : MonoBehaviour
         videoPlayer.source = VideoSource.Url;
         videoPlayer.url = _media.VideoUrl;
         videoPlayer.renderMode = VideoRenderMode.RenderTexture;
+        // The UI fitter restores the source aspect. Avoid adding black bars inside the texture too.
+        videoPlayer.aspectRatio = VideoAspectRatio.Stretch;
         videoPlayer.targetTexture = _renderTexture;
         videoPlayer.Prepare();
         RefreshPlayState();
@@ -280,15 +301,22 @@ public class ProjectMediaViewer : MonoBehaviour
             return;
 
         videoSurface.texture = poster.Texture;
-        if (videoFitter != null)
-            videoFitter.aspectRatio = poster.AspectRatio;
+        SetVideoAspect(poster.AspectRatio);
         videoSurface.enabled = true;
     }
 
-    private void SetVideoAspect(uint width, uint height)
+    private void SetVideoAspect(float aspect)
     {
-        if (videoFitter != null && height > 0)
-            videoFitter.aspectRatio = width / (float)height;
+        if (aspect <= 0f) return;
+        if (videoFitter != null) videoFitter.aspectRatio = aspect;
+        SetFrameAspect(aspect);
+    }
+
+    private void SetFrameAspect(float aspect)
+    {
+        if (frameFitter == null || aspect <= 0f) return;
+        frameFitter.aspectRatio = aspect;
+        FrameChanged?.Invoke();
     }
 
     /// <summary>Rebuilds the label only when the displayed second changes, so playback doesn't allocate every frame.</summary>

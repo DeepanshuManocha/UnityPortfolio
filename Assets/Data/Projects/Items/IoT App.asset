@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5005c4f8a5666e4d9771b2e1cacdfdd, type: 3}
+  m_Name: IoT App
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectData
+  isHidden: 0
+  title: IoT App
+  shortDescription: Explore smart homes and cities in AR
+  thumbnail: {fileID: 0}
+  outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
+  categories:
+  - {fileID: 11400000, guid: 3f388a2578df9ed42865eb65d44ebe11, type: 2}
+  - {fileID: 11400000, guid: 33490e2db5e612044a2e7c726d495b5f, type: 2}
+  tags:
+  - label: AR
+    color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
+  - label: Smart Cities
+    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  - label: IoT
+    color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
+  about: A university Design Center exhibit introduces the Internet of Things at
+    two scales, a <b>connected home and a smart city</b>.
+  role: I developed both scenarios in Unity and used <b>Vuforia</b> to present them
+    as augmented reality demonstrations.
+  externalLinks: []
+  media: []
+  techStack:
+  - {fileID: 11400000, guid: e81470a9a7897c445bdb82a53670261d, type: 2}
+  - {fileID: 11400000, guid: 04970475c73c615408e77d2b2c333c09, type: 2}

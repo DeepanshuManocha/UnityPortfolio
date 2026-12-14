@@ -20,6 +20,28 @@ public class ProjectMedia
         : Application.streamingAssetsPath + "/" + videoPath.TrimStart('/');
 }
 
+[Serializable]
+public class ProjectExternalLink
+{
+    [Tooltip("Button text, e.g. Read Lianhe Zaobao or View Instagram post.")]
+    [SerializeField] private string label;
+    [Tooltip("Public HTTPS article, project or post URL. Leave empty to hide the button.")]
+    [SerializeField] private string url;
+
+    public string Label => label?.Trim();
+
+    public bool TryGetUrl(out string address)
+    {
+        address = null;
+        if (string.IsNullOrWhiteSpace(label) || !Uri.TryCreate(url?.Trim(), UriKind.Absolute, out var uri)
+            || uri.Scheme != Uri.UriSchemeHttps || string.IsNullOrEmpty(uri.Host) || uri.UserInfo.Length != 0)
+            return false;
+
+        address = uri.AbsoluteUri;
+        return true;
+    }
+}
+
 /// <summary>One project: the card in the Projects section and the content of its detail view.</summary>
 [CreateAssetMenu(
     fileName = "Project",
@@ -40,8 +62,11 @@ public class ProjectData : ScriptableObject
     [SerializeField] private List<UILabelChip> tags = new();
 
     [Header("Details")]
+    [Tooltip("Describe the project and its results. Use <b>...</b> for key facts.")]
     [SerializeField, TextArea(3, 8)] private string about;
+    [Tooltip("Describe your contribution. Use <b>...</b> to emphasise your role.")]
     [SerializeField, TextArea(3, 8)] private string role;
+    [SerializeField] private List<ProjectExternalLink> externalLinks = new();
     [Tooltip("The first item is the large hero. The Media strip only appears when there's more than one.")]
     [SerializeField] private List<ProjectMedia> media = new();
     [SerializeField] private List<TechStackItem> techStack = new();
@@ -55,6 +80,7 @@ public class ProjectData : ScriptableObject
     public IReadOnlyList<UILabelChip> Tags => tags;
     public string About => about;
     public string Role => role;
+    public IReadOnlyList<ProjectExternalLink> ExternalLinks => externalLinks;
     public IReadOnlyList<ProjectMedia> Media => media;
     public IReadOnlyList<TechStackItem> TechStack => techStack;
 

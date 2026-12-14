@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5005c4f8a5666e4d9771b2e1cacdfdd, type: 3}
+  m_Name: Soleil
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectData
+  isHidden: 0
+  title: Soleil
+  shortDescription: A 3D learning campus for caregivers
+  thumbnail: {fileID: 0}
+  outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
+  categories:
+  - {fileID: 11400000, guid: 33490e2db5e612044a2e7c726d495b5f, type: 2}
+  - {fileID: 11400000, guid: ac40cfb0280049741ad1d17757cfc3be, type: 2}
+  tags:
+  - label: WebGL
+    color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
+  - label: Course CMS
+    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  - label: Community
+    color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
+  about: In the <b>SOLEIL Learning Portal</b>, caregivers explore SOLEIL Land, a
+    3D campus in their browser. Each building opens a free or paid course where learners
+    apply caregiving principles to <b>interactive scenarios</b> and check their understanding
+    with quizzes. They can ask questions anonymously in moderated discussions.
+  role: I built the WebGL campus and a content management system so administrators
+    could update courses and manage users. I deployed the platform for <b>more than
+    100 users</b>.
+  externalLinks: []
+  media: []
+  techStack:
+  - {fileID: 11400000, guid: d2ad63506bbd1f64fa475be37d109780, type: 2}

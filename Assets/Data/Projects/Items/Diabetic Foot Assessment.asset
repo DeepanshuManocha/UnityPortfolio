@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5005c4f8a5666e4d9771b2e1cacdfdd, type: 3}
+  m_Name: Diabetic Foot Assessment
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectData
+  isHidden: 0
+  title: Diabetic Foot Assessment
+  shortDescription: VR skills training for podiatrists
+  thumbnail: {fileID: 0}
+  outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
+  categories:
+  - {fileID: 11400000, guid: 3f388a2578df9ed42865eb65d44ebe11, type: 2}
+  - {fileID: 11400000, guid: 33490e2db5e612044a2e7c726d495b5f, type: 2}
+  tags:
+  - label: VR Training
+    color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
+  - label: Assessment
+    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  - label: Analytics
+    color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
+  about: 'Junior podiatrists practise diabetic foot screening in VR with TTSH''s
+    Project DEFEND. Across <b>eight patient cases</b>, they examine <b>high-fidelity
+    3D models</b> of patients'' feet to build confidence in identifying 30 different
+    foot conditions.
+
+
+    The project team estimated savings of <b>four training
+    hours per podiatrist</b> and about <b>$63,000 a year</b>.'
+  role: I developed the <b>VR assessment flow and performance analytics</b>. Learners
+    could repeat scenarios independently, and trainers could review performance across
+    the assessment.
+  externalLinks:
+  - label: Lianhe Zaobao
+    url: https://www.zaobao.com.sg/news/singapore/story20240829-4570883
+  - label: 8world News
+    url: https://www.8world.com/singapore/ttsh-using-vr-to-train-more-healthcare-professionals-2552031
+  media: []
+  techStack:
+  - {fileID: 11400000, guid: 0db8cb5030a92f8419dee74d7c89cb07, type: 2}
