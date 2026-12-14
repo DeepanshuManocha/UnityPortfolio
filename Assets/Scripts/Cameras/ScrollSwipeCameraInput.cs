@@ -6,6 +6,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.Scripting;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
+/// <summary>Receives taps while leaving vertical swipes available for room navigation.</summary>
+public interface ICameraSwipeSurface { }
+
 [RequireComponent(typeof(CameraSwitcher))]
 public class ScrollSwipeCameraInput : MonoBehaviour
 {
@@ -198,6 +201,7 @@ public class ScrollSwipeCameraInput : MonoBehaviour
         if (_hits.Count == 0) return false;
         var target = _hits[0].gameObject;
         _hits.Clear();
+        if (target.TryGetComponent<ICameraSwipeSurface>(out _)) return false;
         return ExecuteEvents.GetEventHandler<IPointerClickHandler>(target) != null ||
                ExecuteEvents.GetEventHandler<IPointerDownHandler>(target) != null ||
                ExecuteEvents.GetEventHandler<IDragHandler>(target) != null;
