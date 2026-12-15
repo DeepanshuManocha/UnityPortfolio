@@ -85,7 +85,9 @@ body {
     display: none;
 }
 
-@media (orientation: portrait) and (max-width: 600px) and (pointer: coarse) {
+@media (orientation: portrait) {
+    #unity-page[data-touch] #landscape-tip { display: flex; }
+
     #unity-page {
         /* Half the viewport minus half the height of the 16:9 room. */
         --portrait-margin: calc(50% - 28.125vw);
@@ -98,7 +100,6 @@ body {
         height: var(--portrait-margin);
         box-sizing: border-box;
         padding: env(safe-area-inset-top, 0px) 12px 0;
-        display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
@@ -127,14 +128,14 @@ body {
     }
 
     /* Fade only the unused lower margin into the black page. Navigation
-       stays above this layer at full contrast. Landscape uses the black base. */
-    #unity-page.soft-fade::before {
+       stays above this layer at full contrast. */
+    #unity-page[data-touch].soft-fade::before {
         content: "";
         position: absolute;
         inset: auto 0 0;
         height: var(--portrait-margin);
         pointer-events: none;
-        opacity: calc(1 - var(--portrait-darkness, 0));
+        opacity: calc(1 - var(--portrait-bottom-darkness, .6));
         background:
             linear-gradient(transparent 8%, #06071055 33%, #010206de 75%, #000),
             radial-gradient(ellipse 40% 56% at 0% 0%, #c16f4333, transparent),
@@ -162,6 +163,17 @@ body {
         font-size: clamp(12px, 3.8vw, 16px);
         font-weight: 500;
         line-height: 1.45;
+        isolation: isolate;
+    }
+
+    /* Only fade the wall. The rotation sign stays bright. */
+    .soft-fade #landscape-tip::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: calc(1 - var(--portrait-top-darkness, .6));
         background:
             radial-gradient(ellipse 48% 77% at -6% 96%, #e3804938, transparent),
             radial-gradient(ellipse 42% 42% at 48% 45%, #8a79ff35, transparent),
@@ -172,7 +184,7 @@ body {
 
     .soft-fade #landscape-tip strong {
         text-transform: uppercase;
-        font-size: min(6.05vw, 26px);
+        font-size: min(5.65vw, 26px);
         font-weight: 500;
         letter-spacing: .095em;
         line-height: 1.2;
@@ -190,6 +202,28 @@ body {
         stroke: #eed8ff;
         stroke-width: 2.8;
         filter: drop-shadow(0 0 2px #bd79ff) drop-shadow(0 0 7px #9b68ff);
+    }
+}
+
+/* Draw behind the opaque room. Phones can leave side margins and tablets
+   can leave top/bottom margins. Neither the canvas nor its controls are dimmed. */
+@media (orientation: landscape) {
+    #unity-page[data-touch]::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: calc(1 - var(--landscape-darkness, .87));
+        background: radial-gradient(ellipse, #242833, #101216 88%);
+    }
+
+    #unity-page[data-touch].soft-fade::before {
+        background:
+            radial-gradient(ellipse 35% 75% at 0 52%, #e3804936, transparent),
+            radial-gradient(ellipse 40% 75% at 100% 45%, #8a79ff3d, transparent),
+            linear-gradient(#05050a6b, transparent 47%, #0102069c),
+            repeating-linear-gradient(90deg, transparent 0 6.8vmin, #01030966 6.8vmin 7.1vmin, #30395a3d 7.1vmin 7.5vmin),
+            radial-gradient(ellipse, #1b3d64, #11233c 48%, #121720 95%);
     }
 }
 
@@ -227,7 +261,7 @@ body {
     background: rgba(34, 30, 73, 0.7);
     border: 1px solid rgba(146, 128, 255, 0.65);
     border-radius: 24px;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.3s ease, transform 0.18s ease;
     cursor: pointer;
     pointer-events: auto;
     touch-action: manipulation;
@@ -346,6 +380,15 @@ body {
     letter-spacing: 0.12em;
 }
 
+.loading-experience {
+    margin: 8px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--c-text);
+}
+
+.loading-experience strong { color: var(--c-cyan); }
+
 .loading-bar {
     margin: 34px auto 14px;
     width: min(360px, 70vw);
@@ -372,6 +415,15 @@ body {
 
 .loading-tip.error {
     color: var(--c-amber);
+}
+
+/* Keep the role, experience and progress visible in short landscape windows. */
+@media (max-height: 400px) {
+    .loading-kicker { margin-bottom: 8px; }
+    .loading-logo { width: min(30vh, 144px); }
+    .loading-role { margin-top: 8px; font-size: 14px; }
+    .loading-experience { margin-top: 4px; font-size: 14px; }
+    .loading-bar { margin: 16px auto 8px; }
 }
 
 /* =========================
@@ -410,11 +462,18 @@ body {
     pointer-events: auto;
 }
 
-#fullscreen-btn:hover {
-    background: rgba(0, 0, 0, 0.78);
-    transform: scale(1.04);
+@media (hover: hover) and (pointer: fine) {
+    #fullscreen-btn:hover { background: rgba(0, 0, 0, 0.78); }
+    #fullscreen-btn:hover,
+    #room-nav button:enabled:hover { transform: scale(.96); }
 }
 
+#room-nav button:enabled:active,
 #fullscreen-btn:active {
-    transform: scale(0.98);
+    transform: scale(.92);
+    transition-duration: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #fullscreen-btn { transition: none; }
 }

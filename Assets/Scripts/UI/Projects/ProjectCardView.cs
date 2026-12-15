@@ -20,7 +20,8 @@ public readonly struct ProjectCardModel
 /// <summary>The full card owns the click. The action label is a visual cue only.</summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Button))]
-public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPointerEnterHandler, IPointerExitHandler
+public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPointerEnterHandler, IPointerExitHandler,
+    IPointerDownHandler, IPointerUpHandler
 {
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text descriptionText;
@@ -52,6 +53,9 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
     private Tween _motion;
     private bool _hintActive;
     private static ProjectCardView _hovered;
+    private int? _pressedPointer;
+    private bool HasFeedback => _hovered == this || _pressedPointer.HasValue;
+    private bool CanPress => _button != null && _button.isActiveAndEnabled && _button.IsInteractable() && Project != null;
 
 #if UNITY_WEBGL && !UNITY_EDITOR
     [System.Runtime.InteropServices.DllImport("__Internal")]
@@ -82,7 +86,7 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
         // Keep the authored project hue while lifting the contrast against the dark display.
         _baseBorder = Color.Lerp(project.OutlineColor, outlineAccent, 0.4f);
         _baseBorder.a = 1f;
-        if (border != null && _hovered != this) border.color = _baseBorder;
+        if (border != null && !HasFeedback) border.color = _baseBorder;
         UIBinding.SetText(titleText, project.Title);
         UIBinding.SetText(descriptionText, project.ShortDescription);
         UIBinding.SetSprite(thumbnailImage, project.Thumbnail, thumbnailFitter);
@@ -136,7 +140,7 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
         bool wanted = active && showIntroCue && isActiveAndEnabled && surface != null;
         if (_hintActive == wanted) return;
         _hintActive = wanted;
-        if (_hovered != this) UpdateMotion();
+        if (!HasFeedback) UpdateMotion();
     }
 
     private void UpdateMotion()
@@ -145,9 +149,15 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
         _motion = null;
         if (surface == null) return;
 
-        // The resting hint bottoms out at 94.5%. Hover takes over without scaling up.
+        // A press takes priority over both hover and the first-project hint.
+        if (_pressedPointer.HasValue)
+        {
+            surface.localScale = Vector3.one * UIButtonHover.PressedScale;
+            return;
+        }
+
         const float hoverScale = 0.94f;
-        float target = _hovered == this ? Mathf.Min(hoverScale, surface.localScale.x) : 1f;
+        float target = _hovered == this ? hoverScale : 1f;
         if (Mathf.Approximately(surface.localScale.x, target))
         {
             StartHint();
@@ -161,7 +171,7 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
     private void StartHint()
     {
         _motion = null;
-        if (!_hintActive || _hovered == this || !isActiveAndEnabled) return;
+        if (!_hintActive || HasFeedback || !isActiveAndEnabled) return;
 
         // Leave the card at its normal size between hints, including after a pointer exit.
         _motion = DOTween.Sequence().SetUpdate(true).SetLoops(-1)
@@ -183,13 +193,10 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (UIButtonHover.IsTouch(eventData)) return;
-        if (_hovered == this || _button == null || !_button.isActiveAndEnabled ||
-            !_button.IsInteractable() || Project == null) return;
+        if (_hovered == this || !CanPress) return;
         if (_hovered != null && _hovered != this) _hovered.ClearFeedback();
         _hovered = this;
-        UpdateMotion();
-        if (border != null) border.color = hoverOutline;
-        if (actionFill != null) actionFill.color = hoverFill;
+        RefreshFeedback();
 #if UNITY_WEBGL && !UNITY_EDITOR
         PortfolioProjectCursor(1);
 #endif
@@ -197,8 +204,38 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (UIButtonHover.IsTouch(eventData)) return;
+        if (UIButtonHover.IsTouch(eventData))
+        {
+            if (_pressedPointer == eventData.pointerId) ReleasePress();
+            return;
+        }
         ClearFeedback();
+    }
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left || _pressedPointer.HasValue || !CanPress) return;
+        _pressedPointer = eventData.pointerId;
+        RefreshFeedback();
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Left && _pressedPointer == eventData.pointerId)
+            ReleasePress();
+    }
+
+    private void ReleasePress()
+    {
+        _pressedPointer = null;
+        RefreshFeedback();
+    }
+
+    private void RefreshFeedback(bool animate = true)
+    {
+        if (animate) UpdateMotion();
+        if (border != null) border.color = HasFeedback ? hoverOutline : _baseBorder;
+        if (actionFill != null) actionFill.color = HasFeedback ? hoverFill : _baseFill;
     }
 
     private void OnDisable() => ResetCard();
@@ -210,14 +247,16 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
 
     private void ClearFeedback(bool animate = true)
     {
-        if (_hovered != this) return;
-        _hovered = null;
-        if (animate) UpdateMotion();
-        if (border != null) border.color = _baseBorder;
-        if (actionFill != null) actionFill.color = _baseFill;
+        if (!HasFeedback) return;
+        _pressedPointer = null;
+        if (_hovered == this)
+        {
+            _hovered = null;
 #if UNITY_WEBGL && !UNITY_EDITOR
-        PortfolioProjectCursor(0);
+            PortfolioProjectCursor(0);
 #endif
+        }
+        RefreshFeedback(animate);
     }
 
     private void HandleClick()

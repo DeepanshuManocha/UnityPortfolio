@@ -127,11 +127,13 @@ mergeInto(LibraryManager.library, {
       window.sessionStorage.setItem('portfolio.projectOpened', '1');
     } catch (e) { /* Storage may be disabled in a privacy-restricted embed. */ }
   },
-  PortfolioSetPhoneAppearance: function (softFade, darkness) {
+  PortfolioSetPhoneAppearance: function (softFade, portraitTop, portraitBottom, landscape) {
     var page = document.getElementById('unity-page');
     if (!page) return;
     page.classList.toggle('soft-fade', softFade === 1);
-    page.style.setProperty('--portrait-darkness', String(darkness));
+    page.style.setProperty('--portrait-top-darkness', String(portraitTop));
+    page.style.setProperty('--portrait-bottom-darkness', String(portraitBottom));
+    page.style.setProperty('--landscape-darkness', String(landscape));
   },
   PortfolioRoomHasTouch: function () {
     var coarse = window.matchMedia("(pointer: coarse)").matches;

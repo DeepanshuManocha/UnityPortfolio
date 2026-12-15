@@ -6,12 +6,14 @@ using UnityEngine.InputSystem.UI;
 #endif
 using UnityEngine.UI;
 
-/// <summary>Pointer feedback for visible buttons. Their original hit area stays clickable.</summary>
+/// <summary>Hover and press feedback for visible buttons. Their original hit area stays clickable.</summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Button))]
-public sealed class UIButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public sealed class UIButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
+    IPointerDownHandler, IPointerUpHandler
 {
     internal const float Scale = 0.96f;
+    internal const float PressedScale = 0.92f;
     internal const float Duration = 0.18f;
 
     private Button _button;
@@ -21,6 +23,8 @@ public sealed class UIButtonHover : MonoBehaviour, IPointerEnterHandler, IPointe
     private Vector4 _restPadding;
     private Coroutine _motion;
     private bool _inside;
+    private int? _pressedPointer;
+    private float _press;
 
     internal static void Attach(Button button, RectTransform visual = null, Graphic hitArea = null)
     {
@@ -45,6 +49,28 @@ public sealed class UIButtonHover : MonoBehaviour, IPointerEnterHandler, IPointe
     {
         if (IsTouch(data) || !_button.isActiveAndEnabled || !_button.IsInteractable()) return;
         _inside = true;
+        BeginMotion();
+    }
+
+    public void OnPointerDown(PointerEventData data)
+    {
+        if (data.button != PointerEventData.InputButton.Left || _pressedPointer.HasValue ||
+            !_button.isActiveAndEnabled || !_button.IsInteractable()) return;
+        _pressedPointer = data.pointerId;
+        _press = 1f;
+        BeginMotion();
+        // Down and up can arrive in one frame. Show the press immediately, ease out on release.
+        Apply(PressedScale);
+    }
+
+    public void OnPointerUp(PointerEventData data)
+    {
+        if (data.button == PointerEventData.InputButton.Left && data.pointerId == _pressedPointer)
+            _pressedPointer = null;
+    }
+
+    private void BeginMotion()
+    {
         if (_motion != null) return;
         _restScale = _visual.localScale;
         if (_hit != null) _restPadding = _hit.raycastPadding;
@@ -53,22 +79,26 @@ public sealed class UIButtonHover : MonoBehaviour, IPointerEnterHandler, IPointe
 
     public void OnPointerExit(PointerEventData data)
     {
+        if (data.pointerId == _pressedPointer) _pressedPointer = null;
         if (!IsTouch(data)) _inside = false;
     }
 
-    // Only the hovered button needs to watch for a change of interactability.
+    // Run only during hover, press and the return to rest.
     private IEnumerator Animate()
     {
         float progress = 0f;
         do
         {
-            if (!_button.isActiveAndEnabled || !_button.IsInteractable()) _inside = false;
+            if (!_button.isActiveAndEnabled || !_button.IsInteractable()) ClearPointer();
+            float release = _pressedPointer.HasValue ? 1f : Mathf.MoveTowards(_press, 0f, Time.unscaledDeltaTime / Duration);
             float next = Mathf.MoveTowards(progress, _inside ? 1f : 0f, Time.unscaledDeltaTime / Duration);
-            if (next != progress) Apply(Mathf.SmoothStep(1f, Scale, next));
+            if (next != progress || release != _press)
+                Apply(Mathf.SmoothStep(Mathf.SmoothStep(1f, Scale, next), PressedScale, release));
+            _press = release;
             progress = next;
             yield return null;
         }
-        while (_inside || progress > 0f);
+        while (_inside || progress > 0f || _press > 0f);
         _motion = null;
     }
 
@@ -100,12 +130,19 @@ public sealed class UIButtonHover : MonoBehaviour, IPointerEnterHandler, IPointe
 
     private void OnApplicationFocus(bool focused)
     {
-        if (!focused) _inside = false;
+        if (!focused) ClearPointer();
+    }
+
+    private void ClearPointer()
+    {
+        _inside = false;
+        _pressedPointer = null;
     }
 
     private void OnDisable()
     {
-        _inside = false;
+        ClearPointer();
+        _press = 0f;
         if (_motion == null) return;
         StopCoroutine(_motion);
         _motion = null;

@@ -10,6 +10,11 @@ const previousBtn = document.querySelector("#room-previous");
 const nextBtn = document.querySelector("#room-next");
 const roomPosition = document.querySelector("#room-position");
 
+// iPadOS can report a desktop pointer when a trackpad is connected.
+if (navigator.maxTouchPoints > 0 || window.matchMedia("(any-pointer: coarse)").matches) {
+  page.dataset.touch = "";
+}
+
 let myGameInstance = null;
 let navigationTarget = null;
 
@@ -26,7 +31,7 @@ const config = {
 };
 
 // Keep the Unity render surface at the authored aspect ratio. The fullscreen
-// element is the surrounding black page, so Safari never stretches the canvas.
+// element is the surrounding page, so Safari never stretches the canvas.
 function resizeCanvasDisplay() {
   const w = container.clientWidth;
   const h = container.clientHeight;

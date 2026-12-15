@@ -56,7 +56,8 @@ MonoBehaviour:
 
     Real Impact'
   background: {fileID: 21300000, guid: 8e58f27217762bf4982dd6edb905c8bc, type: 3}
-  industriesTitle: Experience Across Industries
+  industriesTitle: <color=#59F1DA><size=148%>5+</size></color> Years of Experience
+    Across Industries
   industriesIcon: {fileID: 0}
   industries:
   - isHidden: 0
