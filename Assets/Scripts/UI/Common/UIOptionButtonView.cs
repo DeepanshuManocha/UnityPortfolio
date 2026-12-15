@@ -44,6 +44,7 @@ public class UIOptionButtonView : MonoBehaviour, IUIItemView<UIOptionModel>
     private void Awake()
     {
         _button = GetComponent<Button>();
+        UIButtonHover.Attach(_button);
         _button.onClick.AddListener(HandleClick);
     }
 

@@ -48,6 +48,9 @@ public sealed class CareerTimelineView : MonoBehaviour, ICameraSwipeSurface,
     {
         _brain = FindAnyObjectByType<CinemachineBrain>();
         reader.SetActive(false);
+        UIButtonHover.Attach(close);
+        UIButtonHover.Attach(previous);
+        UIButtonHover.Attach(next);
         close.onClick.AddListener(Close);
         backdrop.onClick.AddListener(Close);
         previous.onClick.AddListener(() => SelectMilestone(_index - 1));
@@ -55,6 +58,7 @@ public sealed class CareerTimelineView : MonoBehaviour, ICameraSwipeSurface,
         for (int i = 0; i < milestones.Length; i++)
         {
             int index = i;
+            UIButtonHover.Attach(milestones[i].tab);
             milestones[i].tab.onClick.AddListener(() => SelectMilestone(index));
         }
     }

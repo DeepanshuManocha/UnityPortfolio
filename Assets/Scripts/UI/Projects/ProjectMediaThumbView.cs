@@ -47,6 +47,15 @@ public class ProjectMediaThumbView : MonoBehaviour, IUIItemView<ProjectMediaThum
     private void Awake()
     {
         _button = GetComponent<Button>();
+        // The image mask clips raycasts to the smaller frame. Use the unmasked border
+        // for input and leave the button's colour transition on the image.
+        var border = transform.Find("Border")?.GetComponent<Image>();
+        if (border != null)
+        {
+            border.raycastTarget = true;
+            if (_button.targetGraphic != null) _button.targetGraphic.raycastTarget = false;
+        }
+        UIButtonHover.Attach(_button, hitArea: border);
         _button.onClick.AddListener(HandleClick);
     }
 

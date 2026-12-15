@@ -62,6 +62,8 @@ public class ProjectMediaViewer : MonoBehaviour
     {
         _applyPoster = ApplyRequestedPoster;
 
+        UIButtonHover.Attach(playButton);
+        UIButtonHover.Attach(playPauseButton);
         if (playButton != null)
             playButton.onClick.AddListener(Play);
         if (playPauseButton != null)

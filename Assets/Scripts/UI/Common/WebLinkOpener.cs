@@ -29,7 +29,7 @@ public static class WebLinkOpener
         UnityEngine.EventSystems.PointerEventData pointer)
     {
         if (string.IsNullOrEmpty(url) || !target || Screen.width <= 0 || Screen.height <= 0) return;
-        target.GetWorldCorners(Corners);
+        UIButtonHover.GetHitCorners(target, Corners);
         Camera camera = pointer.pressEventCamera;
         Vector2 min = RectTransformUtility.WorldToScreenPoint(camera, Corners[0]);
         Vector2 max = RectTransformUtility.WorldToScreenPoint(camera, Corners[2]);

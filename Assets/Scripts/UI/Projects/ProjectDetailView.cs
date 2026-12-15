@@ -126,6 +126,11 @@ public class ProjectDetailView : MonoBehaviour
         if (panel != null)
             _panelRestingScale = panel.localScale;
 
+        UIButtonHover.Attach(closeButton);
+        UIButtonHover.Attach(previousMediaButton);
+        UIButtonHover.Attach(nextMediaButton);
+        UIButtonHover.Attach(previousProject);
+        UIButtonHover.Attach(nextProject);
         AddListener(closeButton, Close);
         AddListener(backdropButton, Close);
         AddListener(previousMediaButton, PreviousMediaPage);

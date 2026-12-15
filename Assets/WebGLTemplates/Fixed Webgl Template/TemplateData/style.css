@@ -80,6 +80,125 @@ body {
     opacity: 1;
 }
 
+/* Use the space above the centered 16:9 canvas. Keep the room interactive. */
+#landscape-tip {
+    display: none;
+}
+
+@media (orientation: portrait) and (max-width: 600px) and (pointer: coarse) {
+    #unity-page {
+        /* Half the viewport minus half the height of the 16:9 room. */
+        --portrait-margin: calc(50% - 28.125vw);
+    }
+
+    #landscape-tip {
+        position: absolute;
+        top: 0;
+        inset-inline: 0;
+        height: var(--portrait-margin);
+        box-sizing: border-box;
+        padding: env(safe-area-inset-top, 0px) 12px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        text-align: center;
+        font-size: 14px;
+        color: var(--c-muted);
+        pointer-events: none;
+        user-select: none;
+    }
+
+    #landscape-tip strong {
+        color: var(--c-text);
+        font-size: 20px;
+    }
+
+    #landscape-tip svg {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 6px;
+        fill: none;
+        stroke: var(--c-cyan);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    /* Fade only the unused lower margin into the black page. Navigation
+       stays above this layer at full contrast. Landscape uses the black base. */
+    #unity-page.soft-fade::before {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: var(--portrait-margin);
+        pointer-events: none;
+        opacity: calc(1 - var(--portrait-darkness, 0));
+        background:
+            linear-gradient(transparent 8%, #06071055 33%, #010206de 75%, #000),
+            radial-gradient(ellipse 40% 56% at 0% 0%, #c16f4333, transparent),
+            linear-gradient(#09091466, transparent 30%, #03050a77),
+            repeating-linear-gradient(90deg, transparent 0 6.8vw, #01030980 6.8vw 7.1vw, #53668436 7.1vw 7.5vw),
+            radial-gradient(ellipse at 43% 0%, #313462, #152941 46%, #111822 81%);
+    }
+
+    /* Soft Fade keeps the rotation hint above the room. */
+    #landscape-tip .sign-icon,
+    #landscape-tip .sign-caption,
+    .soft-fade #landscape-tip svg:first-child,
+    .soft-fade #landscape-tip strong + span {
+        display: none;
+    }
+
+    .soft-fade #landscape-tip {
+        /* Shrink the artwork and spacing first in a short browser viewport. */
+        --space: max(0px, calc(50vh - 28.125vw - env(safe-area-inset-top, 0px)));
+        justify-content: flex-end;
+        padding-bottom: min(10.5vw, calc(var(--space) * .14));
+        gap: min(2.35vw, calc(var(--space) * .04));
+        overflow: hidden;
+        color: #d4e3f6;
+        font-size: clamp(12px, 3.8vw, 16px);
+        font-weight: 500;
+        line-height: 1.45;
+        background:
+            radial-gradient(ellipse 48% 77% at -6% 96%, #e3804938, transparent),
+            radial-gradient(ellipse 42% 42% at 48% 45%, #8a79ff35, transparent),
+            linear-gradient(#05050af0, transparent 56%, #08081077 96%),
+            repeating-linear-gradient(90deg, transparent 0 6.8vw, #01030966 6.8vw 7.1vw, #30395a3d 7.1vw 7.5vw),
+            radial-gradient(ellipse at 50% 66%, #1b3d64, #11233c 45%, #121720 80%);
+    }
+
+    .soft-fade #landscape-tip strong {
+        text-transform: uppercase;
+        font-size: min(6.05vw, 26px);
+        font-weight: 500;
+        letter-spacing: .095em;
+        line-height: 1.2;
+        color: #f2fdff;
+        text-shadow: 0 0 1px #9feaff, 0 0 4px #9feaff, 0 0 15px #3cbfffcc;
+    }
+
+    .soft-fade #landscape-tip .sign-caption { display: block; }
+
+    .soft-fade #landscape-tip .sign-icon {
+        display: block;
+        width: min(20vw, 88px, max(0px, calc(var(--space) * .7 - 62px)));
+        height: auto;
+        margin-bottom: 1.2vw;
+        stroke: #eed8ff;
+        stroke-width: 2.8;
+        filter: drop-shadow(0 0 2px #bd79ff) drop-shadow(0 0 7px #9b68ff);
+    }
+}
+
+/* On short portrait viewports, leave room for the safe area and the canvas. */
+@media (max-height: 520px) {
+    #landscape-tip svg,
+    .soft-fade #landscape-tip .sign-icon { display: none; }
+}
+
 /* Touch navigation lives outside the 16:9 canvas. The transparent space
    between the two controls passes touches through to Unity. */
 #room-nav:not([hidden]) {

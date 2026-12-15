@@ -63,6 +63,8 @@ public class QuickLinkButtonView : MonoBehaviour, IUIItemView<QuickLinkModel>, I
 
     private void Awake()
     {
+        // Keep the expanding label and its WebGL hit area at full size.
+        if (iconImage != null) UIButtonHover.Attach(button, iconImage.rectTransform.parent as RectTransform);
         if (button != null)
             button.onClick.AddListener(HandleClick);
     }

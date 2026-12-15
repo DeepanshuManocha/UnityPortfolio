@@ -1,5 +1,6 @@
 using System;
-using System.Collections.Generic;
+using DG.Tweening;
+using UnityEngine.EventSystems;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,55 +17,46 @@ public readonly struct ProjectCardModel
     }
 }
 
-/// <summary>
-/// One project card. With a thumbnail it uses the authored layout; without one the thumbnail frame is hidden
-/// and the info block takes the whole card: larger title at the top, bigger tags pinned to the bottom, and the
-/// description wrapping into whatever space is left between them (cut with "..." if it doesn't fit).
-/// </summary>
+/// <summary>The full card owns the click. The action label is a visual cue only.</summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Button))]
-public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>
+public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text descriptionText;
-    [SerializeField] private Image thumbnailImage;
-    [Tooltip("Optional. Envelope Parent makes the thumbnail fill (and crop to) its masked frame at any aspect.")]
-    [SerializeField] private AspectRatioFitter thumbnailFitter;
-    [Tooltip("Borders tinted with the project's outline colour. Each keeps its authored alpha.")]
-    [SerializeField] private Graphic[] outlineGraphics;
-    [SerializeField] private UIItemViewList<UILabelChip, UILabelChipView> tags;
-
-    [Header("No Thumbnail Layout")]
-    [Tooltip("Hidden when the project has no thumbnail.")]
-    [SerializeField] private GameObject thumbnailFrame;
-    [Tooltip("Stretched over the whole card (minus the inset) when there's no thumbnail.")]
     [SerializeField] private RectTransform info;
-    [SerializeField, Min(0f)] private float noThumbnailInset = 28f;
-    [SerializeField, Min(1f)] private float noThumbnailTextScale = 1.3f;
-    [Tooltip("Preferred tag size without a thumbnail. Tags shrink below this (and below 1 with a thumbnail) " +
-             "when they wouldn't fit on one row.")]
-    [SerializeField, Min(0.1f)] private float noThumbnailTagScale = 1.15f;
+    [SerializeField] private UIItemViewList<UILabelChip, UILabelChipView> tags = new();
+    [SerializeField] private GameObject thumbnailFrame;
+    [SerializeField] private Image thumbnailImage;
+    [SerializeField] private AspectRatioFitter thumbnailFitter;
+    [SerializeField, Min(0f)] private float thumbnailGutter = 212f;
 
-    private Button _button;
-    private float[] _outlineBaseAlphas;
+    [Header("Interaction")]
+    [SerializeField] private RectTransform surface;
+    [SerializeField] private Image border;
+    [SerializeField] private Image actionFill;
+    [SerializeField] private Color outlineAccent = new(0.38f, 0.84f, 1f);
+    [SerializeField] private Color hoverOutline = new(0.32f, 0.92f, 1f);
+    [SerializeField] private Color hoverFill = new(0.20f, 0.33f, 0.70f);
+
+    [Header("First project hint")]
+    [Tooltip("Pulse the first card until the visitor opens a project in this session.")]
+    [SerializeField] private bool showIntroCue = true;
+    [Tooltip("Fraction to shrink before returning to the card's normal size.")]
+    [SerializeField, Range(0f, 0.08f)] private float pulseAmount = 0.055f;
+
     private ProjectCardModel _model;
+    private Button _button;
+    private Color _baseFill;
+    private Color _baseBorder;
+    private Tween _motion;
+    private bool _hintActive;
+    private static ProjectCardView _hovered;
 
-    // Authored ("with thumbnail") layout, captured once before the first switch.
-    private bool _hasRestingLayout;
-    private bool? _isCompact;
-    private UIRectState _infoRest;
-    private VerticalLayoutGroup _infoLayout;
-    private TextAnchor _infoAlignmentRest;
-    private float _descriptionFlexibleRest;
-    private TextOverflowModes _descriptionOverflowRest;
-    private LayoutElement _titleElement;
-    private LayoutElement _descriptionElement;
-    private float _titleSizeRest;
-    private float _descriptionSizeRest;
-    private float _titleHeightRest;
-    private float _descriptionHeightRest;
-    private TextWrappingModes _descriptionWrapRest;
-    private float _tagRowHeightRest;
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [System.Runtime.InteropServices.DllImport("__Internal")]
+    private static extern void PortfolioProjectCursor(int active);
+#endif
 
     public ProjectData Project => _model.Project;
 
@@ -72,192 +64,165 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>
     {
         _button = GetComponent<Button>();
         _button.onClick.AddListener(HandleClick);
+        if (actionFill != null) _baseFill = actionFill.color;
     }
 
     private void OnDestroy()
     {
-        if (_button != null)
-            _button.onClick.RemoveListener(HandleClick);
+        if (_button != null) _button.onClick.RemoveListener(HandleClick);
     }
 
     public void Bind(ProjectCardModel model)
     {
+        if (model.Project != Project) ResetCard();
         _model = model;
         ProjectData project = model.Project;
-        if (project == null)
-            return;
+        if (project == null) return;
 
-        bool hasThumbnail = project.Thumbnail != null;
+        // Keep the authored project hue while lifting the contrast against the dark display.
+        _baseBorder = Color.Lerp(project.OutlineColor, outlineAccent, 0.4f);
+        _baseBorder.a = 1f;
+        if (border != null && _hovered != this) border.color = _baseBorder;
         UIBinding.SetText(titleText, project.Title);
         UIBinding.SetText(descriptionText, project.ShortDescription);
-        UIBinding.SetTints(outlineGraphics, ref _outlineBaseAlphas, project.OutlineColor);
         UIBinding.SetSprite(thumbnailImage, project.Thumbnail, thumbnailFitter);
-        UIBinding.SetActive(GetThumbnailFrame(), hasThumbnail);
-        ApplyLayout(!hasThumbnail);
-
-        tags.Bind(project.Tags);
-        ScaleTags(hasThumbnail ? 1f : noThumbnailTagScale);
-    }
-
-    private void ApplyLayout(bool isCompact)
-    {
-        if (_isCompact == isCompact)
-            return;
-
-        CaptureRestingLayout();
-        _isCompact = isCompact;
-        float textScale = isCompact ? noThumbnailTextScale : 1f;
-
+        bool hasThumbnail = project.Thumbnail != null && thumbnailFrame != null;
+        UIBinding.SetActive(thumbnailFrame, hasThumbnail);
         if (info != null)
         {
-            if (isCompact)
+            // Mirror the authored left margin and reserve space for an optional image on the right.
+            float inset = info.offsetMin.x + (hasThumbnail ? thumbnailGutter : 0f);
+            info.offsetMax = new Vector2(-inset, info.offsetMax.y);
+            // With a thumbnail the whole column is already clear of the top-right action.
+            if (titleText != null)
             {
-                // Full card height, keeping the authored left/right insets.
-                new UIRectState(new Vector2(_infoRest.AnchorMin.x, 0f), new Vector2(_infoRest.AnchorMax.x, 1f),
-                    new Vector2(_infoRest.Pivot.x, 0.5f),
-                    new Vector2(_infoRest.OffsetMin.x, noThumbnailInset),
-                    new Vector2(_infoRest.OffsetMax.x, -noThumbnailInset)).ApplyTo(info);
-            }
-            else
-            {
-                _infoRest.ApplyTo(info);
+                Vector4 margin = titleText.margin;
+                margin.z = hasThumbnail ? 0f : 180f;
+                titleText.margin = margin;
             }
         }
 
-        if (_infoLayout != null)
-            _infoLayout.childAlignment = isCompact ? TextAnchor.UpperLeft : _infoAlignmentRest;
-
-        if (titleText != null)
-        {
-            titleText.fontSize = _titleSizeRest * textScale;
-            SetHeight(_titleElement, _titleHeightRest * textScale);
-        }
-
-        if (descriptionText != null)
-        {
-            descriptionText.fontSize = _descriptionSizeRest * textScale;
-            descriptionText.textWrappingMode = isCompact ? TextWrappingModes.Normal : _descriptionWrapRest;
-            descriptionText.overflowMode = isCompact ? TextOverflowModes.Ellipsis : _descriptionOverflowRest;
-            SetHeight(_descriptionElement, _descriptionHeightRest * textScale);
-            if (_descriptionElement != null)
-            {
-                // Compact: the description soaks up the free space, so the tags always sit at the bottom
-                // of the info block and nothing can push them out of the card.
-                _descriptionElement.flexibleHeight = isCompact ? 1f : _descriptionFlexibleRest;
-            }
-        }
-
+        tags.Bind(project.Tags);
+        FitTagRow();
     }
 
-    private void ScaleTags(float requestedScale)
+    private void FitTagRow()
     {
-        float scale = Mathf.Min(requestedScale, GetTagFitScale());
-        IReadOnlyList<UILabelChipView> chips = tags.Views;
-        for (int i = 0; i < chips.Count; i++)
-        {
-            if (chips[i] != null && chips[i].gameObject.activeSelf)
-                chips[i].SetScale(scale);
-        }
-
-        if (tags.Container != null && tags.Container.TryGetComponent(out LayoutElement rowElement))
-        {
-            CaptureRestingLayout();
-            SetHeight(rowElement, _tagRowHeightRest * scale);
-        }
-    }
-
-    /// <summary>Largest chip scale at which all active tags fit side by side in the info block's width.</summary>
-    private float GetTagFitScale()
-    {
-        if (info == null || tags.Container == null)
-            return float.MaxValue;
-
-        float available = info.rect.width;
-        if (_infoLayout != null)
-            available -= _infoLayout.padding.horizontal;
-
-        float widthAtScaleOne = 0f;
+        if (info == null || info.rect.width <= 0f || tags.Container == null) return;
+        var chips = tags.Views;
+        float width = 0f;
         int count = 0;
-        IReadOnlyList<UILabelChipView> chips = tags.Views;
         for (int i = 0; i < chips.Count; i++)
         {
-            if (chips[i] == null || !chips[i].gameObject.activeSelf)
-                continue;
-
-            widthAtScaleOne += chips[i].GetPreferredWidth(1f);
+            var chip = chips[i];
+            if (chip == null || !chip.gameObject.activeSelf) continue;
+            width += chip.GetPreferredWidth(1f);
             count++;
         }
 
-        if (count == 0 || widthAtScaleOne <= 0f)
-            return float.MaxValue;
-
+        if (width <= 0f) return;
+        float available = info.rect.width;
         if (tags.Container.TryGetComponent(out HorizontalLayoutGroup row))
-            available -= row.spacing * (count - 1) + row.padding.horizontal;
+            available -= row.padding.horizontal + row.spacing * (count - 1);
 
-        return available > 0f ? available / widthAtScaleOne : 1f;
+        float scale = Mathf.Clamp01(available / width);
+        for (int i = 0; i < chips.Count; i++)
+            if (chips[i] != null && chips[i].gameObject.activeSelf) chips[i].SetScale(scale);
     }
 
-    private void CaptureRestingLayout()
+    // The root stays fixed for raycasting and the camera reveal. Only the artwork scales.
+    internal void SetIntroCue(bool active)
     {
-        if (_hasRestingLayout)
+        bool wanted = active && showIntroCue && isActiveAndEnabled && surface != null;
+        if (_hintActive == wanted) return;
+        _hintActive = wanted;
+        if (_hovered != this) UpdateMotion();
+    }
+
+    private void UpdateMotion()
+    {
+        _motion?.Kill();
+        _motion = null;
+        if (surface == null) return;
+
+        // The resting hint bottoms out at 94.5%. Hover takes over without scaling up.
+        const float hoverScale = 0.94f;
+        float target = _hovered == this ? Mathf.Min(hoverScale, surface.localScale.x) : 1f;
+        if (Mathf.Approximately(surface.localScale.x, target))
+        {
+            StartHint();
             return;
-
-        _hasRestingLayout = true;
-        if (info == null && titleText != null)
-            info = titleText.transform.parent as RectTransform;
-        if (info != null)
-        {
-            _infoRest = UIRectState.Capture(info);
-            if (info.TryGetComponent(out _infoLayout))
-                _infoAlignmentRest = _infoLayout.childAlignment;
         }
 
-        if (titleText != null)
-        {
-            _titleSizeRest = titleText.fontSize;
-            titleText.TryGetComponent(out _titleElement);
-            _titleHeightRest = _titleElement != null ? _titleElement.preferredHeight : 0f;
-        }
-
-        if (descriptionText != null)
-        {
-            _descriptionSizeRest = descriptionText.fontSize;
-            _descriptionWrapRest = descriptionText.textWrappingMode;
-            _descriptionOverflowRest = descriptionText.overflowMode;
-            descriptionText.TryGetComponent(out _descriptionElement);
-            _descriptionHeightRest = _descriptionElement != null ? _descriptionElement.preferredHeight : 0f;
-            _descriptionFlexibleRest = _descriptionElement != null ? _descriptionElement.flexibleHeight : -1f;
-        }
-
-        if (tags.Container != null && tags.Container.TryGetComponent(out LayoutElement rowElement))
-            _tagRowHeightRest = rowElement.preferredHeight;
+        _motion = surface.DOScale(target, UIButtonHover.Duration)
+            .SetEase(Ease.InOutSine).SetUpdate(true).OnComplete(StartHint);
     }
 
-    /// <summary>The assigned frame, else the thumbnail's parent (unless that's the card itself).</summary>
-    private GameObject GetThumbnailFrame()
+    private void StartHint()
     {
-        if (thumbnailFrame == null && thumbnailImage != null)
-        {
-            Transform parent = thumbnailImage.transform.parent;
-            if (parent != null && parent != transform)
-                thumbnailFrame = parent.gameObject;
-        }
+        _motion = null;
+        if (!_hintActive || _hovered == this || !isActiveAndEnabled) return;
 
-        return thumbnailFrame;
+        // Leave the card at its normal size between hints, including after a pointer exit.
+        _motion = DOTween.Sequence().SetUpdate(true).SetLoops(-1)
+            .AppendInterval(0.85f)
+            .Append(surface.DOScale(1f - pulseAmount, 0.65f).SetEase(Ease.InOutSine))
+            .Append(surface.DOScale(1f, 0.75f).SetEase(Ease.InOutSine))
+            .AppendInterval(0.35f);
     }
 
-    private static void SetHeight(LayoutElement element, float height)
+    private void ResetCard()
     {
-        if (element == null || height <= 0f)
-            return;
+        _hintActive = false;
+        _motion?.Kill();
+        _motion = null;
+        ClearFeedback(false);
+        if (surface != null && _button != null) surface.localScale = Vector3.one;
+    }
 
-        element.minHeight = height;
-        element.preferredHeight = height;
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (UIButtonHover.IsTouch(eventData)) return;
+        if (_hovered == this || _button == null || !_button.isActiveAndEnabled ||
+            !_button.IsInteractable() || Project == null) return;
+        if (_hovered != null && _hovered != this) _hovered.ClearFeedback();
+        _hovered = this;
+        UpdateMotion();
+        if (border != null) border.color = hoverOutline;
+        if (actionFill != null) actionFill.color = hoverFill;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        PortfolioProjectCursor(1);
+#endif
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        if (UIButtonHover.IsTouch(eventData)) return;
+        ClearFeedback();
+    }
+
+    private void OnDisable() => ResetCard();
+
+    private void OnApplicationFocus(bool focused)
+    {
+        if (!focused) ClearFeedback();
+    }
+
+    private void ClearFeedback(bool animate = true)
+    {
+        if (_hovered != this) return;
+        _hovered = null;
+        if (animate) UpdateMotion();
+        if (border != null) border.color = _baseBorder;
+        if (actionFill != null) actionFill.color = _baseFill;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        PortfolioProjectCursor(0);
+#endif
     }
 
     private void HandleClick()
     {
-        if (_model.Project != null)
-            _model.OnSelected?.Invoke(_model.Project);
+        if (Project != null) _model.OnSelected?.Invoke(Project);
+        ClearFeedback();
     }
 }

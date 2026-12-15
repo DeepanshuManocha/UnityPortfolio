@@ -86,6 +86,7 @@ public class OnboardingTourView : MonoBehaviour
         _deactivate = Deactivate;
         if (panel != null)
             _panelRestingPosition = panel.anchoredPosition;
+        UIButtonHover.Attach(closeButton);
         if (closeButton != null)
             closeButton.onClick.AddListener(Dismiss);
     }

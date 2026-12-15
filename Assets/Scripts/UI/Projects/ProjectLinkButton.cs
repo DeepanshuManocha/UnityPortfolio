@@ -15,6 +15,7 @@ public sealed class ProjectLinkButton : MonoBehaviour, IPointerDownHandler, ISub
     private void Awake()
     {
         _button = GetComponent<Button>();
+        UIButtonHover.Attach(_button);
 #if !UNITY_WEBGL || UNITY_EDITOR
         _button.onClick.AddListener(Open);
 #endif

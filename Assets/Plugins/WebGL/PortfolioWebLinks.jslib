@@ -109,6 +109,30 @@ mergeInto(LibraryManager.library, {
 
 // Two-way navigation between Unity and the touch controls in the WebGL page.
 mergeInto(LibraryManager.library, {
+  // Use the browser's native hand cursor over interactive project cards.
+  PortfolioProjectCursor: function (active) {
+    var canvas = Module['canvas'];
+    if (!canvas) return;
+    if (active) canvas.style.cursor = 'pointer';
+    else if (canvas.style.cursor === 'pointer') canvas.style.cursor = '';
+  },
+  // Persist only for the current tab. Unity also tracks the session if storage is blocked.
+  PortfolioProjectHintDismissed: function () {
+    try {
+      return window.sessionStorage.getItem('portfolio.projectOpened') === '1' ? 1 : 0;
+    } catch (e) { return 0; }
+  },
+  PortfolioDismissProjectHint: function () {
+    try {
+      window.sessionStorage.setItem('portfolio.projectOpened', '1');
+    } catch (e) { /* Storage may be disabled in a privacy-restricted embed. */ }
+  },
+  PortfolioSetPhoneAppearance: function (softFade, darkness) {
+    var page = document.getElementById('unity-page');
+    if (!page) return;
+    page.classList.toggle('soft-fade', softFade === 1);
+    page.style.setProperty('--portrait-darkness', String(darkness));
+  },
   PortfolioRoomHasTouch: function () {
     var coarse = window.matchMedia("(pointer: coarse)").matches;
     var mouse = window.matchMedia("(pointer: fine) and (hover: hover)").matches;

@@ -65,6 +65,18 @@ public class ProjectsSectionView : MonoBehaviour
     private ProjectsSectionData _boundData;
     private Sequence _transition;
     private UISectionReveal _reveal;
+    private static bool _projectOpened;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetProjectSession() => _projectOpened = false;
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [System.Runtime.InteropServices.DllImport("__Internal")]
+    private static extern int PortfolioProjectHintDismissed();
+    [System.Runtime.InteropServices.DllImport("__Internal")]
+    private static extern void PortfolioDismissProjectHint();
+#endif
+
     private bool CanInteract => isActiveAndEnabled && _transition == null && !UIModalTracker.IsAnyOpen &&
                                 (_reveal == null || _reveal.CanInteract);
     private int _filterIndex = AllFilterIndex;
@@ -80,10 +92,27 @@ public class ProjectsSectionView : MonoBehaviour
     private void Awake()
     {
         TryGetComponent(out _reveal);
+#if UNITY_WEBGL && !UNITY_EDITOR
+        _projectOpened |= PortfolioProjectHintDismissed() != 0;
+#endif
+        UIButtonHover.Attach(previousButton);
+        UIButtonHover.Attach(nextButton);
         if (previousButton != null)
             previousButton.onClick.AddListener(PreviousPage);
         if (nextButton != null)
             nextButton.onClick.AddListener(NextPage);
+    }
+
+    // Only the original first card gets the hint. The pool reuses that slot on other pages.
+    private void OnCanvasGroupChanged() => RefreshIntroCue();
+
+    private void RefreshIntroCue()
+    {
+        if (_reveal == null || cards == null || cards.Views.Count == 0) return;
+        ProjectCardView first = cards.Views[0];
+        if (first == null) return;
+        first.SetIntroCue(!_projectOpened && _filterIndex == AllFilterIndex &&
+                          _pageIndex == 0 && _cardModels.Count > 0 && CanInteract);
     }
 
     private void OnDestroy()
@@ -105,6 +134,7 @@ public class ProjectsSectionView : MonoBehaviour
     {
         UnsubscribeFromData();
         KillTransition();
+        RefreshIntroCue();
     }
 
     public void SetData(ProjectsSectionData newData)
@@ -219,7 +249,11 @@ public class ProjectsSectionView : MonoBehaviour
         _pageClicked ??= ShowPage;
         _cardSelected ??= HandleCardSelected;
         _bindCards ??= BindCards;
-        _clearTransition ??= () => _transition = null;
+        _clearTransition ??= () =>
+        {
+            _transition = null;
+            RefreshIntroCue();
+        };
     }
 
     private void TransitionToPage(int pageIndex)
@@ -237,6 +271,7 @@ public class ProjectsSectionView : MonoBehaviour
         float halfDuration = transitionDuration * 0.5f;
         // Lifetime is managed by KillTransition (not SetLink) so an interrupted fade still binds its cards.
         _transition = DOTween.Sequence().SetUpdate(useUnscaledTime);
+        RefreshIntroCue();
         _transition.Append(cardsGroup.DOFade(0f, halfDuration).SetEase(Ease.InQuad));
         _transition.AppendCallback(_bindCards);
         _transition.Append(cardsGroup.DOFade(1f, halfDuration).SetEase(Ease.OutQuad));
@@ -316,6 +351,7 @@ public class ProjectsSectionView : MonoBehaviour
             _cardModels.Add(new ProjectCardModel(_filteredProjects[i], _cardSelected));
 
         cards.Bind(_cardModels);
+        RefreshIntroCue();
         UIBinding.SetText(emptyStateText, _filteredProjects.Count == 0 ? data.EmptyMessage : null);
     }
 
@@ -377,8 +413,16 @@ public class ProjectsSectionView : MonoBehaviour
 
     private void HandleCardSelected(ProjectData project)
     {
-        if (CanInteract && IsVisible(project) && _filteredProjects.Contains(project))
-            projectSelected?.Invoke(project);
+        if (!CanInteract || !IsVisible(project) || !_filteredProjects.Contains(project)) return;
+        if (!_projectOpened)
+        {
+            _projectOpened = true;
+            RefreshIntroCue();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            PortfolioDismissProjectHint();
+#endif
+        }
+        projectSelected?.Invoke(project);
     }
 
     private static bool IsVisible(ProjectData project)
