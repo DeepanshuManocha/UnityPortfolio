@@ -1,4 +1,6 @@
 ﻿<Solution>
+  <Project Path="BeautifyEditor.csproj" />
+  <Project Path="Unity.RenderPipelines.Universal.Runtime.csproj" />
   <Project Path="BuildReportTool.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Assembly-CSharp-firstpass.csproj" />

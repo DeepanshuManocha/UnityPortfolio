@@ -39,7 +39,7 @@ MonoBehaviour:
   - label: LinkedIn Post
     url: https://lnkd.in/p/gYgc3yr2
   media:
-  - image: {fileID: 0}
+  - image: {fileID: 21300000, guid: 522eddba0eb05c04facd81ef4fc8bc56, type: 3}
     videoPath: Pall-SENSE.mp4
   - image: {fileID: 1890531797, guid: 7ef543413daf9f248847b353988afe47, type: 3}
     videoPath: 

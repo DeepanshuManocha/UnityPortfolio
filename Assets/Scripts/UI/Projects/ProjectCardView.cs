@@ -21,7 +21,7 @@ public readonly struct ProjectCardModel
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Button))]
 public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPointerEnterHandler, IPointerExitHandler,
-    IPointerDownHandler, IPointerUpHandler
+    IPointerDownHandler, IPointerUpHandler, IBeginDragHandler, IDragHandler
 {
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text descriptionText;
@@ -224,6 +224,11 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
         if (eventData.button == PointerEventData.InputButton.Left && _pressedPointer == eventData.pointerId)
             ReleasePress();
     }
+
+    // A drag can start and end on the same wide card. Once it crosses the
+    // EventSystem drag threshold it should no longer activate the button.
+    public void OnBeginDrag(PointerEventData eventData) => eventData.eligibleForClick = false;
+    public void OnDrag(PointerEventData eventData) { }
 
     private void ReleasePress()
     {

@@ -46,7 +46,7 @@ MonoBehaviour:
   media:
   - image: {fileID: -1604169301, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
     videoPath: 
-  - image: {fileID: 0}
+  - image: {fileID: 21300000, guid: ccd447cecd74c7545b7230115fbfd6a0, type: 3}
     videoPath: Dive-And-Discover.mp4
   - image: {fileID: -1941874081, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
     videoPath: 

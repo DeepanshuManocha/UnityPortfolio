@@ -40,7 +40,7 @@ MonoBehaviour:
   - label: App Store
     url: https://apps.apple.com/us/app/maritime-masters/id6466786574
   media:
-  - image: {fileID: 0}
+  - image: {fileID: 21300000, guid: bda4712ca6a9da849a3b2b217f301b56, type: 3}
     videoPath: Maritime-Masters-420p.mp4
   - image: {fileID: -1234140749, guid: f252c9315134a28439f2b800c422047f, type: 3}
     videoPath: 

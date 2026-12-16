@@ -43,7 +43,7 @@ MonoBehaviour:
   media:
   - image: {fileID: 1624076489, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
     videoPath: 
-  - image: {fileID: 0}
+  - image: {fileID: 21300000, guid: b8a132c5aeb4b914a841b862295e8cca, type: 3}
     videoPath: MicroMentor.mp4
   - image: {fileID: -222115284, guid: f5cf43dc9f746e04cbd54dfcfe1db389, type: 3}
     videoPath: 
