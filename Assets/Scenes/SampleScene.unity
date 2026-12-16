@@ -8519,6 +8519,7 @@ GameObject:
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
   - component: {fileID: 330585548}
+  - component: {fileID: 330585549}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -8676,6 +8677,23 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!114 &330585549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be52744b67f50db41ad2eb9baf0d32bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PortfolioShaderWarmup
+  enableWarmup: 1
+  targets:
+  - {fileID: 1370443137}
+  - {fileID: 1055687481}
+  - {fileID: 596726032}
 --- !u!1 &333152288
 GameObject:
   m_ObjectHideFlags: 0
@@ -14461,6 +14479,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 591028467}
   m_CullTransparentMesh: 1
+--- !u!23 &596726032 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1068907426398235755, guid: 7f1200089b521744593449f73799ad69, type: 3}
+  m_PrefabInstance: {fileID: 114046777}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &597220782
 GameObject:
   m_ObjectHideFlags: 0
@@ -24794,6 +24817,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1047811677}
   m_CullTransparentMesh: 1
+--- !u!23 &1055687481 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5673843279203780359, guid: 5cf04df96e8e55048bd49edd41b1633e, type: 3}
+  m_PrefabInstance: {fileID: 510801275}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1060849623
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31883,6 +31911,11 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!23 &1370443137 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1809103453133894053, guid: 637225fc0836d88439f876ae9c06a70c, type: 3}
+  m_PrefabInstance: {fileID: 958875503}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1372091908
 GameObject:
   m_ObjectHideFlags: 0
