@@ -18,24 +18,30 @@ MonoBehaviour:
   thumbnail: {fileID: 0}
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
-  - {fileID: 11400000, guid: 33490e2db5e612044a2e7c726d495b5f, type: 2}
+  - {fileID: 11400000, guid: 57e49d37f7728e740974d39964887bd8, type: 2}
   tags:
-  - label: Patient Profiles
+  - label: 3D Simulation
     color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
-  - label: 3D Animation
-    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
   - label: Palliative Care
+    color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  - label: Project Management
     color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
-  about: In Pall-SENSE, clinicians practise recognising <b>nonverbal signs of pain
-    and respiratory distress</b> in four virtual patients receiving palliative care.
-    They observe breathing patterns, respiratory rate and accessory muscle use, then
-    score pain with <b>PAINAD</b> and respiratory distress with <b>RDOS</b>.
-  role: As <b>Project Manager</b>, I translated TTSH clinicians' requirements into
-    behaviour for each patient. I coordinated one developer and the 3D artists, managed
-    client reviews and delivered the final build.
+  about: Pall-SENSE helps clinicians recognise <b>nonverbal signs of pain and respiratory
+    distress</b> in four virtual patients receiving palliative care. Clinicians observe
+    each patient's breathing pattern, respiratory rate and use of accessory muscles.
+    They then use <b>PAINAD</b> to assess pain and <b>RDOS</b> to assess respiratory
+    distress.
+  role: As <b>Project Manager</b>, I worked with clinicians at Tan Tock Seng Hospital
+    (TTSH) to define how each virtual patient would show signs of distress. I coordinated
+    the work of one developer and the 3D artists, managed client reviews and delivered
+    the final build.
   externalLinks:
-  - label: Instagram post
-    url: https://www.instagram.com/p/DeeDrOgE9lB/?img_index=1
-  media: []
+  - label: LinkedIn Post
+    url: https://lnkd.in/p/gYgc3yr2
+  media:
+  - image: {fileID: 0}
+    videoPath: Pall-SENSE.mp4
+  - image: {fileID: 1890531797, guid: 7ef543413daf9f248847b353988afe47, type: 3}
+    videoPath: 
   techStack:
-  - {fileID: 11400000, guid: b0bb8462bad442c4b9141967b6094e3e, type: 2}
+  - {fileID: 11400000, guid: e80d71600e0f7de4887c327b3f27544b, type: 2}

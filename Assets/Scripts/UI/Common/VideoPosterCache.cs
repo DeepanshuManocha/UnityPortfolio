@@ -15,6 +15,20 @@ public readonly struct VideoPoster
     }
 
     public bool IsValid => Texture != null;
+
+    // Some 16:9 clips use 720x480 frames with non-square pixels.
+    internal static float GetDisplayAspect(VideoPlayer player)
+    {
+        if (player.width == 0 || player.height == 0)
+            return 16f / 9f;
+
+        float aspect = player.width / (float)player.height;
+        var numerator = player.pixelAspectRatioNumerator;
+        var denominator = player.pixelAspectRatioDenominator;
+        return numerator > 0 && denominator > 0
+            ? aspect * (numerator / (float)denominator)
+            : aspect;
+    }
 }
 
 /// <summary>
@@ -151,7 +165,7 @@ public class VideoPosterCache : MonoBehaviour
 
     private VideoPoster CopyFrame(Texture source)
     {
-        float aspect = source.height > 0 ? source.width / (float)source.height : 16f / 9f;
+        float aspect = VideoPoster.GetDisplayAspect(capturePlayer);
         int height = Mathf.Max(1, Mathf.RoundToInt(posterWidth / aspect));
         var poster = new RenderTexture(posterWidth, height, 0) { name = "Video Poster" };
         poster.Create();

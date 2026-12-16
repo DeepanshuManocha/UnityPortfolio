@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectData
   isHidden: 0
   title: DBS PROMI
-  shortDescription: Daily risk challenges for DBS teams
+  shortDescription: Daily challenges about risk at work
   thumbnail: {fileID: 0}
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
@@ -23,15 +23,20 @@ MonoBehaviour:
   tags:
   - label: Gamification
     color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
-  - label: Rewards
+  - label: Corporate Training
     color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
-  - label: Learning
+  - label: Risk Culture
     color: {r: 0.93, g: 0.28, b: 0.6, a: 1}
-  about: PROMI uses <b>daily challenges and prizes</b> to test and strengthen employees'
-    understanding of risk culture. Colleagues work through decisions together, learning
-    how their choices affect risk. The game reached <b>more than 3,000 DBS employees</b>.
-  role: I built the <b>daily challenge and rewards systems</b> and supported changing
-    learning content so the same game could deliver new exercises.
+  about: PROMI uses <b>daily challenges and prizes</b> to teach DBS employees about
+    risk culture. Colleagues discuss how their decisions affect risk at work. The
+    game reached <b>more than 3,000 DBS employees</b>.
+  role: I built the <b>daily challenge and reward systems</b> and added support for
+    updating training exercises within the game.
   externalLinks: []
-  media: []
-  techStack: []
+  media:
+  - image: {fileID: 0}
+    videoPath: PROMI.mp4
+  techStack:
+  - {fileID: 11400000, guid: e81470a9a7897c445bdb82a53670261d, type: 2}
+  - {fileID: 11400000, guid: 841bfed20119bff45813f3c599ff6da5, type: 2}
+  - {fileID: 11400000, guid: d2ad63506bbd1f64fa475be37d109780, type: 2}

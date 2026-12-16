@@ -14,35 +14,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectData
   isHidden: 0
   title: Diabetic Foot Assessment
-  shortDescription: VR skills training for podiatrists
+  shortDescription: Screen eight virtual patients in VR
   thumbnail: {fileID: 0}
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
   - {fileID: 11400000, guid: 3f388a2578df9ed42865eb65d44ebe11, type: 2}
-  - {fileID: 11400000, guid: 33490e2db5e612044a2e7c726d495b5f, type: 2}
+  - {fileID: 11400000, guid: 57e49d37f7728e740974d39964887bd8, type: 2}
   tags:
-  - label: VR Training
+  - label: VR Development
     color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
-  - label: Assessment
+  - label: Clinical Training
     color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
-  - label: Analytics
+  - label: 3D Simulation
     color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
-  about: 'Junior podiatrists practise diabetic foot screening in VR with TTSH''s
-    Project DEFEND. Across <b>eight patient cases</b>, they examine <b>high-fidelity
-    3D models</b> of patients'' feet to build confidence in identifying 30 different
-    foot conditions.
+  about: 'In Tan Tock Seng Hospital''s <b>Project DEFEND</b>, junior podiatrists
+    review full patient profiles and examine <b>eight virtual patients</b> for signs
+    of 30 diabetic foot conditions. They practise <b>monofilament testing, palpation
+    and Doppler assessment</b> in VR.
 
 
-    The project team estimated savings of <b>four training
-    hours per podiatrist</b> and about <b>$63,000 a year</b>.'
-  role: I developed the <b>VR assessment flow and performance analytics</b>. Learners
-    could repeat scenarios independently, and trainers could review performance across
-    the assessment.
+    The team estimated that the programme
+    could save four hours per podiatrist (<b>504 training hours</b> in total) and
+    about <b>S$63,000 a year</b>.'
+  role: I focused on developing the <b>VR application</b>. I built the interactions
+    that let trainees examine each patient, record risk levels on a virtual clipboard,
+    review their decisions and repeat cases.
   externalLinks:
   - label: Lianhe Zaobao
     url: https://www.zaobao.com.sg/news/singapore/story20240829-4570883
   - label: 8world News
     url: https://www.8world.com/singapore/ttsh-using-vr-to-train-more-healthcare-professionals-2552031
-  media: []
+  media:
+  - image: {fileID: -1605256773, guid: 7ef543413daf9f248847b353988afe47, type: 3}
+    videoPath: 
+  - image: {fileID: 0}
+    videoPath: TTSH DFS.mp4
+  - image: {fileID: 1330558125, guid: 7ef543413daf9f248847b353988afe47, type: 3}
+    videoPath: 
   techStack:
-  - {fileID: 11400000, guid: 0db8cb5030a92f8419dee74d7c89cb07, type: 2}
+  - {fileID: 11400000, guid: e81470a9a7897c445bdb82a53670261d, type: 2}
+  - {fileID: 11400000, guid: 841bfed20119bff45813f3c599ff6da5, type: 2}
+  - {fileID: 11400000, guid: 1ebcdae06a4d66c4787d6f757f35ff7e, type: 2}

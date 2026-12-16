@@ -179,10 +179,10 @@ TextureImporter:
       name: Sprite Sheet 6_3
       rect:
         serializedVersion: 2
-        x: 995
-        y: 871
-        width: 1024
-        height: 506
+        x: 1024
+        y: 748
+        width: 965
+        height: 543
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

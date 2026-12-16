@@ -14,30 +14,45 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectData
   isHidden: 0
   title: REBORN Care
-  shortDescription: Support through breast cancer care
+  shortDescription: Breast cancer care between visits
   thumbnail: {fileID: 0}
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
-  - {fileID: 11400000, guid: 33490e2db5e612044a2e7c726d495b5f, type: 2}
-  - {fileID: 11400000, guid: ac40cfb0280049741ad1d17757cfc3be, type: 2}
+  - {fileID: 11400000, guid: 57e49d37f7728e740974d39964887bd8, type: 2}
+  - {fileID: 11400000, guid: 6684fd68fc7d9eb469d09adcbae7e7e1, type: 2}
   tags:
-  - label: Patient Education
+  - label: Mobile App
     color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
-  - label: Recovery
+  - label: Patient Education
     color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
-  - label: Tracking
+  - label: Multilingual
     color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
-  about: A <b>breast cancer companion app</b> combines clinician-reviewed animations
-    and illustrations with practical guidance on treatment and recovery. Patients
-    can log drain output, complete BREAST-Q questionnaires, track milestones and
-    find support services.
-  role: As <b>Project Lead</b>, I guided two junior developers in bringing patient
-    education and recovery tracking into one app. The team connected visual explanations
-    of care with tools patients could use between appointments.
+  about: 'Surgeons use the <b>REBORN 2.0 web portal</b> to explain breast cancer
+    surgery and assign personalised lessons. Patients can revisit animations and
+    flashcards in the mobile app, available in <b>English, Chinese, Malay, Indonesian
+    and Hindi</b>.
+
+
+    Patients complete <b>BREAST-Q questionnaires</b> in the
+    app. Clinicians can compare responses over time to track recovery, assess quality
+    of life and plan follow-up care.'
+  role: As <b>Project Lead</b>, I guided two junior developers in building the app's
+    education and recovery features. We combined guidance on care after surgery with
+    tools for patients to <b>log drain output</b> and track recovery milestones.
   externalLinks:
-  - label: Reborn Care
+  - label: REBORN Care
     url: https://www.reborncare.co/
-  media: []
+  - label: Play Store
+    url: https://play.google.com/store/apps/details?id=com.MAGESStudio.Reborn20&hl=en_US
+  - label: App Store
+    url: https://apps.apple.com/sg/app/reborn-care/id6797478692
+  media:
+  - image: {fileID: 304529003, guid: 7ef543413daf9f248847b353988afe47, type: 3}
+    videoPath: 
+  - image: {fileID: 962428449, guid: 7ef543413daf9f248847b353988afe47, type: 3}
+    videoPath: 
   techStack:
   - {fileID: 11400000, guid: e81470a9a7897c445bdb82a53670261d, type: 2}
+  - {fileID: 11400000, guid: 841bfed20119bff45813f3c599ff6da5, type: 2}
   - {fileID: 11400000, guid: 827d335b2a3e0e44281c9c2ec0ac27a4, type: 2}
+  - {fileID: 11400000, guid: f805152ae620a80479d6bb4b4b1c561a, type: 2}

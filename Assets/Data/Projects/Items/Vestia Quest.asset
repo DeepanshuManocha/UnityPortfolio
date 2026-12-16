@@ -20,34 +20,35 @@ MonoBehaviour:
   categories:
   - {fileID: 11400000, guid: 3f388a2578df9ed42865eb65d44ebe11, type: 2}
   - {fileID: 11400000, guid: 33490e2db5e612044a2e7c726d495b5f, type: 2}
+  - {fileID: 11400000, guid: 57e49d37f7728e740974d39964887bd8, type: 2}
+  - {fileID: 11400000, guid: 6684fd68fc7d9eb469d09adcbae7e7e1, type: 2}
   tags:
   - label: Mixed Reality
     color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
-  - label: QR Login
+  - label: Mobile App
     color: {r: 0.39, g: 0.4, b: 0.95, a: 1}
   - label: Clinical Training
     color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
   about: 'In Vestia Quest''s <b>flipped classroom</b>, physiotherapists complete
-    mobile lessons before assessing a virtual patient in an <b>IoT-enabled XR simulation</b>.
-    This blended approach includes <b>just-in-time (JIT) training</b> to help them
-    recognise physical signs of vestibular disorders and perform rehabilitation techniques
-    with accuracy and confidence.
+    mobile lessons and quizzes, then assess a virtual patient in an <b>IoT-enabled
+    XR simulation</b>. <b>Just-in-time (JIT) training</b> helps them recognise signs
+    of vestibular disorders and practise rehabilitation techniques.
 
 
-    In a pilot with 22 physiotherapists, the
-    mixed reality group scored <b>12.5 percentage points higher</b> on the clinical
-    assessment. Median scores were <b>70% for mixed reality</b> and <b>57.5% for
-    traditional training</b>.'
-  role: As <b>Lead Developer</b>, I connected the mobile app, headset and dashboard
-    for Khoo Teck Puat Hospital (KTPH). I worked with clinicians to translate the
-    angle, speed, sequence and timing of head movements into scoring rules.
+    In a pilot
+    with 22 physiotherapists, median clinical assessment scores were <b>70% for mixed
+    reality</b> and <b>57.5% for traditional training</b>, a difference of <b>12.5
+    percentage points</b>.'
+  role: As <b>Lead Developer</b>, I connected the app, headset and dashboard for
+    Khoo Teck Puat Hospital (KTPH). I worked with clinicians to define how to score
+    head movements by angle, speed, sequence and timing.
   externalLinks:
-  - label: Lianhe Zaobao
-    url: https://www.zaobao.com.sg/news/singapore/story20261006-9794467
-  - label: Instagram post
-    url: https://www.instagram.com/p/DgXCGcBE12E/?img_index=1
+  - label: LinkedIn Post
+    url: https://lnkd.in/p/gj8stTDU
   - label: Dashboard
     url: https://vestiaquest.com/
+  - label: Instagram Post
+    url: https://www.instagram.com/p/DgXCGcBE12E/?img_index=1
   media:
   - image: {fileID: 1169886607, guid: 408ac83b90283654b8ac68f8548a2e03, type: 3}
     videoPath: 
@@ -59,6 +60,7 @@ MonoBehaviour:
     videoPath: VestiaQuest.mp4
   techStack:
   - {fileID: 11400000, guid: e81470a9a7897c445bdb82a53670261d, type: 2}
+  - {fileID: 11400000, guid: 841bfed20119bff45813f3c599ff6da5, type: 2}
+  - {fileID: 11400000, guid: 1ebcdae06a4d66c4787d6f757f35ff7e, type: 2}
   - {fileID: 11400000, guid: 79fd5222694a0224380f41010e246bf3, type: 2}
   - {fileID: 11400000, guid: 696dcfce6a3afe24cbe34e41572f64d8, type: 2}
-  - {fileID: 11400000, guid: 5b7e51e6b85c3564e9064353405e7f74, type: 2}

@@ -177,7 +177,7 @@ public class ProjectMediaViewer : MonoBehaviour
 
         videoSurface.texture = _renderTexture;
         if (videoPlayer.height > 0)
-            SetVideoAspect(videoPlayer.width / (float)videoPlayer.height);
+            SetVideoAspect(VideoPoster.GetDisplayAspect(videoPlayer));
         if (image != null) image.enabled = false;
         videoSurface.enabled = true;
         videoPlayer.Play();

@@ -1454,7 +1454,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &58163897
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1473,10 +1473,10 @@ RectTransform:
   - {fileID: 551913194}
   m_Father: {fileID: 1839472691}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 326, y: -30}
+  m_SizeDelta: {x: 60, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &58163898
 MonoBehaviour:
@@ -5837,6 +5837,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: 0bd15230d075bbe418a80cadf4c2870f, type: 3}
     - target: {fileID: 123076818710911757, guid: c77ca596d127b014db932fb3c8cd2a5f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 123076818710911757, guid: c77ca596d127b014db932fb3c8cd2a5f, type: 3}
       propertyPath: m_PreserveAspect
       value: 1
       objectReference: {fileID: 0}
@@ -7070,7 +7074,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 418, y: -601.575}
+  m_AnchoredPosition: {x: 418, y: -570.135}
   m_SizeDelta: {x: 836, y: 170.03}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &261161989
@@ -9111,10 +9115,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1788803523}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 30, y: -30}
+  m_SizeDelta: {x: 14.12, y: 30.01}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &344869554
 MonoBehaviour:
@@ -9562,8 +9566,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 584.2777, y: -4}
-  m_SizeDelta: {x: 284.07797, y: 76}
+  m_AnchoredPosition: {x: 524.1001, y: -4}
+  m_SizeDelta: {x: 238.10263, y: 76}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &365730023
 MonoBehaviour:
@@ -9637,7 +9641,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 0
   m_MinHeight: 76
-  m_PreferredWidth: 293
+  m_PreferredWidth: 239
   m_PreferredHeight: 76
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -11844,7 +11848,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 911120046912420758, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_text
-      value: Tools (6)
+      value: Healthcare (5)
       objectReference: {fileID: 0}
     - target: {fileID: 911120046912420758, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -11896,27 +11900,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4854318302798992352, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_Color.b
-      value: 0.97
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 4854318302798992352, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_Color.g
-      value: 0.33
+      value: 0.28
       objectReference: {fileID: 0}
     - target: {fileID: 4854318302798992352, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_Color.r
-      value: 0.66
+      value: 0.93
       objectReference: {fileID: 0}
     - target: {fileID: 6365252527051517212, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_Color.b
-      value: 0.97
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 6365252527051517212, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_Color.g
-      value: 0.33
+      value: 0.28
       objectReference: {fileID: 0}
     - target: {fileID: 6365252527051517212, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_Color.r
-      value: 0.66
+      value: 0.93
       objectReference: {fileID: 0}
     - target: {fileID: 6432202415197827563, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_Pivot.x
@@ -12761,7 +12765,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 836, y: -4}
-  m_SizeDelta: {x: 231.72229, y: 76}
+  m_SizeDelta: {x: 291.89987, y: 76}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &533123258
 MonoBehaviour:
@@ -12835,7 +12839,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 0
   m_MinHeight: 76
-  m_PreferredWidth: 239
+  m_PreferredWidth: 293
   m_PreferredHeight: 76
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -13400,10 +13404,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 58163897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 30, y: -30}
+  m_SizeDelta: {x: 13.83, y: 30.01}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &551913195
 MonoBehaviour:
@@ -14053,7 +14057,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Dashboard
+  m_text: Instagram Post
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9d8cdceaefb72f54d901c75c5fabffa9, type: 2}
   m_sharedMaterial: {fileID: 5154066858551593722, guid: 9d8cdceaefb72f54d901c75c5fabffa9, type: 2}
@@ -15777,7 +15781,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 169.72
+      value: 147.06
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.y
@@ -15813,7 +15817,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 347.06
+      value: 288.41
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -15849,7 +15853,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 169.72
+      value: 147.06
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.y
@@ -15857,7 +15861,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 84.86
+      value: 73.53
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -15865,7 +15869,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3137447255114713191, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_text
-      value: Mixed Reality
+      value: Meta Quest
       objectReference: {fileID: 0}
     - target: {fileID: 3137447255114713191, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -19423,7 +19427,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 911120046912420758, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_text
-      value: Other (1)
+      value: Mobile (4)
       objectReference: {fileID: 0}
     - target: {fileID: 911120046912420758, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -19475,27 +19479,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4854318302798992352, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_Color.b
-      value: 0.72
+      value: 0.99
       objectReference: {fileID: 0}
     - target: {fileID: 4854318302798992352, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_Color.g
-      value: 0.64
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 4854318302798992352, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_Color.r
-      value: 0.58
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 6365252527051517212, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_Color.b
-      value: 0.72
+      value: 0.99
       objectReference: {fileID: 0}
     - target: {fileID: 6365252527051517212, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_Color.g
-      value: 0.64
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 6365252527051517212, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_Color.r
-      value: 0.58
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 6432202415197827563, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_Pivot.x
@@ -20633,7 +20637,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Lianhe Zaobao
+  m_text: LinkedIn Post
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9d8cdceaefb72f54d901c75c5fabffa9, type: 2}
   m_sharedMaterial: {fileID: 5154066858551593722, guid: 9d8cdceaefb72f54d901c75c5fabffa9, type: 2}
@@ -21445,7 +21449,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 911120046912420758, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_text
-      value: Games (8)
+      value: Games (5)
       objectReference: {fileID: 0}
     - target: {fileID: 911120046912420758, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -21761,8 +21765,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 280.19977, y: -4}
-  m_SizeDelta: {x: 280.19977, y: 76}
+  m_AnchoredPosition: {x: 265.9975, y: -4}
+  m_SizeDelta: {x: 265.9975, y: 76}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &943400921
 MonoBehaviour:
@@ -21836,7 +21840,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 0
   m_MinHeight: 76
-  m_PreferredWidth: 289
+  m_PreferredWidth: 267
   m_PreferredHeight: 76
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -23389,7 +23393,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Instagram post
+  m_text: Dashboard
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9d8cdceaefb72f54d901c75c5fabffa9, type: 2}
   m_sharedMaterial: {fileID: 5154066858551593722, guid: 9d8cdceaefb72f54d901c75c5fabffa9, type: 2}
@@ -24103,7 +24107,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6651521200839703376, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: OceanX
+      value: VR Game
       objectReference: {fileID: 0}
     - target: {fileID: 6651521200839703376, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -24183,7 +24187,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8614391046244211821, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: VR Storytelling
+      value: Marine Science
       objectReference: {fileID: 0}
     - target: {fileID: 8614391046244211821, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -25838,8 +25842,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 418, y: -186.275}
-  m_SizeDelta: {x: 836, y: 281.53}
+  m_AnchoredPosition: {x: 418, y: -170.555}
+  m_SizeDelta: {x: 836, y: 250.09}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1094390780
 MonoBehaviour:
@@ -25862,16 +25866,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: 'In Vestia Quest''s <b>flipped classroom</b>, physiotherapists complete
-    mobile lessons before assessing a virtual patient in an <b>IoT-enabled XR simulation</b>.
-    This blended approach includes <b>just-in-time (JIT) training</b> to help them
-    recognise physical signs of vestibular disorders and perform rehabilitation techniques
-    with accuracy and confidence.
+    mobile lessons and quizzes, then assess a virtual patient in an <b>IoT-enabled
+    XR simulation</b>. <b>Just-in-time (JIT) training</b> helps them recognise signs
+    of vestibular disorders and practise rehabilitation techniques.
 
 
-    In a pilot with 22 physiotherapists, the
-    mixed reality group scored <b>12.5 percentage points higher</b> on the clinical
-    assessment. Median scores were <b>70% for mixed reality</b> and <b>57.5% for
-    traditional training</b>.'
+    In a pilot
+    with 22 physiotherapists, median clinical assessment scores were <b>70% for mixed
+    reality</b> and <b>57.5% for traditional training</b>, a difference of <b>12.5
+    percentage points</b>.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0a29f813c957ff04f909629ff3d12cbf, type: 2}
   m_sharedMaterial: {fileID: 1044309353521735127, guid: 0a29f813c957ff04f909629ff3d12cbf, type: 2}
@@ -26079,10 +26082,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2125085839}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 30, y: -30}
+  m_SizeDelta: {x: 13.28, y: 30.01}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1096922989
 MonoBehaviour:
@@ -26686,7 +26689,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8614391046244211821, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: QR Login
+      value: Mobile App
       objectReference: {fileID: 0}
     - target: {fileID: 8614391046244211821, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -27153,8 +27156,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 418, y: -333.03998}
-  m_SizeDelta: {x: 836, y: 327.04}
+  m_AnchoredPosition: {x: 418, y: -317.32}
+  m_SizeDelta: {x: 836, y: 295.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1119039680
 MonoBehaviour:
@@ -27522,7 +27525,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 911120046912420758, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_text
-      value: XR / VR (10)
+      value: XR / VR (3)
       objectReference: {fileID: 0}
     - target: {fileID: 911120046912420758, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -28327,7 +28330,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 128.66
+      value: 83.81
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.y
@@ -28363,7 +28366,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 552.25
+      value: 459.845
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -28399,7 +28402,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 128.66
+      value: 83.81
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.y
@@ -28407,7 +28410,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 64.33
+      value: 41.905
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -28415,7 +28418,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3137447255114713191, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_text
-      value: QR Codes
+      value: Mobile
       objectReference: {fileID: 0}
     - target: {fileID: 3137447255114713191, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -28428,6 +28431,10 @@ PrefabInstance:
     - target: {fileID: 5574510757227842850, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_Name
       value: Tech Stack Item
+      objectReference: {fileID: 0}
+    - target: {fileID: 5574510757227842850, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -29475,7 +29482,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 168434450303177715, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Local AI
+      value: Clinical Training
       objectReference: {fileID: 0}
     - target: {fileID: 168434450303177715, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -29875,7 +29882,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6651521200839703376, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Hardware
+      value: 3D Simulation
       objectReference: {fileID: 0}
     - target: {fileID: 6651521200839703376, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -29955,7 +29962,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8614391046244211821, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: 3D Simulation
+      value: Custom Hardware
       objectReference: {fileID: 0}
     - target: {fileID: 8614391046244211821, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -33226,7 +33233,7 @@ PrefabInstance:
     - target: {fileID: 123076818710911757, guid: c77ca596d127b014db932fb3c8cd2a5f, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 1624076489, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
+      objectReference: {fileID: -589655904, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
     - target: {fileID: 123076818710911757, guid: c77ca596d127b014db932fb3c8cd2a5f, type: 3}
       propertyPath: m_PreserveAspect
       value: 1
@@ -36191,7 +36198,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 418, y: -760.845}
+  m_AnchoredPosition: {x: 418, y: -729.405}
   m_SizeDelta: {x: 836, y: 108.509995}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1563883072
@@ -37233,7 +37240,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 915.1}
+  m_SizeDelta: {x: 0, y: 883.66003}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1630469670
 MonoBehaviour:
@@ -39052,7 +39059,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 418, y: -875.1}
+  m_AnchoredPosition: {x: 418, y: -843.66003}
   m_SizeDelta: {x: 836, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1703744846
@@ -40055,7 +40062,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 911120046912420758, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_text
-      value: All (23)
+      value: All (11)
       objectReference: {fileID: 0}
     - target: {fileID: 911120046912420758, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_fontColor.b
@@ -40283,7 +40290,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 168434450303177715, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Palliative Care
+      value: Project Management
       objectReference: {fileID: 0}
     - target: {fileID: 168434450303177715, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -40683,7 +40690,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6651521200839703376, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Patient Profiles
+      value: 3D Simulation
       objectReference: {fileID: 0}
     - target: {fileID: 6651521200839703376, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -40763,7 +40770,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8614391046244211821, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: 3D Animation
+      value: Palliative Care
       objectReference: {fileID: 0}
     - target: {fileID: 8614391046244211821, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -41025,7 +41032,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1788803523
 RectTransform:
   m_ObjectHideFlags: 0
@@ -41044,10 +41051,10 @@ RectTransform:
   - {fileID: 344869553}
   m_Father: {fileID: 1839472691}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 252, y: -30}
+  m_SizeDelta: {x: 60, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1788803524
 MonoBehaviour:
@@ -41820,7 +41827,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 911120046912420758, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_text
-      value: Education (16)
+      value: Education (7)
       objectReference: {fileID: 0}
     - target: {fileID: 911120046912420758, guid: 5c6c663dbdf9823488e666cfe055ed5f, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -45119,9 +45126,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: As <b>Lead Developer</b>, I connected the mobile app, headset and dashboard
-    for Khoo Teck Puat Hospital (KTPH). I worked with clinicians to translate the
-    angle, speed, sequence and timing of head movements into scoring rules.
+  m_text: As <b>Lead Developer</b>, I connected the app, headset and dashboard for
+    Khoo Teck Puat Hospital (KTPH). I worked with clinicians to define how to score
+    head movements by angle, speed, sequence and timing.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0a29f813c957ff04f909629ff3d12cbf, type: 2}
   m_sharedMaterial: {fileID: 1044309353521735127, guid: 0a29f813c957ff04f909629ff3d12cbf, type: 2}
@@ -46887,7 +46894,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 81.21
+      value: 169.72
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.y
@@ -46923,7 +46930,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 602.44495
+      value: 642.61
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -46959,7 +46966,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 81.21
+      value: 169.72
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.y
@@ -46967,7 +46974,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 40.605
+      value: 84.86
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -46975,7 +46982,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3137447255114713191, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_text
-      value: Figma
+      value: Mixed Reality
       objectReference: {fileID: 0}
     - target: {fileID: 3137447255114713191, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -46991,7 +46998,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5574510757227842850, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -49251,7 +49258,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 83.81
+      value: 36.49
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.y
@@ -49287,7 +49294,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 164.295
+      value: 140.635
       objectReference: {fileID: 0}
     - target: {fileID: 663721816222632612, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -49323,7 +49330,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 83.81
+      value: 36.49
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_SizeDelta.y
@@ -49331,7 +49338,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 41.905
+      value: 18.245
       objectReference: {fileID: 0}
     - target: {fileID: 1520409195017429643, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -49339,7 +49346,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3137447255114713191, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_text
-      value: Mobile
+      value: C#
       objectReference: {fileID: 0}
     - target: {fileID: 3137447255114713191, guid: f54654d3db84f2d45b3c5fb1fac9ec5a, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -49441,7 +49448,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2125085839
 RectTransform:
   m_ObjectHideFlags: 0
@@ -49460,10 +49467,10 @@ RectTransform:
   - {fileID: 1096922988}
   m_Father: {fileID: 1839472691}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 400, y: -30}
+  m_SizeDelta: {x: 60, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2125085840
 MonoBehaviour:
