@@ -1,16 +1,19 @@
 using System;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
 /// <summary>
 /// Shows one <see cref="ProjectMedia"/>. For videos (streamed from StreamingAssets into a RenderTexture):
 /// shows the item's image as the poster, or the first frame from the <see cref="VideoPosterCache"/> when there
-/// is none, and drives play/pause, a seek slider and a time label. Update only does work while a video is loaded.
+/// is none. Progress is sampled only while the controls are visible during playback.
 /// </summary>
 [DisallowMultipleComponent]
-public class ProjectMediaViewer : MonoBehaviour
+public class ProjectMediaViewer : MonoBehaviour, IPointerEnterHandler, IPointerMoveHandler,
+    IPointerExitHandler, IPointerDownHandler
 {
     [SerializeField] private AspectRatioFitter frameFitter;
     [SerializeField] private Image image;
@@ -31,6 +34,8 @@ public class ProjectMediaViewer : MonoBehaviour
     [SerializeField] private Button playButton;
     [Tooltip("Bar with play/pause, seek and time. Only shown for videos.")]
     [SerializeField] private GameObject controlsRoot;
+    [Tooltip("Seconds of inactivity before the playback controls fade out.")]
+    [SerializeField, Min(0.5f)] private float controlsHideDelay = 2.5f;
     [SerializeField] private Button playPauseButton;
     [SerializeField] private GameObject playIcon;
     [SerializeField] private GameObject pauseIcon;
@@ -50,6 +55,10 @@ public class ProjectMediaViewer : MonoBehaviour
     private float _seekStartTime;
     private int _shownSecond = -1;
     private int _shownLength = -1;
+    private const float ProgressInterval = 0.125f;
+    private CanvasGroup _controls;
+    private Tween _controlsFade;
+    private float _hideAt;
 
     internal event Action FrameChanged;
     internal float FrameAspect => frameFitter != null ? frameFitter.aspectRatio : 1f;
@@ -62,6 +71,8 @@ public class ProjectMediaViewer : MonoBehaviour
     private void Awake()
     {
         _applyPoster = ApplyRequestedPoster;
+        if (controlsRoot != null && !controlsRoot.TryGetComponent(out _controls))
+            _controls = controlsRoot.AddComponent<CanvasGroup>();
 
         UIButtonHover.Attach(playButton);
         UIButtonHover.Attach(playPauseButton);
@@ -118,17 +129,90 @@ public class ProjectMediaViewer : MonoBehaviour
         }
     }
 
-    private void Update()
+    public void OnPointerEnter(PointerEventData data)
     {
-        if (!CanPlayVideo || !videoPlayer.isPrepared)
+        if (!UIButtonHover.IsTouch(data)) RevealControls();
+    }
+
+    public void OnPointerMove(PointerEventData data)
+    {
+        if (!UIButtonHover.IsTouch(data)) RevealControls();
+    }
+
+    public void OnPointerDown(PointerEventData data)
+    {
+        // The first tap hits the video itself. It cannot also seek on the revealed slider.
+        if (data.button == PointerEventData.InputButton.Left) RevealControls();
+    }
+
+    public void OnPointerExit(PointerEventData data)
+    {
+        if (!UIButtonHover.IsTouch(data) && IsPlaying && !HoldingSeek)
+            SetControlsVisible(false);
+    }
+
+    private bool HoldingSeek => seekHold != null && seekHold.IsHeld;
+
+    private void RevealControls()
+    {
+        // Movement extends a deadline without restarting an animation or scheduling another timer.
+        _hideAt = Time.unscaledTime + controlsHideDelay;
+        if (_controls != null && !_controls.blocksRaycasts && IsPlaying)
+            SetControlsVisible(true);
+    }
+
+    private void SetControlsVisible(bool visible, bool immediate = false)
+    {
+        if (_controls == null) return;
+
+        CancelInvoke(nameof(TickControls));
+        if (visible)
+        {
+            UIBinding.SetActive(controlsRoot, true);
+            RefreshProgress();
+            if (IsPlaying)
+            {
+                _hideAt = Time.unscaledTime + controlsHideDelay;
+                InvokeRepeating(nameof(TickControls), ProgressInterval, ProgressInterval);
+            }
+        }
+
+        _controls.interactable = _controls.blocksRaycasts = visible;
+        _controlsFade?.Kill();
+        if (immediate)
+        {
+            _controls.alpha = visible ? 1f : 0f;
+            UIBinding.SetActive(controlsRoot, visible);
             return;
+        }
+
+        _controlsFade = _controls.DOFade(visible ? 1f : 0f, 0.16f).SetUpdate(true);
+    }
+
+    private void TickControls()
+    {
+        if (HoldingSeek)
+        {
+            _hideAt = Time.unscaledTime + controlsHideDelay;
+            return;
+        }
+        if (Time.unscaledTime >= _hideAt)
+        {
+            SetControlsVisible(false);
+            return;
+        }
+        RefreshProgress();
+    }
+
+    private void RefreshProgress()
+    {
+        if (!CanPlayVideo || !videoPlayer.isPrepared) return;
 
         if (_isSeeking && Time.unscaledTime - _seekStartTime > seekTimeout)
             _isSeeking = false;
 
         // While dragging, or until the player catches up with a seek, its time is stale: leave the slider alone.
-        bool isDragging = seekHold != null && seekHold.IsHeld;
-        if (_isSeeking || isDragging)
+        if (_isSeeking || HoldingSeek)
             return;
 
         double length = videoPlayer.length;
@@ -157,7 +241,8 @@ public class ProjectMediaViewer : MonoBehaviour
         }
 
         bool isVideo = CanPlayVideo;
-        UIBinding.SetActive(controlsRoot, isVideo);
+        // Keep the poster clean until playback starts, including the authored preview.
+        UIBinding.SetActive(controlsRoot, false);
         RefreshPlayState();
 
         if (Application.isPlaying && isVideo && media.Image == null)
@@ -188,8 +273,10 @@ public class ProjectMediaViewer : MonoBehaviour
             SetVideoAspect(VideoPoster.GetDisplayAspect(videoPlayer));
         if (image != null) image.enabled = false;
         videoSurface.enabled = true;
+        videoSurface.raycastTarget = true;
         videoPlayer.Play();
         RefreshPlayState();
+        SetControlsVisible(true);
     }
 
     public void Pause()
@@ -199,6 +286,7 @@ public class ProjectMediaViewer : MonoBehaviour
 
         videoPlayer.Pause();
         RefreshPlayState();
+        SetControlsVisible(true);
     }
 
     /// <param name="normalizedTime">0 = start, 1 = end.</param>
@@ -210,6 +298,7 @@ public class ProjectMediaViewer : MonoBehaviour
         double target = Mathf.Clamp01(normalizedTime) * videoPlayer.length;
         _isSeeking = true;
         _seekStartTime = Time.unscaledTime;
+        _hideAt = _seekStartTime + controlsHideDelay;
         videoPlayer.time = target;
         RefreshTimeText(target, videoPlayer.length);
 
@@ -219,6 +308,7 @@ public class ProjectMediaViewer : MonoBehaviour
 
     public void StopVideo()
     {
+        SetControlsVisible(false, immediate: true);
         bool preparing = _playWhenPrepared;
         _playWhenPrepared = false;
         _isSeeking = false;
@@ -226,7 +316,10 @@ public class ProjectMediaViewer : MonoBehaviour
         if (videoPlayer != null && (preparing || videoPlayer.isPlaying || videoPlayer.isPrepared))
             videoPlayer.Stop();
         if (videoSurface != null)
+        {
+            videoSurface.raycastTarget = false;
             videoSurface.enabled = false;
+        }
         if (image != null) image.enabled = image.sprite != null;
 
         if (seekSlider != null)
@@ -275,7 +368,10 @@ public class ProjectMediaViewer : MonoBehaviour
     private void HandleLoopPointReached(VideoPlayer player)
     {
         if (!player.isLooping)
+        {
             RefreshPlayState();
+            SetControlsVisible(true);
+        }
     }
 
     private void HandleVideoError(VideoPlayer player, string message)
