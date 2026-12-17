@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6c1ed035f017cb4a8141092d996e618, type: 3}
+  m_Name: CareerJourney
+  m_EditorClassIdentifier: Assembly-CSharp::CareerJourneyData
+  milestones:
+  - tabLabel: Summer intern
+    role: Summer Intern
+    dates: "May 2019 \u2013 Jul 2019"
+    description: 'I took my first steps
+
+      into professional
+
+      game development.'
+    milestoneDetail: I joined a game studio for the first time and saw how developers,
+      designers and artists work together to build a game.
+    company: 'MAGES Studio
+
+      Singapore'
+  - tabLabel: Trainee
+    role: 'Trainee
+
+      Game Developer'
+    dates: "Aug 2020 \u2013 Jul 2021"
+    description: 'I built my foundation
+
+      in programming
+
+      and interactive
+
+      development.'
+    milestoneDetail: I returned as a trainee and learned to turn game rules into
+      working features using Unity and C#.
+    company: 'MAGES Studio
+
+      Singapore'
+  - tabLabel: Junior
+    role: 'Junior
+
+      Game Developer'
+    dates: "Jul 2021 \u2013 Mar 2022"
+    description: 'I developed
+
+      gameplay features
+
+      and collaborated
+
+      across
+      teams.'
+    milestoneDetail: I developed gameplay systems and interactive experiences, collaborating
+      with designers and artists to bring ideas to life.
+    company: 'MAGES Studio
+
+      Singapore'
+  - tabLabel: Consultant
+    role: 'Consultant -
+
+      Game Developer'
+    dates: "Apr 2022 \u2013 Jun 2023"
+    description: 'I took ownership
+
+      of features, from
+
+      planning to delivery.'
+    milestoneDetail: I helped define project scope, designed levels and took responsibility
+      for delivering features from prototype to release.
+    company: 'MAGES Studio
+
+      Singapore'
+  - tabLabel: Team lead
+    role: 'Consultant -
+
+      Senior Game Developer
+
+      & Team Lead'
+    dates: "Jul 2023 \u2013 Present"
+    description: 'I lead teams, shape
+
+      technical decisions
+
+      and mentor
+      developers.'
+    milestoneDetail: I lead development teams, define technical architecture, review
+      code and mentor developers while working closely with clients and designers.
+    company: 'MAGES Studio
+
+      Singapore'

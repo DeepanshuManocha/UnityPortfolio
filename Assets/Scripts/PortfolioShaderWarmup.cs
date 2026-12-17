@@ -1,25 +1,36 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-/// <summary>Submit selected room materials once, behind the WebGL loading screen.</summary>
+/// <summary>Submit the room and project UI materials once, behind the WebGL loading screen.</summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Camera))]
 public sealed class PortfolioShaderWarmup : MonoBehaviour
 {
-    [Tooltip("Prepare the selected shaders on the first frame of the WebGL player.")]
+    [Header("Room")]
+    [InspectorName("Enable Room Warmup")]
+    [Tooltip("Prepare the selected room materials on the first frame of the WebGL player.")]
     [SerializeField] private bool enableWarmup = true;
 
     [Tooltip("One renderer per shader variant. Use room meshes with automatic bounds.")]
     [SerializeField] private MeshRenderer[] targets;
+
+    [Header("Project UI")]
+    [InspectorName("Enable UI Warmup")]
+    [Tooltip("Draw the project panel once behind the WebGL loader to prepare its mask and text shaders.")]
+    [SerializeField] private bool enableUIWarmup = true;
+    [SerializeField] private ProjectDetailView projectDetail;
 
     private Camera _camera;
     private bool _boundsOverridden;
 
     private void Start()
     {
-        if (!enableWarmup || Application.platform != RuntimePlatform.WebGLPlayer ||
-            targets == null || targets.Length == 0)
-            return;
+        if (Application.platform != RuntimePlatform.WebGLPlayer) return;
+
+        if (enableUIWarmup && projectDetail != null && projectDetail.isActiveAndEnabled)
+            projectDetail.StartCoroutine(projectDetail.WarmUpUI());
+
+        if (!enableWarmup || targets == null || targets.Length == 0) return;
 
         _camera = GetComponent<Camera>();
         RenderPipelineManager.beginCameraRendering += BeginWarmup;

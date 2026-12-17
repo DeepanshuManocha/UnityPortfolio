@@ -41,6 +41,7 @@ public class ProjectMediaThumbView : MonoBehaviour, IUIItemView<ProjectMediaThum
     [SerializeField] private GameObject selectedState;
 
     private Button _button;
+    private readonly ProjectPhotoSlot _photo = new();
     private ProjectMediaThumbModel _model;
     private Action<VideoPoster> _applyPoster;
 
@@ -59,6 +60,14 @@ public class ProjectMediaThumbView : MonoBehaviour, IUIItemView<ProjectMediaThum
         _button.onClick.AddListener(HandleClick);
     }
 
+    private void OnEnable()
+    {
+        if (_model.Media?.IsStreamedPhoto == true)
+            _photo.Bind(this, image, imageFitter, _model.Media, thumbnail: true);
+    }
+
+    private void OnDisable() => _photo.Release(image);
+
     private void OnDestroy()
     {
         if (_button != null)
@@ -73,7 +82,7 @@ public class ProjectMediaThumbView : MonoBehaviour, IUIItemView<ProjectMediaThum
         if (imageFitter != null) imageFitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
         if (posterFitter != null) posterFitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
         if (image != null) image.preserveAspect = true;
-        UIBinding.SetSprite(image, media?.Image, imageFitter);
+        _photo.Bind(this, image, imageFitter, media, thumbnail: true);
         UIBinding.SetActive(videoBadge, media != null && media.IsVideo);
         UIBinding.SetActive(selectedState, model.IsSelected);
 

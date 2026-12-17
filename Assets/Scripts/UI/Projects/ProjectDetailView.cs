@@ -188,6 +188,39 @@ public class ProjectDetailView : MonoBehaviour
             Close();
     }
 
+    // Use the authored preview for a single render under the WebGL loader. Bypass
+    // Open/Bind so this never selects a project, fires events or requests media.
+    internal System.Collections.IEnumerator WarmUpUI()
+    {
+        if (modalRoot == null || modalGroup == null || modalRoot.activeSelf || _isOpen)
+            yield break;
+
+        var clip = description.viewport.GetComponent<RectMask2D>();
+        bool wasClipped = clip != null && clip.enabled;
+        bool interactive = modalGroup.interactable;
+        bool blocksInput = modalGroup.blocksRaycasts;
+        float alpha = modalGroup.alpha;
+
+        // A fully transparent canvas can be culled. Include clipped text and
+        // images even if the saved preview fits without scrolling.
+        modalGroup.interactable = modalGroup.blocksRaycasts = false;
+        modalGroup.alpha = 0.01f;
+        if (clip != null) clip.enabled = true;
+        modalRoot.SetActive(true);
+        yield return new WaitForEndOfFrame();
+
+        // A real open owns the canvas state as soon as binding starts.
+        if (_isOpen || _animation != null) yield break;
+        modalRoot.SetActive(false);
+        if (clip != null) clip.enabled = wasClipped;
+        modalGroup.alpha = alpha;
+        modalGroup.interactable = interactive;
+        modalGroup.blocksRaycasts = blocksInput;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        Debug.Log("Project UI preview rendered and released without opening a project.", this);
+#endif
+    }
+
     public void Open(ProjectData project)
     {
         // Direct calls can also use navigation when the project belongs to a bound section.
@@ -332,7 +365,7 @@ public class ProjectDetailView : MonoBehaviour
             available -= gallery.spacing + LayoutUtility.GetPreferredHeight((RectTransform)mediaRoot.transform);
 
         var media = heroViewer.Media;
-        float height = !media.IsVideo && media.Image != null ? media.Image.rect.height : maxMediaHeight;
+        float height = !media.IsVideo && media.ImageSize.y > 0f ? media.ImageSize.y : maxMediaHeight;
         height = Mathf.Clamp(height, Mathf.Min(minMediaHeight, maxMediaHeight), maxMediaHeight);
         float fit = Mathf.Min(((RectTransform)gallery.transform).rect.width / heroViewer.FrameAspect, available);
         mediaSlot.preferredHeight = Mathf.Max(0f, Mathf.Min(height, fit));
@@ -383,23 +416,35 @@ public class ProjectDetailView : MonoBehaviour
         // Only a full-width description needs to clear the close and project buttons.
         columns.padding.right = hasMedia ? 0 : Mathf.CeilToInt(((RectTransform)closeButton.transform).rect.width) + 10;
         columns.padding.bottom = hasMedia ? 0 : Mathf.CeilToInt(NavigationHeight);
+
+        // Resolve the authored column widths once. The strip has an explicit height,
+        // so only its parent needs to recompute the space reserved below the hero.
         LayoutRebuilder.ForceRebuildLayoutImmediate(content);
         if (hasMedia)
         {
             if (mediaRoot.activeSelf && mediaThumbs.IsValid)
+            {
                 SizeThumbnails(_thumbModels.Count, _mediaPageCount > 1);
+                LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)mediaRoot.transform);
+            }
 
-            LayoutRebuilder.ForceRebuildLayoutImmediate(content);
             SizeMedia();
+            // Runtime layout elements schedule their own refresh before rendering.
+            // Editor previews also need final positions immediately for serialization.
+#if UNITY_EDITOR
+            if (!Application.isPlaying)
+                LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)gallery.transform);
+#endif
         }
 
-        // The viewport stays in place even when no scrolling is needed. Its Content
-        // Size Fitter measures the bound text at the final column width.
         description.StopMovement();
+        // Measure at the final width even when scrolling was previously disabled.
         LayoutRebuilder.ForceRebuildLayoutImmediate(description.content);
         description.content.anchoredPosition = Vector2.zero;
-        description.enabled = description.content.rect.height > description.viewport.rect.height + 0.5f;
-        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+        bool overflow = description.content.rect.height > description.viewport.rect.height + 0.5f;
+        description.enabled = overflow;
+        if (description.viewport.TryGetComponent<RectMask2D>(out var clip))
+            clip.enabled = overflow;
     }
 
     private void BindExternalLinks(IReadOnlyList<ProjectExternalLink> links)

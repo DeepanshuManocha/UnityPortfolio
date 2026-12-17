@@ -201,7 +201,8 @@ public class ScrollSwipeCameraInput : MonoBehaviour
         if (_hits.Count == 0) return false;
         var target = _hits[0].gameObject;
         _hits.Clear();
-        if (target.TryGetComponent<ICameraSwipeSurface>(out _)) return false;
+        // A button on a swipeable poster can receive taps without blocking room swipes.
+        if (target.GetComponentInParent<ICameraSwipeSurface>() != null) return false;
         return ExecuteEvents.GetEventHandler<IPointerClickHandler>(target) != null ||
                ExecuteEvents.GetEventHandler<IPointerDownHandler>(target) != null ||
                ExecuteEvents.GetEventHandler<IDragHandler>(target) != null;

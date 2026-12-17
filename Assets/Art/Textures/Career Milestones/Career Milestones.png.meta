@@ -40,21 +40,21 @@ TextureImporter:
     wrapU: 0
     wrapV: 0
     wrapW: 0
-  nPOTScale: 1
+  nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 0
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 0
   spriteTessellationDetail: -1
-  textureType: 0
+  textureType: 8
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -108,12 +108,728 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: Icon Beach
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 583
+        width: 142
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: 71, y: -0}
+        - {x: 70.65811, y: -7.0572343}
+        - {x: 69.63575, y: -14.046503}
+        - {x: 67.942764, y: -20.900496}
+        - {x: 65.59544, y: -27.55321}
+        - {x: 62.61641, y: -33.940567}
+        - {x: 59.03434, y: -40.001057}
+        - {x: 54.88374, y: -45.67632}
+        - {x: 50.204582, y: -50.911686}
+        - {x: 45.041924, y: -55.65675}
+        - {x: 39.445484, y: -59.865814}
+        - {x: 33.469162, y: -63.498333}
+        - {x: 27.170523, y: -66.519325}
+        - {x: 20.610209, y: -68.899704}
+        - {x: 13.851407, y: -70.61654}
+        - {x: 6.9592166, y: -71.6533}
+        - {x: -0.0000031035086, y: -72}
+        - {x: -6.959223, y: -71.6533}
+        - {x: -13.851413, y: -70.61654}
+        - {x: -20.610216, y: -68.899704}
+        - {x: -27.17053, y: -66.519325}
+        - {x: -33.469173, y: -63.49833}
+        - {x: -39.445496, y: -59.865807}
+        - {x: -45.041924, y: -55.656754}
+        - {x: -50.204582, y: -50.911686}
+        - {x: -54.883743, y: -45.676315}
+        - {x: -59.034344, y: -40.001053}
+        - {x: -62.616417, y: -33.940556}
+        - {x: -65.59545, y: -27.553196}
+        - {x: -67.942764, y: -20.9005}
+        - {x: -69.63576, y: -14.046502}
+        - {x: -70.65811, y: -7.057231}
+        - {x: -71, y: 0.00000629444}
+        - {x: -70.65811, y: 7.0572433}
+        - {x: -69.63575, y: 14.046515}
+        - {x: -67.942764, y: 20.90051}
+        - {x: -65.59544, y: 27.553207}
+        - {x: -62.61641, y: 33.940567}
+        - {x: -59.034336, y: 40.00106}
+        - {x: -54.883736, y: 45.676323}
+        - {x: -50.20457, y: 50.911697}
+        - {x: -45.041927, y: 55.65675}
+        - {x: -39.44547, y: 59.86582}
+        - {x: -33.469166, y: 63.498333}
+        - {x: -27.170502, y: 66.51934}
+        - {x: -20.610203, y: 68.899704}
+        - {x: -13.851418, y: 70.61654}
+        - {x: -6.9592023, y: 71.6533}
+        - {x: 0.0000008466665, y: 72}
+        - {x: 6.9592376, y: 71.6533}
+        - {x: 13.851419, y: 70.61654}
+        - {x: 20.610237, y: 68.8997}
+        - {x: 27.170536, y: 66.51932}
+        - {x: 33.469166, y: 63.498333}
+        - {x: 39.4455, y: 59.865803}
+        - {x: 45.041927, y: 55.65675}
+        - {x: 50.204597, y: 50.91167}
+        - {x: 54.88375, y: 45.676308}
+        - {x: 59.03434, y: 40.00106}
+        - {x: 62.616417, y: 33.94055}
+        - {x: 65.59545, y: 27.553207}
+        - {x: 67.94277, y: 20.900476}
+        - {x: 69.63576, y: 14.046497}
+        - {x: 70.65812, y: 7.057207}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0534d5ec86ead0d48bd074494843ce16
+      internalID: -36963676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Step 1
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 230
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -24, y: -24}
+        - {x: -24, y: 24}
+        - {x: 24, y: 24}
+        - {x: 24, y: -24}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24c8afd7366fbea4caab1f61e8c179f4
+      internalID: -1260054213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon Developer
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 583
+        width: 142
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: 71, y: -0}
+        - {x: 70.65811, y: -7.0572343}
+        - {x: 69.63575, y: -14.046503}
+        - {x: 67.942764, y: -20.900496}
+        - {x: 65.59544, y: -27.55321}
+        - {x: 62.61641, y: -33.940567}
+        - {x: 59.03434, y: -40.001057}
+        - {x: 54.88374, y: -45.67632}
+        - {x: 50.204582, y: -50.911686}
+        - {x: 45.041924, y: -55.65675}
+        - {x: 39.445484, y: -59.865814}
+        - {x: 33.469162, y: -63.498333}
+        - {x: 27.170523, y: -66.519325}
+        - {x: 20.610209, y: -68.899704}
+        - {x: 13.851407, y: -70.61654}
+        - {x: 6.9592166, y: -71.6533}
+        - {x: -0.0000031035086, y: -72}
+        - {x: -6.959223, y: -71.6533}
+        - {x: -13.851413, y: -70.61654}
+        - {x: -20.610216, y: -68.899704}
+        - {x: -27.17053, y: -66.519325}
+        - {x: -33.469173, y: -63.49833}
+        - {x: -39.445496, y: -59.865807}
+        - {x: -45.041924, y: -55.656754}
+        - {x: -50.204582, y: -50.911686}
+        - {x: -54.883743, y: -45.676315}
+        - {x: -59.034344, y: -40.001053}
+        - {x: -62.616417, y: -33.940556}
+        - {x: -65.59545, y: -27.553196}
+        - {x: -67.942764, y: -20.9005}
+        - {x: -69.63576, y: -14.046502}
+        - {x: -70.65811, y: -7.057231}
+        - {x: -71, y: 0.00000629444}
+        - {x: -70.65811, y: 7.0572433}
+        - {x: -69.63575, y: 14.046515}
+        - {x: -67.942764, y: 20.90051}
+        - {x: -65.59544, y: 27.553207}
+        - {x: -62.61641, y: 33.940567}
+        - {x: -59.034336, y: 40.00106}
+        - {x: -54.883736, y: 45.676323}
+        - {x: -50.20457, y: 50.911697}
+        - {x: -45.041927, y: 55.65675}
+        - {x: -39.44547, y: 59.86582}
+        - {x: -33.469166, y: 63.498333}
+        - {x: -27.170502, y: 66.51934}
+        - {x: -20.610203, y: 68.899704}
+        - {x: -13.851418, y: 70.61654}
+        - {x: -6.9592023, y: 71.6533}
+        - {x: 0.0000008466665, y: 72}
+        - {x: 6.9592376, y: 71.6533}
+        - {x: 13.851419, y: 70.61654}
+        - {x: 20.610237, y: 68.8997}
+        - {x: 27.170536, y: 66.51932}
+        - {x: 33.469166, y: 63.498333}
+        - {x: 39.4455, y: 59.865803}
+        - {x: 45.041927, y: 55.65675}
+        - {x: 50.204597, y: 50.91167}
+        - {x: 54.88375, y: 45.676308}
+        - {x: 59.03434, y: 40.00106}
+        - {x: 62.616417, y: 33.94055}
+        - {x: 65.59545, y: 27.553207}
+        - {x: 67.94277, y: 20.900476}
+        - {x: 69.63576, y: 14.046497}
+        - {x: 70.65812, y: 7.057207}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8da693f9a0ff014ba7c39797fd1794e
+      internalID: 92120643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Step 2
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 230
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -24, y: -24}
+        - {x: -24, y: 24}
+        - {x: 24, y: 24}
+        - {x: 24, y: -24}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 461eef58581f4e040ba0d60872fac1ca
+      internalID: 1240253230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon Gamepad
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 583
+        width: 142
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: 71, y: -0}
+        - {x: 70.65811, y: -7.0572343}
+        - {x: 69.63575, y: -14.046503}
+        - {x: 67.942764, y: -20.900496}
+        - {x: 65.59544, y: -27.55321}
+        - {x: 62.61641, y: -33.940567}
+        - {x: 59.03434, y: -40.001057}
+        - {x: 54.88374, y: -45.67632}
+        - {x: 50.204582, y: -50.911686}
+        - {x: 45.041924, y: -55.65675}
+        - {x: 39.445484, y: -59.865814}
+        - {x: 33.469162, y: -63.498333}
+        - {x: 27.170523, y: -66.519325}
+        - {x: 20.610209, y: -68.899704}
+        - {x: 13.851407, y: -70.61654}
+        - {x: 6.9592166, y: -71.6533}
+        - {x: -0.0000031035086, y: -72}
+        - {x: -6.959223, y: -71.6533}
+        - {x: -13.851413, y: -70.61654}
+        - {x: -20.610216, y: -68.899704}
+        - {x: -27.17053, y: -66.519325}
+        - {x: -33.469173, y: -63.49833}
+        - {x: -39.445496, y: -59.865807}
+        - {x: -45.041924, y: -55.656754}
+        - {x: -50.204582, y: -50.911686}
+        - {x: -54.883743, y: -45.676315}
+        - {x: -59.034344, y: -40.001053}
+        - {x: -62.616417, y: -33.940556}
+        - {x: -65.59545, y: -27.553196}
+        - {x: -67.942764, y: -20.9005}
+        - {x: -69.63576, y: -14.046502}
+        - {x: -70.65811, y: -7.057231}
+        - {x: -71, y: 0.00000629444}
+        - {x: -70.65811, y: 7.0572433}
+        - {x: -69.63575, y: 14.046515}
+        - {x: -67.942764, y: 20.90051}
+        - {x: -65.59544, y: 27.553207}
+        - {x: -62.61641, y: 33.940567}
+        - {x: -59.034336, y: 40.00106}
+        - {x: -54.883736, y: 45.676323}
+        - {x: -50.20457, y: 50.911697}
+        - {x: -45.041927, y: 55.65675}
+        - {x: -39.44547, y: 59.86582}
+        - {x: -33.469166, y: 63.498333}
+        - {x: -27.170502, y: 66.51934}
+        - {x: -20.610203, y: 68.899704}
+        - {x: -13.851418, y: 70.61654}
+        - {x: -6.9592023, y: 71.6533}
+        - {x: 0.0000008466665, y: 72}
+        - {x: 6.9592376, y: 71.6533}
+        - {x: 13.851419, y: 70.61654}
+        - {x: 20.610237, y: 68.8997}
+        - {x: 27.170536, y: 66.51932}
+        - {x: 33.469166, y: 63.498333}
+        - {x: 39.4455, y: 59.865803}
+        - {x: 45.041927, y: 55.65675}
+        - {x: 50.204597, y: 50.91167}
+        - {x: 54.88375, y: 45.676308}
+        - {x: 59.03434, y: 40.00106}
+        - {x: 62.616417, y: 33.94055}
+        - {x: 65.59545, y: 27.553207}
+        - {x: 67.94277, y: 20.900476}
+        - {x: 69.63576, y: 14.046497}
+        - {x: 70.65812, y: 7.057207}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20b16d57c7d0a4d4caa99c293b042b43
+      internalID: 660023337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Step 3
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 230
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -24, y: -24}
+        - {x: -24, y: 24}
+        - {x: 24, y: 24}
+        - {x: 24, y: -24}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98d0b2dde7bc80c4b9a575cbc6760f1b
+      internalID: -1717005848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon Briefcase
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 583
+        width: 142
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: 71, y: -0}
+        - {x: 70.65811, y: -7.0572343}
+        - {x: 69.63575, y: -14.046503}
+        - {x: 67.942764, y: -20.900496}
+        - {x: 65.59544, y: -27.55321}
+        - {x: 62.61641, y: -33.940567}
+        - {x: 59.03434, y: -40.001057}
+        - {x: 54.88374, y: -45.67632}
+        - {x: 50.204582, y: -50.911686}
+        - {x: 45.041924, y: -55.65675}
+        - {x: 39.445484, y: -59.865814}
+        - {x: 33.469162, y: -63.498333}
+        - {x: 27.170523, y: -66.519325}
+        - {x: 20.610209, y: -68.899704}
+        - {x: 13.851407, y: -70.61654}
+        - {x: 6.9592166, y: -71.6533}
+        - {x: -0.0000031035086, y: -72}
+        - {x: -6.959223, y: -71.6533}
+        - {x: -13.851413, y: -70.61654}
+        - {x: -20.610216, y: -68.899704}
+        - {x: -27.17053, y: -66.519325}
+        - {x: -33.469173, y: -63.49833}
+        - {x: -39.445496, y: -59.865807}
+        - {x: -45.041924, y: -55.656754}
+        - {x: -50.204582, y: -50.911686}
+        - {x: -54.883743, y: -45.676315}
+        - {x: -59.034344, y: -40.001053}
+        - {x: -62.616417, y: -33.940556}
+        - {x: -65.59545, y: -27.553196}
+        - {x: -67.942764, y: -20.9005}
+        - {x: -69.63576, y: -14.046502}
+        - {x: -70.65811, y: -7.057231}
+        - {x: -71, y: 0.00000629444}
+        - {x: -70.65811, y: 7.0572433}
+        - {x: -69.63575, y: 14.046515}
+        - {x: -67.942764, y: 20.90051}
+        - {x: -65.59544, y: 27.553207}
+        - {x: -62.61641, y: 33.940567}
+        - {x: -59.034336, y: 40.00106}
+        - {x: -54.883736, y: 45.676323}
+        - {x: -50.20457, y: 50.911697}
+        - {x: -45.041927, y: 55.65675}
+        - {x: -39.44547, y: 59.86582}
+        - {x: -33.469166, y: 63.498333}
+        - {x: -27.170502, y: 66.51934}
+        - {x: -20.610203, y: 68.899704}
+        - {x: -13.851418, y: 70.61654}
+        - {x: -6.9592023, y: 71.6533}
+        - {x: 0.0000008466665, y: 72}
+        - {x: 6.9592376, y: 71.6533}
+        - {x: 13.851419, y: 70.61654}
+        - {x: 20.610237, y: 68.8997}
+        - {x: 27.170536, y: 66.51932}
+        - {x: 33.469166, y: 63.498333}
+        - {x: 39.4455, y: 59.865803}
+        - {x: 45.041927, y: 55.65675}
+        - {x: 50.204597, y: 50.91167}
+        - {x: 54.88375, y: 45.676308}
+        - {x: 59.03434, y: 40.00106}
+        - {x: 62.616417, y: 33.94055}
+        - {x: 65.59545, y: 27.553207}
+        - {x: 67.94277, y: 20.900476}
+        - {x: 69.63576, y: 14.046497}
+        - {x: 70.65812, y: 7.057207}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 948139537cc509a44bf65cd65f16d4f0
+      internalID: -1040906989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Step 4
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 230
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -24, y: -24}
+        - {x: -24, y: 24}
+        - {x: 24, y: 24}
+        - {x: 24, y: -24}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f036ef56f0b0474f9ee679834143b2a
+      internalID: -1649528621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon Team
+      rect:
+        serializedVersion: 2
+        x: 1397
+        y: 583
+        width: 142
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: 71, y: -0}
+        - {x: 70.65811, y: -7.0572343}
+        - {x: 69.63575, y: -14.046503}
+        - {x: 67.942764, y: -20.900496}
+        - {x: 65.59544, y: -27.55321}
+        - {x: 62.61641, y: -33.940567}
+        - {x: 59.03434, y: -40.001057}
+        - {x: 54.88374, y: -45.67632}
+        - {x: 50.204582, y: -50.911686}
+        - {x: 45.041924, y: -55.65675}
+        - {x: 39.445484, y: -59.865814}
+        - {x: 33.469162, y: -63.498333}
+        - {x: 27.170523, y: -66.519325}
+        - {x: 20.610209, y: -68.899704}
+        - {x: 13.851407, y: -70.61654}
+        - {x: 6.9592166, y: -71.6533}
+        - {x: -0.0000031035086, y: -72}
+        - {x: -6.959223, y: -71.6533}
+        - {x: -13.851413, y: -70.61654}
+        - {x: -20.610216, y: -68.899704}
+        - {x: -27.17053, y: -66.519325}
+        - {x: -33.469173, y: -63.49833}
+        - {x: -39.445496, y: -59.865807}
+        - {x: -45.041924, y: -55.656754}
+        - {x: -50.204582, y: -50.911686}
+        - {x: -54.883743, y: -45.676315}
+        - {x: -59.034344, y: -40.001053}
+        - {x: -62.616417, y: -33.940556}
+        - {x: -65.59545, y: -27.553196}
+        - {x: -67.942764, y: -20.9005}
+        - {x: -69.63576, y: -14.046502}
+        - {x: -70.65811, y: -7.057231}
+        - {x: -71, y: 0.00000629444}
+        - {x: -70.65811, y: 7.0572433}
+        - {x: -69.63575, y: 14.046515}
+        - {x: -67.942764, y: 20.90051}
+        - {x: -65.59544, y: 27.553207}
+        - {x: -62.61641, y: 33.940567}
+        - {x: -59.034336, y: 40.00106}
+        - {x: -54.883736, y: 45.676323}
+        - {x: -50.20457, y: 50.911697}
+        - {x: -45.041927, y: 55.65675}
+        - {x: -39.44547, y: 59.86582}
+        - {x: -33.469166, y: 63.498333}
+        - {x: -27.170502, y: 66.51934}
+        - {x: -20.610203, y: 68.899704}
+        - {x: -13.851418, y: 70.61654}
+        - {x: -6.9592023, y: 71.6533}
+        - {x: 0.0000008466665, y: 72}
+        - {x: 6.9592376, y: 71.6533}
+        - {x: 13.851419, y: 70.61654}
+        - {x: 20.610237, y: 68.8997}
+        - {x: 27.170536, y: 66.51932}
+        - {x: 33.469166, y: 63.498333}
+        - {x: 39.4455, y: 59.865803}
+        - {x: 45.041927, y: 55.65675}
+        - {x: 50.204597, y: 50.91167}
+        - {x: 54.88375, y: 45.676308}
+        - {x: 59.03434, y: 40.00106}
+        - {x: 62.616417, y: 33.94055}
+        - {x: 65.59545, y: 27.553207}
+        - {x: 67.94277, y: 20.900476}
+        - {x: 69.63576, y: 14.046497}
+        - {x: 70.65812, y: 7.057207}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e8d897a4abeeff40a4469c1570c5b88
+      internalID: 1718113755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Step 5
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 230
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -24, y: -24}
+        - {x: -24, y: 24}
+        - {x: 24, y: 24}
+        - {x: 24, y: -24}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91268d5bea8cb7b4d8a9372e8efff6e5
+      internalID: -1682154222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Title rule
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 787
+        width: 856
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -428, y: -11}
+        - {x: -428, y: 11}
+        - {x: 428, y: 11}
+        - {x: 428, y: -11}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f50b32b096a5234483a8aaa3877ae65
+      internalID: 1395541776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 426
+        width: 21
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -10.5, y: -17.5}
+        - {x: -10.5, y: 17.5}
+        - {x: 10.5, y: 17.5}
+        - {x: 10.5, y: -17.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c7214279178aed41b0a6099fc2d8801
+      internalID: 2055135396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rocket
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 17
+        width: 240
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -120, y: -36}
+        - {x: -120, y: 36}
+        - {x: 120, y: 36}
+        - {x: 120, y: -36}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a86998be59cb8ec42827daf8240e753b
+      internalID: 1490683479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Trophy
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 17
+        width: 224
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -112, y: -36}
+        - {x: -112, y: 36}
+        - {x: 112, y: 36}
+        - {x: 112, y: -36}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80b1d6c1f3fd7a540b9d3db9690c034a
+      internalID: 734438537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Footer top
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 80
+        width: 437
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -218.5, y: -4}
+        - {x: -218.5, y: 4}
+        - {x: 218.5, y: 4}
+        - {x: 218.5, y: -4}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca99e7a8608f1c1408d55fe2f02b3712
+      internalID: 2019559237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Footer bottom
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 17
+        width: 437
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -218.5, y: -4}
+        - {x: -218.5, y: 4}
+        - {x: 218.5, y: 4}
+        - {x: 218.5, y: -4}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4accc4ea1857bf54dbf4fda29d7ea698
+      internalID: -1357742043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 484372b932e54f642a23c1b3b1b79c72
     internalID: 0
     vertices: []
     indices: 
@@ -122,7 +838,23 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Arrow: 2055135396
+      Footer bottom: -1357742043
+      Footer top: 2019559237
+      Icon Beach: -36963676
+      Icon Briefcase: -1040906989
+      Icon Developer: 92120643
+      Icon Gamepad: 660023337
+      Icon Team: 1718113755
+      Rocket: 1490683479
+      Step 1: -1260054213
+      Step 2: 1240253230
+      Step 3: -1717005848
+      Step 4: -1649528621
+      Step 5: -1682154222
+      Title rule: 1395541776
+      Trophy: 734438537
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

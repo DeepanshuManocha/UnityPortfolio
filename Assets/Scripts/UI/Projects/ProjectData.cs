@@ -7,12 +7,28 @@ public class ProjectMedia
 {
     [Tooltip("The picture, or the poster frame for a video.")]
     [SerializeField] private Sprite image;
+    // Filled only on WebGL build copies. The Inspector and Editor previews use the original sprite.
+    [SerializeField, HideInInspector] private string streamedPhoto;
+    [SerializeField, HideInInspector] private Vector2Int streamedSize;
     [Tooltip("Optional. A video file inside StreamingAssets (e.g. \"Projects/rsn-trailer.mp4\") or a full URL.")]
     [SerializeField] private string videoPath;
 
     public Sprite Image => image;
     public string VideoPath => videoPath;
     public bool IsVideo => !string.IsNullOrEmpty(videoPath);
+    internal bool IsStreamedPhoto => image == null && !IsVideo && !string.IsNullOrEmpty(streamedPhoto);
+    internal Vector2 ImageSize => image != null ? image.rect.size : (Vector2)streamedSize;
+
+    internal string PhotoUrl(bool thumbnail)
+    {
+        string file = thumbnail ? streamedPhoto.Replace(".jpg", "-thumb.jpg") : streamedPhoto;
+        string url = Application.streamingAssetsPath + "/" + file;
+#if UNITY_EDITOR || UNITY_STANDALONE
+        return new Uri(url).AbsoluteUri;
+#else
+        return url;
+#endif
+    }
 
     /// <summary>Playable URL: a full URL as-is, otherwise the path inside StreamingAssets.</summary>
     public string VideoUrl => !IsVideo || videoPath.Contains("://")

@@ -42,6 +42,7 @@ public class ProjectMediaViewer : MonoBehaviour
     [SerializeField, Min(0.1f)] private float seekTimeout = 1.5f;
 
     private RenderTexture _renderTexture;
+    private readonly ProjectPhotoSlot _photo = new();
     private ProjectMedia _media;
     private Action<VideoPoster> _applyPoster;
     private bool _playWhenPrepared;
@@ -81,8 +82,15 @@ public class ProjectMediaViewer : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        if (_media?.IsStreamedPhoto == true)
+            _photo.Bind(this, image, imageFitter, _media, thumbnail: false);
+    }
+
     private void OnDisable()
     {
+        _photo.Release(image);
         StopVideo();
     }
 
@@ -139,12 +147,12 @@ public class ProjectMediaViewer : MonoBehaviour
         if (imageFitter != null) imageFitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
         if (videoFitter != null) videoFitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
         if (image != null) image.preserveAspect = true;
-        UIBinding.SetSprite(image, media?.Image, imageFitter);
+        _photo.Bind(this, image, imageFitter, media, thumbnail: false);
         if (frameFitter != null)
         {
-            Sprite photo = media?.Image;
-            SetFrameAspect(photo != null
-                ? photo.rect.width / Mathf.Max(1f, photo.rect.height)
+            Vector2 size = media?.ImageSize ?? Vector2.zero;
+            SetFrameAspect(size.x > 0f && size.y > 0f
+                ? size.x / size.y
                 : videoResolution.x / (float)Mathf.Max(1, videoResolution.y));
         }
 

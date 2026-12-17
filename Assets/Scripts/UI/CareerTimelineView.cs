@@ -13,15 +13,14 @@ public sealed class CareerTimelineView : MonoBehaviour, ICameraSwipeSurface,
     [Serializable]
     private class Milestone
     {
-        public string dates;
-        public string role;
-        [TextArea(2, 4)] public string description;
+        public TMP_Text tabLabel;
         public Color accent;
         public UnityEngine.UI.Button tab;
         public GameObject selection;
     }
 
     [Header("Poster")]
+    [SerializeField] private CareerJourneyPoster poster;
     [SerializeField] private CameraSwitcher switcher;
     [SerializeField] private CinemachineCamera careerCamera;
     [SerializeField] private UnityEngine.UI.Image surface;
@@ -36,6 +35,7 @@ public sealed class CareerTimelineView : MonoBehaviour, ICameraSwipeSurface,
     [SerializeField] private TMP_Text dates;
     [SerializeField] private TMP_Text role;
     [SerializeField] private TMP_Text description;
+    [SerializeField] private TMP_Text company;
     [SerializeField] private TMP_Text counter;
     [SerializeField] private Milestone[] milestones;
 
@@ -44,10 +44,16 @@ public sealed class CareerTimelineView : MonoBehaviour, ICameraSwipeSurface,
     public bool IsOpen { get; private set; }
     public int CurrentMilestone => _index;
 
+    private int Count => poster != null && poster.Data != null
+        ? Mathf.Min(milestones.Length, poster.Data.Milestones.Count) : 0;
+
     private void Awake()
     {
         _brain = FindAnyObjectByType<CinemachineBrain>();
         reader.SetActive(false);
+        var expand = expandHint.GetComponent<UnityEngine.UI.Button>();
+        UIButtonHover.Attach(expand);
+        expand.onClick.AddListener(() => Open(0));
         UIButtonHover.Attach(close);
         UIButtonHover.Attach(previous);
         UIButtonHover.Attach(next);
@@ -65,6 +71,10 @@ public sealed class CareerTimelineView : MonoBehaviour, ICameraSwipeSurface,
 
     private void OnEnable()
     {
+#if UNITY_EDITOR
+        if (poster != null) poster.Refreshed += RefreshContent;
+#endif
+        RefreshContent();
         switcher.InputLockChanged += RefreshPoster;
         UIModalTracker.AnyOpenChanged += OnModalChanged;
         RefreshPoster();
@@ -72,6 +82,9 @@ public sealed class CareerTimelineView : MonoBehaviour, ICameraSwipeSurface,
 
     private void OnDisable()
     {
+#if UNITY_EDITOR
+        if (poster != null) poster.Refreshed -= RefreshContent;
+#endif
         if (switcher != null) switcher.InputLockChanged -= RefreshPoster;
         UIModalTracker.AnyOpenChanged -= OnModalChanged;
         Close();
@@ -79,9 +92,23 @@ public sealed class CareerTimelineView : MonoBehaviour, ICameraSwipeSurface,
         expandHint.SetActive(false);
     }
 
+    private void RefreshContent()
+    {
+        int count = Count;
+        for (int i = 0; i < milestones.Length; i++)
+        {
+            var item = milestones[i];
+            item.tab.gameObject.SetActive(i < count);
+            if (i < count) item.tabLabel.text = poster.Data.Milestones[i].TabLabel;
+        }
+        if (!IsOpen) return;
+        if (count == 0) Close();
+        else SelectMilestone(Mathf.Min(_index, count - 1));
+    }
+
     private void OnModalChanged(bool _) => RefreshPoster();
 
-    private bool CanOpen => isActiveAndEnabled && switcher.CurrentCamera == careerCamera &&
+    private bool CanOpen => isActiveAndEnabled && Count > 0 && switcher.CurrentCamera == careerCamera &&
                             !switcher.IsInputLocked && !UIModalTracker.IsAnyOpen && !IsOpen &&
                             _brain != null && !_brain.IsBlending && ReferenceEquals(_brain.ActiveVirtualCamera, careerCamera);
 
@@ -119,25 +146,30 @@ public sealed class CareerTimelineView : MonoBehaviour, ICameraSwipeSurface,
 
     public void Open(int index)
     {
-        if (!CanOpen || index < 0 || index >= milestones.Length) return;
+        if (!CanOpen || index < 0 || index >= Count) return;
         IsOpen = true;
         UIModalTracker.NotifyOpened();
         reader.SetActive(true);
         SelectMilestone(index);
     }
 
+    // The wall can use line breaks for narrow columns. Let the reader wrap naturally.
+    private static string ReaderText(string value) =>
+        (value ?? string.Empty).Replace("\r\n", " ").Replace('\n', ' ').Replace('\r', ' ').Trim();
+
     public void SelectMilestone(int index)
     {
-        if (!IsOpen || index < 0 || index >= milestones.Length) return;
+        if (!IsOpen || index < 0 || index >= Count) return;
         _index = index;
-        Milestone item = milestones[index];
-        dates.text = item.dates;
-        dates.color = item.accent;
-        role.text = item.role;
-        description.text = item.description;
-        counter.text = $"{index + 1:00} / {milestones.Length:00}";
+        var entry = poster.Data.Milestones[index];
+        dates.text = entry.Dates;
+        dates.color = milestones[index].accent;
+        role.text = ReaderText(entry.Role);
+        description.text = ReaderText(entry.MilestoneDetail);
+        company.text = ReaderText(entry.Company);
+        counter.text = $"{index + 1:00} / {Count:00}";
         previous.interactable = index > 0;
-        next.interactable = index < milestones.Length - 1;
+        next.interactable = index < Count - 1;
         for (int i = 0; i < milestones.Length; i++)
             milestones[i].selection.SetActive(i == index);
     }

@@ -27,7 +27,7 @@ MonoBehaviour:
     color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
   - label: 3D Simulation
     color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
-  about: 'In Tan Tock Seng Hospital''s <b>Project DEFEND</b>, junior podiatrists
+  about: 'In Tan Tock Seng Hospital''s <b>Diabetic Foot Assessment (DFS)</b>, junior podiatrists
     review full patient profiles and examine <b>eight virtual patients</b> for signs
     of 30 diabetic foot conditions. They practise <b>monofilament testing, palpation
     and Doppler assessment</b> in VR.
