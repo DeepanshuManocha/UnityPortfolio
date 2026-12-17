@@ -24,6 +24,7 @@ const config = {
   frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
   codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
   streamingAssetsUrl: "StreamingAssets",
+  autoSyncPersistentDataPath: true,
   companyName: "{{{ COMPANY_NAME }}}",
   productName: "{{{ PRODUCT_NAME }}}",
   productVersion: "{{{ PRODUCT_VERSION }}}",

@@ -357,6 +357,54 @@ body {
     padding: 0 24px;
 }
 
+.loading-inner h1 { margin: 0; font-size: 0; }
+.loading-inner a { color: var(--c-cyan); }
+
+/* This link also works when the player is downloading or fails to initialise. */
+.portfolio-link {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top, 0px));
+    left: max(14px, env(safe-area-inset-left, 0px));
+    z-index: 10001;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    color: #f3f7ff;
+    border: 1px solid #ffffff38;
+    border-radius: 22px;
+    background: #080f20da;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    touch-action: manipulation;
+}
+.portfolio-link svg { width: 19px; height: 19px; color: #8ee9ff; }
+.portfolio-link:hover { border-color: #8ee9ff; background: #101e37; }
+.portfolio-link:focus-visible { outline: 2px solid #8ee9ff; outline-offset: 2px; }
+/* Keep the link inside the margin of the project viewer on compact landscapes. */
+@media (orientation: landscape) {
+    #loading.done + .portfolio-link {
+        top: max(6px, env(safe-area-inset-top, 0px));
+        left: max(6px, env(safe-area-inset-left, 0px));
+        min-height: 34px;
+        padding: 0 11px;
+        font-size: 13px;
+    }
+}
+@media (orientation: landscape) and (max-height: 1010px) and (min-aspect-ratio: 8/5) {
+    #loading.done + .portfolio-link {
+        width: clamp(28px, 3.2vw, 40px);
+        height: clamp(28px, 3.2vw, 40px);
+        min-height: 0;
+        padding: 0;
+    }
+    #loading.done + .portfolio-link span { display: none; }
+}
+
 .loading-kicker {
     margin: 0 0 18px;
     font-size: 14px;

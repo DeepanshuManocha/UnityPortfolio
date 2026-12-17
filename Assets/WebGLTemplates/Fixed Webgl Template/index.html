@@ -19,7 +19,37 @@
       "
     />
 
-    <title>{{{ PRODUCT_NAME }}}</title>
+    <title>Deepanshu Manocha | Senior Unity Developer &amp; Team Lead</title>
+    <meta name="description" content="Explore Deepanshu Manocha’s portfolio of Unity games, XR simulations and WebGL experiences, built over 5+ years as a developer and team lead." />
+    <meta name="theme-color" content="#0a1021" />
+    <link rel="canonical" href="https://deepanshumanocha.netlify.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://deepanshumanocha.netlify.app/" />
+    <meta property="og:site_name" content="Deepanshu Manocha" />
+    <meta property="og:title" content="Deepanshu Manocha | Senior Unity Developer &amp; Team Lead" />
+    <meta property="og:description" content="Step inside my 3D portfolio and explore 11 projects, from a virtual ocean expedition to hands-on training simulations." />
+    <meta property="og:image" content="https://deepanshumanocha.netlify.app/TemplateData/portfolio-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Deepanshu Manocha, Senior Unity Developer and Team Lead, with his neon-lit 3D portfolio room." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Deepanshu Manocha | Senior Unity Developer &amp; Team Lead" />
+    <meta name="twitter:description" content="Explore my 3D portfolio of games, XR simulations and interactive experiences." />
+    <meta name="twitter:image" content="https://deepanshumanocha.netlify.app/TemplateData/portfolio-cover.jpg" />
+    <meta name="twitter:image:alt" content="Deepanshu Manocha’s 3D portfolio room with a game development desk and neon wall sign." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://deepanshumanocha.netlify.app/#deepanshu",
+        "name": "Deepanshu Manocha",
+        "jobTitle": "Senior Unity Developer & Team Lead",
+        "url": "https://deepanshumanocha.netlify.app/",
+        "sameAs": ["https://www.linkedin.com/in/deepanshumanocha/"],
+        "knowsAbout": ["Unity", "C#", "Game development", "WebGL", "Extended reality"]
+      }
+    </script>
     <link rel="shortcut icon" href="TemplateData/logo.ico" />
     <link rel="stylesheet" href="TemplateData/style.css" />
   </head>
@@ -27,7 +57,9 @@
   <body>
     <div id="unity-page">
       <div id="unity-container">
-        <canvas id="unity-canvas" width="1920" height="1080"></canvas>
+        <canvas id="unity-canvas" width="1920" height="1080" aria-label="Deepanshu Manocha’s interactive portfolio">
+          <a href="portfolio/">Read about my experience and projects</a>
+        </canvas>
       </div>
       <aside id="landscape-tip" aria-label="Viewing tip">
         <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -64,13 +96,20 @@
     <div id="loading">
       <div class="loading-inner">
         <p class="loading-kicker">Portfolio of</p>
-        <img class="loading-logo" src="TemplateData/logo.ico" alt="Deepanshu Manocha" />
+        <h1><img class="loading-logo" src="TemplateData/logo.ico" alt="Deepanshu Manocha" /></h1>
         <p class="loading-role">Senior Unity Developer &amp;&nbsp;Team&nbsp;Lead</p>
         <p class="loading-experience"><strong>5+</strong> years in game development</p>
         <div class="loading-bar"><span id="loadingFill"></span></div>
         <p id="loadingTip" class="loading-tip">Loading the room…</p>
+        <noscript><p>The 3D room needs JavaScript. <a href="portfolio/">Read the text portfolio</a></p></noscript>
       </div>
     </div>
+    <a class="portfolio-link" href="portfolio/" aria-label="Read the text portfolio" title="Read the text portfolio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6ZM12 6V20"/>
+      </svg>
+      <span>Text portfolio</span>
+    </a>
 
     <script src="Build/{{{ LOADER_FILENAME }}}"></script>
     <script src="main.js"></script>
