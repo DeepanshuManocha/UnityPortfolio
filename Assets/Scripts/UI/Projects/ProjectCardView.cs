@@ -40,11 +40,25 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
     [SerializeField] private Color hoverOutline = new(0.32f, 0.92f, 1f);
     [SerializeField] private Color hoverFill = new(0.20f, 0.33f, 0.70f);
 
+    [Header("Card hover")]
+    [Tooltip("Scale while the pointer is over a card. 1 keeps the original size.")]
+    [SerializeField, Range(0.8f, 1f)] private float hoverScale = 0.94f;
+    [Tooltip("Seconds to shrink on hover or return to normal on exit.")]
+    [SerializeField, Min(0.01f)] private float hoverDuration = UIButtonHover.Duration;
+    [SerializeField] private Ease hoverEase = Ease.InOutSine;
+
     [Header("First project hint")]
     [Tooltip("Pulse the first card until the visitor opens a project in this session.")]
     [SerializeField] private bool showIntroCue = true;
     [Tooltip("Fraction to shrink before returning to the card's normal size.")]
     [SerializeField, Range(0f, 0.08f)] private float pulseAmount = 0.055f;
+    [Tooltip("Seconds before each pulse, including the first pulse after hover ends.")]
+    [SerializeField, Min(0f)] private float pulseDelay = 0.85f;
+    [SerializeField, Min(0.01f)] private float shrinkDuration = 0.65f;
+    [SerializeField, Min(0.01f)] private float expandDuration = 0.75f;
+    [Tooltip("Extra rest in seconds after the card expands. The full cycle is delay + shrink + expand + rest.")]
+    [SerializeField, Min(0f)] private float pulseRest = 0.35f;
+    [SerializeField] private Ease pulseEase = Ease.InOutSine;
 
     private ProjectCardModel _model;
     private Button _button;
@@ -156,7 +170,6 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
             return;
         }
 
-        const float hoverScale = 0.94f;
         float target = _hovered == this ? hoverScale : 1f;
         if (Mathf.Approximately(surface.localScale.x, target))
         {
@@ -164,21 +177,21 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
             return;
         }
 
-        _motion = surface.DOScale(target, UIButtonHover.Duration)
-            .SetEase(Ease.InOutSine).SetUpdate(true).OnComplete(StartHint);
+        _motion = surface.DOScale(target, hoverDuration)
+            .SetEase(hoverEase).SetUpdate(true).OnComplete(StartHint);
     }
 
     private void StartHint()
     {
         _motion = null;
-        if (!_hintActive || HasFeedback || !isActiveAndEnabled) return;
+        if (!_hintActive || HasFeedback || !isActiveAndEnabled || pulseAmount <= 0f) return;
 
         // Leave the card at its normal size between hints, including after a pointer exit.
         _motion = DOTween.Sequence().SetUpdate(true).SetLoops(-1)
-            .AppendInterval(0.85f)
-            .Append(surface.DOScale(1f - pulseAmount, 0.65f).SetEase(Ease.InOutSine))
-            .Append(surface.DOScale(1f, 0.75f).SetEase(Ease.InOutSine))
-            .AppendInterval(0.35f);
+            .AppendInterval(pulseDelay)
+            .Append(surface.DOScale(1f - pulseAmount, shrinkDuration).SetEase(pulseEase))
+            .Append(surface.DOScale(1f, expandDuration).SetEase(pulseEase))
+            .AppendInterval(pulseRest);
     }
 
     private void ResetCard()

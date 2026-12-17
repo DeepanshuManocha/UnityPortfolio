@@ -103,18 +103,24 @@ function setProgress(progress) {
   }
 }
 
+// The first clean frame can arrive on either side of createUnityInstance resolving.
+let roomReady = false;
+let revealScheduled = false;
+let revealFallback;
+window.portfolioRoomReady = () => {
+  roomReady = true;
+  if (myGameInstance) revealExperience();
+};
+
 function revealExperience() {
+  if (revealScheduled) return;
+  revealScheduled = true;
+  clearTimeout(revealFallback);
   requestAnimationFrame(() => {
     canvas.classList.add("loaded");
-  });
-
-  setTimeout(() => {
     loadingEl.classList.add("done");
-  }, 250);
-
-  setTimeout(() => {
     fullscreenBtn.classList.add("show");
-  }, 900);
+  });
 }
 
 fullscreenBtn.addEventListener("click", async () => {
@@ -146,7 +152,9 @@ createUnityInstance(canvas, config, setProgress)
     resizeCanvasDisplay();
     setProgress(1);
 
-    setTimeout(revealExperience, 250);
+    if (roomReady) revealExperience();
+    // Scenes without the room component must still open.
+    else revealFallback = setTimeout(revealExperience, 5000);
   })
   .catch((message) => {
     console.error("Unity failed to load:", message);

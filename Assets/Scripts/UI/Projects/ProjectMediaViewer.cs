@@ -51,6 +51,8 @@ public class ProjectMediaViewer : MonoBehaviour, IPointerEnterHandler, IPointerM
     private ProjectMedia _media;
     private Action<VideoPoster> _applyPoster;
     private bool _playWhenPrepared;
+    private TMP_Text _videoStatus;
+    private float _pendingSeek = -1f;
     private bool _isSeeking;
     private float _seekStartTime;
     private int _shownSecond = -1;
@@ -81,7 +83,9 @@ public class ProjectMediaViewer : MonoBehaviour, IPointerEnterHandler, IPointerM
         if (playPauseButton != null)
             playPauseButton.onClick.AddListener(TogglePlayPause);
         if (seekSlider != null)
-            seekSlider.onValueChanged.AddListener(Seek);
+            seekSlider.onValueChanged.AddListener(PreviewSeek);
+        if (seekHold != null)
+            seekHold.Released += CommitSeek;
 
         if (videoPlayer != null)
         {
@@ -112,7 +116,9 @@ public class ProjectMediaViewer : MonoBehaviour, IPointerEnterHandler, IPointerM
         if (playPauseButton != null)
             playPauseButton.onClick.RemoveListener(TogglePlayPause);
         if (seekSlider != null)
-            seekSlider.onValueChanged.RemoveListener(Seek);
+            seekSlider.onValueChanged.RemoveListener(PreviewSeek);
+        if (seekHold != null)
+            seekHold.Released -= CommitSeek;
 
         if (videoPlayer != null)
         {
@@ -212,7 +218,7 @@ public class ProjectMediaViewer : MonoBehaviour, IPointerEnterHandler, IPointerM
             _isSeeking = false;
 
         // While dragging, or until the player catches up with a seek, its time is stale: leave the slider alone.
-        if (_isSeeking || HoldingSeek)
+        if (_isSeeking || HoldingSeek || _pendingSeek >= 0f)
             return;
 
         double length = videoPlayer.length;
@@ -259,9 +265,10 @@ public class ProjectMediaViewer : MonoBehaviour, IPointerEnterHandler, IPointerM
 
     public void Play()
     {
-        if (!CanPlayVideo)
+        if (!CanPlayVideo || _playWhenPrepared)
             return;
 
+        HideStatus();
         if (!videoPlayer.isPrepared)
         {
             Prepare();
@@ -289,6 +296,25 @@ public class ProjectMediaViewer : MonoBehaviour, IPointerEnterHandler, IPointerM
         SetControlsVisible(true);
     }
 
+    private void PreviewSeek(float value)
+    {
+        if (!CanPlayVideo || !videoPlayer.isPrepared || videoPlayer.length <= 0) return;
+
+        // The slider can get pointer-down before its hold component. Defer that
+        // first change until the event has finished. Keyboard changes also land here.
+        if (_pendingSeek < 0f && !HoldingSeek) Invoke(nameof(CommitSeek), 0f);
+        _pendingSeek = value;
+        RefreshTimeText(value * videoPlayer.length, videoPlayer.length);
+    }
+
+    private void CommitSeek()
+    {
+        if (HoldingSeek || _pendingSeek < 0f) return;
+        float value = _pendingSeek;
+        _pendingSeek = -1f;
+        Seek(value);
+    }
+
     /// <param name="normalizedTime">0 = start, 1 = end.</param>
     public void Seek(float normalizedTime)
     {
@@ -308,9 +334,11 @@ public class ProjectMediaViewer : MonoBehaviour, IPointerEnterHandler, IPointerM
 
     public void StopVideo()
     {
+        CancelInvoke(nameof(CommitSeek));
+        _pendingSeek = -1f;
         SetControlsVisible(false, immediate: true);
         bool preparing = _playWhenPrepared;
-        _playWhenPrepared = false;
+        EndPreparation();
         _isSeeking = false;
 
         if (videoPlayer != null && (preparing || videoPlayer.isPlaying || videoPlayer.isPrepared))
@@ -344,20 +372,37 @@ public class ProjectMediaViewer : MonoBehaviour, IPointerEnterHandler, IPointerM
         // The UI fitter restores the source aspect. Avoid adding black bars inside the texture too.
         videoPlayer.aspectRatio = VideoAspectRatio.Stretch;
         videoPlayer.targetTexture = _renderTexture;
-        videoPlayer.Prepare();
         RefreshPlayState();
+        Invoke(nameof(ShowLoading), 0.25f);
+        Invoke(nameof(PrepareTimedOut), 20f);
+        videoPlayer.Prepare();
     }
 
     private void HandlePrepared(VideoPlayer player)
     {
+        if (!_playWhenPrepared || !CanPlayVideo) return;
+        EndPreparation();
         if (seekSlider != null)
             seekSlider.interactable = player.length > 0;
+        Play();
+    }
 
-        if (_playWhenPrepared)
-        {
-            _playWhenPrepared = false;
-            Play();
-        }
+    private void EndPreparation()
+    {
+        _playWhenPrepared = false;
+        CancelInvoke(nameof(ShowLoading));
+        CancelInvoke(nameof(PrepareTimedOut));
+        HideStatus();
+    }
+
+    private void ShowLoading()
+    {
+        if (_playWhenPrepared) ShowStatus("Loading video...", false);
+    }
+
+    private void PrepareTimedOut()
+    {
+        if (_playWhenPrepared) HandleVideoError(videoPlayer, "Timed out while loading");
     }
 
     private void HandleSeekCompleted(VideoPlayer player)
@@ -376,8 +421,50 @@ public class ProjectMediaViewer : MonoBehaviour, IPointerEnterHandler, IPointerM
 
     private void HandleVideoError(VideoPlayer player, string message)
     {
-        Debug.LogError($"{nameof(ProjectMediaViewer)}: video error '{message}' for URL {player.url}", this);
+        if (!CanPlayVideo || (!_playWhenPrepared && !videoSurface.enabled)) return;
+        Debug.LogWarning($"{nameof(ProjectMediaViewer)}: video error '{message}' for URL {player.url}", this);
         StopVideo();
+        ShowStatus("Video unavailable. Tap play to retry.", true);
+    }
+
+    private void HideStatus()
+    {
+        if (_videoStatus != null) _videoStatus.transform.parent.gameObject.SetActive(false);
+    }
+
+    // Allocate only on a slow or failed load. The normal Play button acts as Retry.
+    private void ShowStatus(string message, bool failed)
+    {
+        if (_videoStatus == null)
+        {
+            var panel = new GameObject("Video status", typeof(RectTransform), typeof(Image));
+            panel.layer = gameObject.layer;
+            panel.transform.SetParent(transform, false);
+            var background = panel.GetComponent<Image>();
+            background.raycastTarget = false;
+            background.color = new Color(0.03f, 0.06f, 0.15f, 0.95f);
+
+            var label = new GameObject("Message", typeof(RectTransform));
+            label.layer = gameObject.layer;
+            label.transform.SetParent(panel.transform, false);
+            _videoStatus = label.AddComponent<TextMeshProUGUI>();
+            if (timeText != null) _videoStatus.font = timeText.font;
+            _videoStatus.alignment = TextAlignmentOptions.Center;
+            _videoStatus.raycastTarget = false;
+            _videoStatus.enableAutoSizing = true;
+            _videoStatus.fontSizeMin = 13f;
+            _videoStatus.fontSizeMax = 24f;
+            var textRect = _videoStatus.rectTransform;
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.sizeDelta = new Vector2(-24f, -8f);
+        }
+        var rect = (RectTransform)_videoStatus.transform.parent;
+        rect.sizeDelta = new Vector2(Mathf.Min(((RectTransform)transform).rect.width * 0.94f,
+            failed ? 470f : 230f), 56f);
+        rect.anchoredPosition = new Vector2(0f, failed ? 100f : 0f);
+        _videoStatus.text = message;
+        rect.gameObject.SetActive(true);
     }
 
     private void ShowPoster()

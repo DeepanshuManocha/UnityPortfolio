@@ -9,6 +9,7 @@ using UnityEngine.EventSystems;
 public class UIPointerHoldState : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     public bool IsHeld { get; private set; }
+    public event System.Action Released;
 
     public void OnPointerDown(PointerEventData eventData)
     {
@@ -17,7 +18,9 @@ public class UIPointerHoldState : MonoBehaviour, IPointerDownHandler, IPointerUp
 
     public void OnPointerUp(PointerEventData eventData)
     {
+        if (!IsHeld) return;
         IsHeld = false;
+        Released?.Invoke();
     }
 
     private void OnDisable()

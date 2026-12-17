@@ -1,4 +1,8 @@
 mergeInto(LibraryManager.library, {
+    PortfolioRoomReady: function () {
+        if (window.portfolioRoomReady) window.portfolioRoomReady();
+    },
+
     // Unity can process pointer-down a frame later. Keep one physical gesture and
     // match it to the control Unity hit, even if a fast tap has already ended.
     $PortfolioLinks: {

@@ -276,6 +276,12 @@ public class ProjectDetailView : MonoBehaviour
         if (media == null || index < 0 || index >= media.Count)
             return;
 
+        // Re-selecting the current clip must preserve playback, pause and preparation.
+        // Keep photo selections retryable when their download failed.
+        if (index == _selectedMedia && heroViewer != null && media[index]?.IsVideo == true &&
+            heroViewer.Media == media[index])
+            return;
+
         _selectedMedia = index;
         if (heroViewer != null)
             heroViewer.Show(media[index]);
@@ -343,7 +349,7 @@ public class ProjectDetailView : MonoBehaviour
         UIBinding.SetActive(heroRoot, mediaCount > 0);
         UIBinding.SetActive(mediaRoot, mediaCount > 1);
 
-        _selectedMedia = 0;
+        _selectedMedia = -1;
         _mediaPage = 0;
         _mediaPageCount = Mathf.Max(1, Mathf.CeilToInt(mediaCount / (float)Mathf.Max(1, thumbsPerPage)));
         if (mediaCount > 0)

@@ -23,17 +23,29 @@ public sealed class PortfolioShaderWarmup : MonoBehaviour
     private Camera _camera;
     private bool _boundsOverridden;
 
-    private void Start()
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [System.Runtime.InteropServices.DllImport("__Internal")]
+    private static extern void PortfolioRoomReady();
+#endif
+
+    private System.Collections.IEnumerator Start()
     {
-        if (Application.platform != RuntimePlatform.WebGLPlayer) return;
+        if (Application.platform != RuntimePlatform.WebGLPlayer) yield break;
+
+        if (enableWarmup && targets != null && targets.Length > 0)
+        {
+            _camera = GetComponent<Camera>();
+            RenderPipelineManager.beginCameraRendering += BeginWarmup;
+        }
 
         if (enableUIWarmup && projectDetail != null && projectDetail.isActiveAndEnabled)
-            projectDetail.StartCoroutine(projectDetail.WarmUpUI());
+            yield return projectDetail.WarmUpUI();
 
-        if (!enableWarmup || targets == null || targets.Length == 0) return;
-
-        _camera = GetComponent<Camera>();
-        RenderPipelineManager.beginCameraRendering += BeginWarmup;
+        // Submit a clean frame after the temporary UI has been removed.
+        yield return new WaitForEndOfFrame();
+#if UNITY_WEBGL && !UNITY_EDITOR
+        PortfolioRoomReady();
+#endif
     }
 
     private void BeginWarmup(ScriptableRenderContext context, Camera camera)
