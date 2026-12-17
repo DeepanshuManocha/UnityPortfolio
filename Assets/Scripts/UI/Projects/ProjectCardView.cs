@@ -51,19 +51,30 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
     [Tooltip("Pulse the first card until the visitor opens a project in this session.")]
     [SerializeField] private bool showIntroCue = true;
     [Tooltip("Fraction to shrink before returning to the card's normal size.")]
-    [SerializeField, Range(0f, 0.08f)] private float pulseAmount = 0.055f;
+    [SerializeField, Range(0f, 0.08f)] private float pulseAmount = 0.06f;
     [Tooltip("Seconds before each pulse, including the first pulse after hover ends.")]
-    [SerializeField, Min(0f)] private float pulseDelay = 0.85f;
-    [SerializeField, Min(0.01f)] private float shrinkDuration = 0.65f;
-    [SerializeField, Min(0.01f)] private float expandDuration = 0.75f;
+    [SerializeField, Min(0f)] private float pulseDelay = 0.30f;
+    [SerializeField, Min(0.01f)] private float shrinkDuration = 0.28f;
+    [SerializeField, Min(0.01f)] private float expandDuration = 0.44f;
     [Tooltip("Extra rest in seconds after the card expands. The full cycle is delay + shrink + expand + rest.")]
-    [SerializeField, Min(0f)] private float pulseRest = 0.35f;
+    [SerializeField, Min(0f)] private float pulseRest = 1.30f;
     [SerializeField] private Ease pulseEase = Ease.InOutSine;
+
+    [Header("Glow tap")]
+    [SerializeField] private UnityEngine.UI.Image cardFill;
+    [SerializeField] private UnityEngine.UI.Image cardGlow;
+    [SerializeField] private UnityEngine.UI.Image actionGlow;
+    [SerializeField] private UnityEngine.UI.Image actionOutline;
+    [SerializeField] private Color pulseOutline = new(0.35f, 0.91f, 1f);
+    [SerializeField] private Color pulseActionOutline = new(0.635f, 0.965f, 1f);
+    [SerializeField] private Color pulseActionFill = new(0.10f, 0.42f, 0.59f);
 
     private ProjectCardModel _model;
     private Button _button;
     private Color _baseFill;
     private Color _baseBorder;
+    private Color _baseCardFill;
+    private Color _baseActionOutline;
     private Tween _motion;
     private bool _hintActive;
     private static ProjectCardView _hovered;
@@ -83,6 +94,8 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
         _button = GetComponent<Button>();
         _button.onClick.AddListener(HandleClick);
         if (actionFill != null) _baseFill = actionFill.color;
+        if (cardFill != null) _baseCardFill = cardFill.color;
+        if (actionOutline != null) _baseActionOutline = actionOutline.color;
     }
 
     private void OnDestroy()
@@ -186,12 +199,52 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
         _motion = null;
         if (!_hintActive || HasFeedback || !isActiveAndEnabled || pulseAmount <= 0f) return;
 
-        // Leave the card at its normal size between hints, including after a pointer exit.
+        // Only the hinted card draws the halos. One envelope keeps the light and scale in sync.
+        SetGlowsEnabled(true);
         _motion = DOTween.Sequence().SetUpdate(true).SetLoops(-1)
             .AppendInterval(pulseDelay)
-            .Append(surface.DOScale(1f - pulseAmount, shrinkDuration).SetEase(pulseEase))
-            .Append(surface.DOScale(1f, expandDuration).SetEase(pulseEase))
-            .AppendInterval(pulseRest);
+            .Append(DOVirtual.Float(0f, 1f, shrinkDuration, ApplyPulse).SetEase(pulseEase))
+            .Append(DOVirtual.Float(1f, 0f, expandDuration, ApplyPulse).SetEase(pulseEase))
+            .AppendInterval(pulseRest)
+            .OnKill(ResetHintColors);
+    }
+
+    private void SetGlowsEnabled(bool visible)
+    {
+        // Keep the solid centre of the glow sprite from tinting the text background.
+        if (cardFill != null)
+        {
+            Color face = _baseCardFill;
+            if (visible) face.a = 1f;
+            cardFill.color = face;
+        }
+        if (cardGlow != null) cardGlow.enabled = visible;
+        if (actionGlow != null) actionGlow.enabled = visible;
+        if (visible) SetGlowAlpha(0f);
+    }
+
+    private void SetGlowAlpha(float amount)
+    {
+        if (cardGlow != null) cardGlow.canvasRenderer.SetAlpha(amount);
+        if (actionGlow != null) actionGlow.canvasRenderer.SetAlpha(amount);
+    }
+
+    private void ApplyPulse(float amount)
+    {
+        surface.localScale = Vector3.one * (1f - pulseAmount * amount);
+        SetGlowAlpha(amount);
+        if (border != null) border.color = Color.Lerp(_baseBorder, pulseOutline, amount);
+        if (actionFill != null) actionFill.color = Color.Lerp(_baseFill, pulseActionFill, amount);
+        if (actionOutline != null) actionOutline.color = Color.Lerp(_baseActionOutline, pulseActionOutline, amount);
+    }
+
+    // A hover, press or page change can interrupt the pulse at any point.
+    private void ResetHintColors()
+    {
+        SetGlowsEnabled(false);
+        if (border != null) border.color = _baseBorder;
+        if (actionFill != null) actionFill.color = _baseFill;
+        if (actionOutline != null) actionOutline.color = _baseActionOutline;
     }
 
     private void ResetCard()
