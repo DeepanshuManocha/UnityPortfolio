@@ -32,9 +32,9 @@ MonoBehaviour:
     They then use <b>PAINAD</b> to assess pain and <b>RDOS</b> to assess respiratory
     distress.
   role: As <b>Project Manager</b>, I worked with clinicians at Tan Tock Seng Hospital
-    (TTSH) to define how each virtual patient would show signs of distress. I coordinated
-    the work of one developer and the 3D artists, managed client reviews and delivered
-    the final build.
+    (TTSH) to define how each patient would show distress. I coordinated one developer
+    and a team of 3D artists, led client reviews and delivered the final <b>Unreal
+    Engine</b> build.
   externalLinks:
   - label: LinkedIn Post
     url: https://lnkd.in/p/gYgc3yr2

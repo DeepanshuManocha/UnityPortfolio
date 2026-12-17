@@ -36,9 +36,10 @@ MonoBehaviour:
     then move from guided tasks to independent practice and automated assessment.
     Instructors use a <b>trainer dashboard</b> to compare individual and cohort results
     and review personalised feedback.'
-  role: As <b>Lead Developer</b>, I supervised two junior developers. We connected
-    the physical controls to a 3D simulation that responds to movement, contact and
-    equipment faults. We also integrated assessment results into the trainer dashboard.
+  role: "As <b>Lead Developer</b>, I guided two junior developers on this simulator
+    for KK Women\u2019s and Children\u2019s Hospital (KKH). We integrated the controls
+    and automated scoring. I reduced the build size with <b>texture atlases and asset
+    compression</b> and tuned post-processing for the mini PC."
   externalLinks: []
   media:
   - image: {fileID: 1624076489, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}

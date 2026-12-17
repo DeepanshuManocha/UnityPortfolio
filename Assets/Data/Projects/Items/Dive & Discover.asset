@@ -37,9 +37,10 @@ MonoBehaviour:
     <b>100+ people</b> played Dive & Discover.
     The game was deployed aboard the research vessel <b>OceanXplorer</b> and showcased
     at the <b>UN Ocean Conference (UNOC 2025)</b> in Nice, France.'
-  role: I managed <b>technical delivery</b> and worked directly with OceanX Education.
-    I built the game for <b>Meta Quest 3</b> and adapted the cockpit view for the
-    <b>GeoDome</b> so a group could follow one player's dive.
+  role: "I led <b>technical delivery</b> with OceanX Education. On <b>Meta Quest
+    3</b>, I simulated an endless ocean by moving a <b>3\xD73 grid of water tiles</b>
+    with the submersible. I used lower-detail models (LODs) for distant objects and
+    adapted the cockpit view for the <b>GeoDome</b>."
   externalLinks:
   - label: GeoDome Showcase
     url: https://www.elumenati.com/news/oceanx-educations-ocean-portal-events-in-singapore/

@@ -45,11 +45,11 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
-  role: Game Developer & Team Lead
+  role: Senior Unity Developer & Team Lead
   roleColor: {r: 0.1764706, g: 0.83137256, b: 0.7490196, a: 1}
-  bio: I create interactive experiences that blend gameplay, immersive XR, and creative
-    technology. I love turning ideas into engaging, meaningful experiences through
-    game design, interactive systems and API integrations.
+  bio: I build Unity games and interactive 3D applications for mobile, PC, web and
+    XR. I design gameplay systems, optimise performance on real devices and lead
+    small teams from prototype to release.
   tagline: 'Games
 
     Experiences

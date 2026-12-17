@@ -23081,7 +23081,7 @@ MonoBehaviour:
     accent: {r: 0.3372549, g: 0.8901961, b: 0.8352941, a: 1}
     tab: {fileID: 780988370}
     selection: {fileID: 1039644132}
-  - dates: Aug 2022 - Jun 2023
+  - dates: Apr 2022 - Jun 2023
     role: Consultant - Game Developer
     description: I took on more responsibility for delivering projects as a game
       development consultant.
@@ -23747,7 +23747,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 168434450303177715, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: GeoDome
+      value: Project Scoping
       objectReference: {fileID: 0}
     - target: {fileID: 168434450303177715, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -23851,7 +23851,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2129532532552126877, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Explore the ocean in VR or a GeoDome
+      value: Mobile training games for seafarers
       objectReference: {fileID: 0}
     - target: {fileID: 2129532532552126877, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -24103,15 +24103,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5983664721774504646, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.b
-      value: 0.37
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 5983664721774504646, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.g
-      value: 0.77
+      value: 0.28
       objectReference: {fileID: 0}
     - target: {fileID: 5983664721774504646, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.r
-      value: 0.13
+      value: 0.93
       objectReference: {fileID: 0}
     - target: {fileID: 6577562140002401482, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_AnchorMax.x
@@ -24147,7 +24147,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6651521200839703376, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: VR Game
+      value: Game Design
       objectReference: {fileID: 0}
     - target: {fileID: 6651521200839703376, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -24219,7 +24219,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8478342681580308645, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Dive & Discover
+      value: Maritime Masters
       objectReference: {fileID: 0}
     - target: {fileID: 8478342681580308645, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -24227,7 +24227,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8614391046244211821, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Marine Science
+      value: Level Design
       objectReference: {fileID: 0}
     - target: {fileID: 8614391046244211821, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -24235,15 +24235,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8991613130313225719, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.b
-      value: 0.37
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 8991613130313225719, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.g
-      value: 0.77
+      value: 0.28
       objectReference: {fileID: 0}
     - target: {fileID: 8991613130313225719, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.r
-      value: 0.13
+      value: 0.93
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26246,15 +26246,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 46217150967629722, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.g
-      value: 0.48658824
+      value: 0.48659998
       objectReference: {fileID: 0}
     - target: {fileID: 46217150967629722, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.r
-      value: 0.21082354
+      value: 0.21079999
       objectReference: {fileID: 0}
     - target: {fileID: 168434450303177715, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Clinical Training
+      value: GeoDome
       objectReference: {fileID: 0}
     - target: {fileID: 168434450303177715, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -26294,15 +26294,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 653780326060759657, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.b
-      value: 0.95
+      value: 0.93
       objectReference: {fileID: 0}
     - target: {fileID: 653780326060759657, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.g
-      value: 0.4
+      value: 0.83
       objectReference: {fileID: 0}
     - target: {fileID: 653780326060759657, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.r
-      value: 0.39
+      value: 0.13
       objectReference: {fileID: 0}
     - target: {fileID: 753888617778856745, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Name
@@ -26310,15 +26310,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 942002376252981861, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.b
-      value: 0.93
+      value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 942002376252981861, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.g
-      value: 0.83
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 942002376252981861, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.r
-      value: 0.13
+      value: 0.39
       objectReference: {fileID: 0}
     - target: {fileID: 1182624843751822832, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Enabled
@@ -26358,7 +26358,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2129532532552126877, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Vestibular training on mobile and in XR
+      value: Explore the ocean in VR or a GeoDome
       objectReference: {fileID: 0}
     - target: {fileID: 2129532532552126877, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -26370,15 +26370,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2508564330040737108, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.b
-      value: 0.93
+      value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 2508564330040737108, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.g
-      value: 0.83
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 2508564330040737108, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.r
-      value: 0.13
+      value: 0.39
       objectReference: {fileID: 0}
     - target: {fileID: 2592492987349558670, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -26422,15 +26422,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2796786367400813912, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.b
-      value: 0.95
+      value: 0.93
       objectReference: {fileID: 0}
     - target: {fileID: 2796786367400813912, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.g
-      value: 0.4
+      value: 0.83
       objectReference: {fileID: 0}
     - target: {fileID: 2796786367400813912, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.r
-      value: 0.39
+      value: 0.13
       objectReference: {fileID: 0}
     - target: {fileID: 3355780768240890708, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_AnchorMax.x
@@ -26654,7 +26654,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6651521200839703376, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Mixed Reality
+      value: VR Game
       objectReference: {fileID: 0}
     - target: {fileID: 6651521200839703376, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -26726,7 +26726,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8478342681580308645, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Vestia Quest
+      value: Dive & Discover
       objectReference: {fileID: 0}
     - target: {fileID: 8478342681580308645, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -26734,7 +26734,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8614391046244211821, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Mobile App
+      value: Marine Science
       objectReference: {fileID: 0}
     - target: {fileID: 8614391046244211821, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -30876,7 +30876,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Game Developer & Team Lead
+  m_text: Senior Unity Developer & Team Lead
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9d8cdceaefb72f54d901c75c5fabffa9, type: 2}
   m_sharedMaterial: {fileID: 5154066858551593722, guid: 9d8cdceaefb72f54d901c75c5fabffa9, type: 2}
@@ -31496,7 +31496,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 813023148116439863, guid: b8d9498f866fd6c48ae3bc05ff706da8, type: 3}
       propertyPath: m_Color.a
-      value: 0.48725876
+      value: 0.34012574
       objectReference: {fileID: 0}
     - target: {fileID: 3122355313929589916, guid: b8d9498f866fd6c48ae3bc05ff706da8, type: 3}
       propertyPath: m_Name
@@ -40332,15 +40332,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 46217150967629722, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.g
-      value: 0.48659998
+      value: 0.48658824
       objectReference: {fileID: 0}
     - target: {fileID: 46217150967629722, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.r
-      value: 0.21079999
+      value: 0.21082354
       objectReference: {fileID: 0}
     - target: {fileID: 168434450303177715, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Project Management
+      value: Clinical Training
       objectReference: {fileID: 0}
     - target: {fileID: 168434450303177715, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -40380,15 +40380,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 653780326060759657, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.b
-      value: 0.93
+      value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 653780326060759657, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.g
-      value: 0.83
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 653780326060759657, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.r
-      value: 0.13
+      value: 0.39
       objectReference: {fileID: 0}
     - target: {fileID: 753888617778856745, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Name
@@ -40396,15 +40396,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 942002376252981861, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.b
-      value: 0.95
+      value: 0.93
       objectReference: {fileID: 0}
     - target: {fileID: 942002376252981861, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.g
-      value: 0.4
+      value: 0.83
       objectReference: {fileID: 0}
     - target: {fileID: 942002376252981861, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.r
-      value: 0.39
+      value: 0.13
       objectReference: {fileID: 0}
     - target: {fileID: 1182624843751822832, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Enabled
@@ -40444,7 +40444,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2129532532552126877, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Palliative care training for doctors
+      value: Vestibular training on mobile and in XR
       objectReference: {fileID: 0}
     - target: {fileID: 2129532532552126877, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -40456,15 +40456,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2508564330040737108, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.b
-      value: 0.95
+      value: 0.93
       objectReference: {fileID: 0}
     - target: {fileID: 2508564330040737108, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.g
-      value: 0.4
+      value: 0.83
       objectReference: {fileID: 0}
     - target: {fileID: 2508564330040737108, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.r
-      value: 0.39
+      value: 0.13
       objectReference: {fileID: 0}
     - target: {fileID: 2592492987349558670, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -40508,15 +40508,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2796786367400813912, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.b
-      value: 0.93
+      value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 2796786367400813912, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.g
-      value: 0.83
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 2796786367400813912, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_Color.r
-      value: 0.13
+      value: 0.39
       objectReference: {fileID: 0}
     - target: {fileID: 3355780768240890708, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_AnchorMax.x
@@ -40740,7 +40740,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6651521200839703376, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: 3D Simulation
+      value: Mixed Reality
       objectReference: {fileID: 0}
     - target: {fileID: 6651521200839703376, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -40812,7 +40812,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8478342681580308645, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Pall-SENSE
+      value: Vestia Quest
       objectReference: {fileID: 0}
     - target: {fileID: 8478342681580308645, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -40820,7 +40820,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8614391046244211821, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_text
-      value: Palliative Care
+      value: Mobile App
       objectReference: {fileID: 0}
     - target: {fileID: 8614391046244211821, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -42261,7 +42261,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 813023148116439863, guid: b8d9498f866fd6c48ae3bc05ff706da8, type: 3}
       propertyPath: m_Color.a
-      value: 0.48725876
+      value: 0.34012574
       objectReference: {fileID: 0}
     - target: {fileID: 3122355313929589916, guid: b8d9498f866fd6c48ae3bc05ff706da8, type: 3}
       propertyPath: m_Name
@@ -44826,9 +44826,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: I create interactive experiences that blend gameplay, immersive XR, and
-    creative technology. I love turning ideas into engaging, meaningful experiences
-    through game design, interactive systems and API integrations.
+  m_text: I build Unity games and interactive 3D applications for mobile, PC, web
+    and XR. I design gameplay systems, optimise performance on real devices and lead
+    small teams from prototype to release.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9d8cdceaefb72f54d901c75c5fabffa9, type: 2}
   m_sharedMaterial: {fileID: 5154066858551593722, guid: 9d8cdceaefb72f54d901c75c5fabffa9, type: 2}
@@ -45176,9 +45176,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: As <b>Lead Developer</b>, I connected the app, headset and dashboard for
-    Khoo Teck Puat Hospital (KTPH). I worked with clinicians to define how to score
-    head movements by angle, speed, sequence and timing.
+  m_text: As <b>Lead Developer</b>, I connected the mobile app, <b>Meta Quest</b>
+    and clinician dashboard for Khoo Teck Puat Hospital (KTPH). I built QR sign-in
+    and worked with physiotherapists to score head movements by angle, speed, sequence
+    and timing.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0a29f813c957ff04f909629ff3d12cbf, type: 2}
   m_sharedMaterial: {fileID: 1044309353521735127, guid: 0a29f813c957ff04f909629ff3d12cbf, type: 2}
@@ -47065,7 +47066,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 813023148116439863, guid: b8d9498f866fd6c48ae3bc05ff706da8, type: 3}
       propertyPath: m_Color.a
-      value: 0.48725876
+      value: 0.34012574
       objectReference: {fileID: 0}
     - target: {fileID: 3122355313929589916, guid: b8d9498f866fd6c48ae3bc05ff706da8, type: 3}
       propertyPath: m_Name
@@ -47826,7 +47827,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2071029246}
   m_Enabled: 1
-  m_Alpha: 0.45
+  m_Alpha: 1
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
@@ -47869,7 +47870,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 159936119}
   m_OnClick:
     m_PersistentCalls:
@@ -48992,7 +48993,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 813023148116439863, guid: b8d9498f866fd6c48ae3bc05ff706da8, type: 3}
       propertyPath: m_Color.a
-      value: 0.48725876
+      value: 0.34012574
       objectReference: {fileID: 0}
     - target: {fileID: 3122355313929589916, guid: b8d9498f866fd6c48ae3bc05ff706da8, type: 3}
       propertyPath: m_Name

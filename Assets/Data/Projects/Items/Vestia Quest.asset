@@ -39,9 +39,10 @@ MonoBehaviour:
     with 22 physiotherapists, median clinical assessment scores were <b>70% for mixed
     reality</b> and <b>57.5% for traditional training</b>, a difference of <b>12.5
     percentage points</b>.'
-  role: As <b>Lead Developer</b>, I connected the app, headset and dashboard for
-    Khoo Teck Puat Hospital (KTPH). I worked with clinicians to define how to score
-    head movements by angle, speed, sequence and timing.
+  role: As <b>Lead Developer</b>, I connected the mobile app, <b>Meta Quest</b> and
+    clinician dashboard for Khoo Teck Puat Hospital (KTPH). I built QR sign-in and
+    worked with physiotherapists to score head movements by angle, speed, sequence
+    and timing.
   externalLinks:
   - label: LinkedIn Post
     url: https://lnkd.in/p/gj8stTDU

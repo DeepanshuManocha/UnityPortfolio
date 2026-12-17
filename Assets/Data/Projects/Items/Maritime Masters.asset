@@ -31,9 +31,9 @@ MonoBehaviour:
   about: Seafarers practise emergency procedures through short <b>mobile simulations</b>.
     In the <b>man overboard</b> scenario, players scan the water with binoculars,
     throw a lifebuoy and call for a rescue boat.
-  role: I helped shape the <b>game concept</b> and define the <b>project scope</b>.
-    I designed the levels, turning maritime training scenarios into objectives and
-    tasks for players.
+  role: I helped shape the <b>game concept</b> and define the scope. I designed the
+    <b>mobile levels</b> and programmed the gameplay, turning each step of a rescue
+    drill into a task players could practise on a phone.
   externalLinks:
   - label: Google Play
     url: https://play.google.com/store/apps/details?id=com.MagesStudio.Maritime
