@@ -15,7 +15,9 @@ MonoBehaviour:
   isHidden: 0
   title: Pall-SENSE
   shortDescription: Palliative care training for doctors
-  thumbnail: {fileID: 0}
+  roleTitle: Project Manager
+  organization: Tan Tock Seng Hospital
+  coverImage: {fileID: 707697670, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
   - {fileID: 11400000, guid: 57e49d37f7728e740974d39964887bd8, type: 2}
@@ -40,8 +42,12 @@ MonoBehaviour:
     url: https://lnkd.in/p/gYgc3yr2
   media:
   - image: {fileID: 21300000, guid: 522eddba0eb05c04facd81ef4fc8bc56, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: Pall-SENSE.mp4
   - image: {fileID: 1890531797, guid: 7ef543413daf9f248847b353988afe47, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: 
   techStack:
   - {fileID: 11400000, guid: e80d71600e0f7de4887c327b3f27544b, type: 2}

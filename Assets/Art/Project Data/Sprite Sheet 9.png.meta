@@ -219,6 +219,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Sprite Sheet 9_5
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 165
+        width: 989
+        height: 644
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f94a42b2ba1f7734d812cd56f5bf1cfc
+      internalID: 160930958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -240,6 +262,7 @@ TextureImporter:
       Sprite Sheet 9_2: -1535749466
       Sprite Sheet 9_3: 21859916
       Sprite Sheet 9_4: -1234140749
+      Sprite Sheet 9_5: 160930958
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

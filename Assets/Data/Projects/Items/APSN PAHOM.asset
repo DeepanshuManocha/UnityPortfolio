@@ -15,7 +15,9 @@ MonoBehaviour:
   isHidden: 0
   title: APSN PAHOM
   shortDescription: Hotel housekeeping in four missions
-  thumbnail: {fileID: 0}
+  roleTitle: Game Developer
+  organization: APSN
+  coverImage: {fileID: 584307473, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
   - {fileID: 11400000, guid: cab6c937200124d4ebf36883ced82210, type: 2}
@@ -42,8 +44,12 @@ MonoBehaviour:
   externalLinks: []
   media:
   - image: {fileID: -1052176512, guid: f252c9315134a28439f2b800c422047f, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: 
   - image: {fileID: -1535749466, guid: f252c9315134a28439f2b800c422047f, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: 
   techStack:
   - {fileID: 11400000, guid: e81470a9a7897c445bdb82a53670261d, type: 2}

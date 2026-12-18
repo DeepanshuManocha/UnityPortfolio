@@ -68,7 +68,12 @@ public class ProjectData : ScriptableObject
     [SerializeField] private bool isHidden;
     [SerializeField] private string title;
     [SerializeField, TextArea(1, 3)] private string shortDescription;
-    [SerializeField] private Sprite thumbnail;
+    [Header("Cover gallery")]
+    [SerializeField] private string roleTitle;
+    [SerializeField] private string organization;
+    [UnityEngine.Serialization.FormerlySerializedAs("thumbnail")]
+    [Tooltip("Small landscape cover for the monitor. Use a dedicated sprite so the full gallery can still stream on WebGL.")]
+    [SerializeField] private Sprite coverImage;
     [SerializeField] private Color outlineColor = new(0.098f, 0.251f, 0.4f, 0.698f);
 
     [Header("Filtering")]
@@ -82,6 +87,7 @@ public class ProjectData : ScriptableObject
     [SerializeField, TextArea(3, 8)] private string about;
     [Tooltip("Describe your contribution. Use <b>...</b> to emphasise your role.")]
     [SerializeField, TextArea(3, 8)] private string role;
+    [Header("Links, media and tech stack")]
     [SerializeField] private List<ProjectExternalLink> externalLinks = new();
     [Tooltip("The first item is the large hero. The Media strip only appears when there's more than one.")]
     [SerializeField] private List<ProjectMedia> media = new();
@@ -90,7 +96,10 @@ public class ProjectData : ScriptableObject
     public bool IsHidden => isHidden;
     public string Title => title;
     public string ShortDescription => shortDescription;
-    public Sprite Thumbnail => thumbnail;
+    public Sprite Thumbnail => coverImage;
+    public Sprite CoverImage => coverImage;
+    public string RoleTitle => roleTitle;
+    public string Organization => organization;
     public Color OutlineColor => outlineColor;
     public IReadOnlyList<ProjectCategory> Categories => categories;
     public IReadOnlyList<UILabelChip> Tags => tags;

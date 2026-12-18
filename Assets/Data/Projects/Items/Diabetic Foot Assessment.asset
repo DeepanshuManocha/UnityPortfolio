@@ -15,7 +15,9 @@ MonoBehaviour:
   isHidden: 0
   title: Diabetic Foot Assessment
   shortDescription: Screen eight virtual patients in VR
-  thumbnail: {fileID: 0}
+  roleTitle: VR Developer
+  organization: Tan Tock Seng Hospital
+  coverImage: {fileID: 1586615207, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
   - {fileID: 11400000, guid: 3f388a2578df9ed42865eb65d44ebe11, type: 2}
@@ -27,15 +29,15 @@ MonoBehaviour:
     color: {r: 0.13, g: 0.83, b: 0.93, a: 1}
   - label: 3D Simulation
     color: {r: 0.13, g: 0.77, b: 0.37, a: 1}
-  about: 'In Tan Tock Seng Hospital''s <b>Diabetic Foot Assessment (DFS)</b>, junior podiatrists
-    review full patient profiles and examine <b>eight virtual patients</b> for signs
-    of 30 diabetic foot conditions. They practise <b>monofilament testing, palpation
-    and Doppler assessment</b> in VR.
+  about: 'In Tan Tock Seng Hospital''s <b>Diabetic Foot Assessment (DFS)</b>, junior
+    podiatrists review full patient profiles and examine <b>eight virtual patients</b>
+    for signs of 30 diabetic foot conditions. They practise <b>monofilament testing,
+    palpation and Doppler assessment</b> in VR.
 
 
-    The team estimated that the programme
-    could save four hours per podiatrist (<b>504 training hours</b> in total) and
-    about <b>S$63,000 a year</b>.'
+    The team estimated that the
+    programme could save four hours per podiatrist (<b>504 training hours</b> in
+    total) and about <b>S$63,000 a year</b>.'
   role: I focused on developing the <b>VR application</b>. I built the interactions
     that let trainees examine each patient, record risk levels on a virtual clipboard,
     review their decisions and repeat cases.
@@ -46,10 +48,16 @@ MonoBehaviour:
     url: https://www.8world.com/singapore/ttsh-using-vr-to-train-more-healthcare-professionals-2552031
   media:
   - image: {fileID: -1605256773, guid: 7ef543413daf9f248847b353988afe47, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: 
   - image: {fileID: 21300000, guid: 3113f1b1f8427354aa61ac50c9edcbc1, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: TTSH DFS.mp4
   - image: {fileID: 1330558125, guid: 7ef543413daf9f248847b353988afe47, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: 
   techStack:
   - {fileID: 11400000, guid: e81470a9a7897c445bdb82a53670261d, type: 2}

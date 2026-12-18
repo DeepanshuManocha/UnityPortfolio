@@ -3,7 +3,8 @@ using DG.Tweening;
 using UnityEngine.EventSystems;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
+using Button = UnityEngine.UI.Button;
+using Image = UnityEngine.UI.Image;
 
 public readonly struct ProjectCardModel
 {
@@ -21,24 +22,19 @@ public readonly struct ProjectCardModel
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Button))]
 public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPointerEnterHandler, IPointerExitHandler,
-    IPointerDownHandler, IPointerUpHandler, IBeginDragHandler, IDragHandler
+    IPointerDownHandler, IPointerUpHandler, IBeginDragHandler, IDragHandler, ISelectHandler, IDeselectHandler
 {
     [SerializeField] private TMP_Text titleText;
-    [SerializeField] private TMP_Text descriptionText;
+    [SerializeField] private TMP_Text roleText;
+    [SerializeField] private ProjectCoverGraphic cover;
     [SerializeField] private RectTransform info;
-    [SerializeField] private UIItemViewList<UILabelChip, UILabelChipView> tags = new();
-    [SerializeField] private GameObject thumbnailFrame;
-    [SerializeField] private Image thumbnailImage;
-    [SerializeField] private AspectRatioFitter thumbnailFitter;
-    [SerializeField, Min(0f)] private float thumbnailGutter = 212f;
-
-    [Header("Interaction")]
+    [SerializeField] private RectTransform titleArrow;
+    [SerializeField] private CanvasGroup action;
+    [SerializeField] private Image hoverShade;
     [SerializeField] private RectTransform surface;
     [SerializeField] private Image border;
-    [SerializeField] private Image actionFill;
-    [SerializeField] private Color outlineAccent = new(0.38f, 0.84f, 1f);
-    [SerializeField] private Color hoverOutline = new(0.32f, 0.92f, 1f);
-    [SerializeField] private Color hoverFill = new(0.20f, 0.33f, 0.70f);
+    [SerializeField] private Color outline = new Color32(167, 211, 254, 90);
+    [SerializeField] private Color hoverOutline = new Color32(98, 241, 228, 255);
 
     [Header("Card hover")]
     [Tooltip("Scale while the pointer is over a card. 1 keeps the original size.")]
@@ -61,25 +57,20 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
     [SerializeField] private Ease pulseEase = Ease.InOutSine;
 
     [Header("Glow tap")]
-    [SerializeField] private UnityEngine.UI.Image cardFill;
-    [SerializeField] private UnityEngine.UI.Image cardGlow;
-    [SerializeField] private UnityEngine.UI.Image actionGlow;
-    [SerializeField] private UnityEngine.UI.Image actionOutline;
-    [SerializeField] private Color pulseOutline = new(0.35f, 0.91f, 1f);
-    [SerializeField] private Color pulseActionOutline = new(0.635f, 0.965f, 1f);
-    [SerializeField] private Color pulseActionFill = new(0.10f, 0.42f, 0.59f);
+    [SerializeField] private Image cardGlow;
+    [SerializeField] private Color pulseOutline = new Color32(115, 255, 238, 255);
 
     private ProjectCardModel _model;
     private Button _button;
-    private Color _baseFill;
-    private Color _baseBorder;
-    private Color _baseCardFill;
-    private Color _baseActionOutline;
+    private Tween _reveal;
+    private float _progress;
+    private bool _focused;
+    private Color RestingBorder => _hintActive ? hoverOutline : outline;
     private Tween _motion;
     private bool _hintActive;
     private static ProjectCardView _hovered;
     private int? _pressedPointer;
-    private bool HasFeedback => _hovered == this || _pressedPointer.HasValue;
+    private bool HasFeedback => _focused || _hovered == this || _pressedPointer.HasValue;
     private bool CanPress => _button != null && _button.isActiveAndEnabled && _button.IsInteractable() && Project != null;
 
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -93,9 +84,6 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
     {
         _button = GetComponent<Button>();
         _button.onClick.AddListener(HandleClick);
-        if (actionFill != null) _baseFill = actionFill.color;
-        if (cardFill != null) _baseCardFill = cardFill.color;
-        if (actionOutline != null) _baseActionOutline = actionOutline.color;
     }
 
     private void OnDestroy()
@@ -110,55 +98,16 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
         ProjectData project = model.Project;
         if (project == null) return;
 
-        // Keep the authored project hue while lifting the contrast against the dark display.
-        _baseBorder = Color.Lerp(project.OutlineColor, outlineAccent, 0.4f);
-        _baseBorder.a = 1f;
-        if (border != null && !HasFeedback) border.color = _baseBorder;
         UIBinding.SetText(titleText, project.Title);
-        UIBinding.SetText(descriptionText, project.ShortDescription);
-        UIBinding.SetSprite(thumbnailImage, project.Thumbnail, thumbnailFitter);
-        bool hasThumbnail = project.Thumbnail != null && thumbnailFrame != null;
-        UIBinding.SetActive(thumbnailFrame, hasThumbnail);
-        if (info != null)
+        UIBinding.SetText(roleText, project.RoleTitle);
+        if (cover != null) cover.SetCover(project.CoverImage);
+        if (border != null) border.color = HasFeedback ? hoverOutline : RestingBorder;
+        if (titleArrow != null && titleText != null)
         {
-            // Mirror the authored left margin and reserve space for an optional image on the right.
-            float inset = info.offsetMin.x + (hasThumbnail ? thumbnailGutter : 0f);
-            info.offsetMax = new Vector2(-inset, info.offsetMax.y);
-            // With a thumbnail the whole column is already clear of the top-right action.
-            if (titleText != null)
-            {
-                Vector4 margin = titleText.margin;
-                margin.z = hasThumbnail ? 0f : 180f;
-                titleText.margin = margin;
-            }
+            // Reserve space for the arrow even when the title needs to shrink.
+            float width = Mathf.Min(titleText.preferredWidth, titleText.rectTransform.rect.width) - titleText.margin.z;
+            titleArrow.anchoredPosition = new Vector2(width + 46f, 0f);
         }
-
-        tags.Bind(project.Tags);
-        FitTagRow();
-    }
-
-    private void FitTagRow()
-    {
-        if (info == null || info.rect.width <= 0f || tags.Container == null) return;
-        var chips = tags.Views;
-        float width = 0f;
-        int count = 0;
-        for (int i = 0; i < chips.Count; i++)
-        {
-            var chip = chips[i];
-            if (chip == null || !chip.gameObject.activeSelf) continue;
-            width += chip.GetPreferredWidth(1f);
-            count++;
-        }
-
-        if (width <= 0f) return;
-        float available = info.rect.width;
-        if (tags.Container.TryGetComponent(out HorizontalLayoutGroup row))
-            available -= row.padding.horizontal + row.spacing * (count - 1);
-
-        float scale = Mathf.Clamp01(available / width);
-        for (int i = 0; i < chips.Count; i++)
-            if (chips[i] != null && chips[i].gameObject.activeSelf) chips[i].SetScale(scale);
     }
 
     // The root stays fixed for raycasting and the camera reveal. Only the artwork scales.
@@ -167,7 +116,7 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
         bool wanted = active && showIntroCue && isActiveAndEnabled && surface != null;
         if (_hintActive == wanted) return;
         _hintActive = wanted;
-        if (!HasFeedback) UpdateMotion();
+        if (!HasFeedback) RefreshFeedback();
     }
 
     private void UpdateMotion()
@@ -183,7 +132,7 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
             return;
         }
 
-        float target = _hovered == this ? hoverScale : 1f;
+        float target = HasFeedback ? hoverScale : 1f;
         if (Mathf.Approximately(surface.localScale.x, target))
         {
             StartHint();
@@ -200,7 +149,7 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
         if (!_hintActive || HasFeedback || !isActiveAndEnabled || pulseAmount <= 0f) return;
 
         // Only the hinted card draws the halos. One envelope keeps the light and scale in sync.
-        SetGlowsEnabled(true);
+        if (cardGlow != null) { cardGlow.enabled = true; cardGlow.canvasRenderer.SetAlpha(0f); }
         _motion = DOTween.Sequence().SetUpdate(true).SetLoops(-1)
             .AppendInterval(pulseDelay)
             .Append(DOVirtual.Float(0f, 1f, shrinkDuration, ApplyPulse).SetEase(pulseEase))
@@ -209,42 +158,17 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
             .OnKill(ResetHintColors);
     }
 
-    private void SetGlowsEnabled(bool visible)
-    {
-        // Keep the solid centre of the glow sprite from tinting the text background.
-        if (cardFill != null)
-        {
-            Color face = _baseCardFill;
-            if (visible) face.a = 1f;
-            cardFill.color = face;
-        }
-        if (cardGlow != null) cardGlow.enabled = visible;
-        if (actionGlow != null) actionGlow.enabled = visible;
-        if (visible) SetGlowAlpha(0f);
-    }
-
-    private void SetGlowAlpha(float amount)
-    {
-        if (cardGlow != null) cardGlow.canvasRenderer.SetAlpha(amount);
-        if (actionGlow != null) actionGlow.canvasRenderer.SetAlpha(amount);
-    }
-
     private void ApplyPulse(float amount)
     {
         surface.localScale = Vector3.one * (1f - pulseAmount * amount);
-        SetGlowAlpha(amount);
-        if (border != null) border.color = Color.Lerp(_baseBorder, pulseOutline, amount);
-        if (actionFill != null) actionFill.color = Color.Lerp(_baseFill, pulseActionFill, amount);
-        if (actionOutline != null) actionOutline.color = Color.Lerp(_baseActionOutline, pulseActionOutline, amount);
+        if (cardGlow != null) cardGlow.canvasRenderer.SetAlpha(amount);
+        if (border != null) border.color = Color.Lerp(hoverOutline, pulseOutline, amount);
     }
 
-    // A hover, press or page change can interrupt the pulse at any point.
     private void ResetHintColors()
     {
-        SetGlowsEnabled(false);
-        if (border != null) border.color = _baseBorder;
-        if (actionFill != null) actionFill.color = _baseFill;
-        if (actionOutline != null) actionOutline.color = _baseActionOutline;
+        if (cardGlow != null) cardGlow.enabled = false;
+        if (border != null) border.color = RestingBorder;
     }
 
     private void ResetCard()
@@ -252,7 +176,10 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
         _hintActive = false;
         _motion?.Kill();
         _motion = null;
+        _reveal?.Kill();
+        _reveal = null;
         ClearFeedback(false);
+        ApplyReveal(0f);
         if (surface != null && _button != null) surface.localScale = Vector3.one;
     }
 
@@ -302,11 +229,42 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
         RefreshFeedback();
     }
 
+    public void OnSelect(BaseEventData data)
+    {
+        if (data is PointerEventData || !CanPress) return;
+        _focused = true;
+        RefreshFeedback();
+    }
+
+    public void OnDeselect(BaseEventData data)
+    {
+        if (!_focused) return;
+        _focused = false;
+        RefreshFeedback();
+    }
+
+    private void ApplyReveal(float t)
+    {
+        _progress = t;
+        if (info != null) info.anchoredPosition = new Vector2(0f, 66f * t);
+        if (action != null) action.alpha = t;
+        if (hoverShade != null)
+        {
+            Color tint = hoverShade.color;
+            tint.a = t * .52f;
+            hoverShade.color = tint;
+        }
+        if (titleArrow != null) UIBinding.SetActive(titleArrow, t < .35f);
+    }
+
     private void RefreshFeedback(bool animate = true)
     {
         if (animate) UpdateMotion();
-        if (border != null) border.color = HasFeedback ? hoverOutline : _baseBorder;
-        if (actionFill != null) actionFill.color = HasFeedback ? hoverFill : _baseFill;
+        if (border != null) border.color = HasFeedback ? hoverOutline : RestingBorder;
+        float target = HasFeedback ? 1f : 0f;
+        _reveal?.Kill();
+        if (!animate || Mathf.Approximately(_progress, target)) ApplyReveal(target);
+        else _reveal = DOVirtual.Float(_progress, target, hoverDuration, ApplyReveal).SetEase(Ease.OutSine).SetUpdate(true);
     }
 
     private void OnDisable() => ResetCard();
@@ -319,6 +277,7 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
     private void ClearFeedback(bool animate = true)
     {
         if (!HasFeedback) return;
+        _focused = false;
         _pressedPointer = null;
         if (_hovered == this)
         {

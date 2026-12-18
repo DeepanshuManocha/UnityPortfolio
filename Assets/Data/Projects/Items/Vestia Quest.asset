@@ -15,7 +15,9 @@ MonoBehaviour:
   isHidden: 0
   title: Vestia Quest
   shortDescription: Vestibular training on mobile and in XR
-  thumbnail: {fileID: 0}
+  roleTitle: Lead Developer
+  organization: Khoo Teck Puat Hospital
+  coverImage: {fileID: 906447793, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
   outlineColor: {r: 0.09803922, g: 0.2509804, b: 0.4, a: 0.69803923}
   categories:
   - {fileID: 11400000, guid: 3f388a2578df9ed42865eb65d44ebe11, type: 2}
@@ -51,14 +53,22 @@ MonoBehaviour:
   - label: Instagram Post
     url: https://www.instagram.com/p/DgXCGcBE12E/?img_index=1
   media:
+  - image: {fileID: 21300000, guid: 3ec8f118a4ba02d42981e8c60f42c7ec, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
+    videoPath: VestiaQuest.mp4
   - image: {fileID: 1169886607, guid: 408ac83b90283654b8ac68f8548a2e03, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: 
   - image: {fileID: -636656556, guid: 408ac83b90283654b8ac68f8548a2e03, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: 
   - image: {fileID: -589655904, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: 
-  - image: {fileID: 21300000, guid: 3ec8f118a4ba02d42981e8c60f42c7ec, type: 3}
-    videoPath: VestiaQuest.mp4
   techStack:
   - {fileID: 11400000, guid: e81470a9a7897c445bdb82a53670261d, type: 2}
   - {fileID: 11400000, guid: 841bfed20119bff45813f3c599ff6da5, type: 2}

@@ -9,15 +9,17 @@ public readonly struct ProjectMediaThumbModel
     public readonly bool IsSelected;
     public readonly Action<int> OnClick;
     public readonly VideoPosterCache PosterCache;
+    public readonly Action OnPosterReady;
 
     public ProjectMediaThumbModel(int index, ProjectMedia media, bool isSelected, Action<int> onClick,
-        VideoPosterCache posterCache)
+        VideoPosterCache posterCache, Action onPosterReady = null)
     {
         Index = index;
         Media = media;
         IsSelected = isSelected;
         OnClick = onClick;
         PosterCache = posterCache;
+        OnPosterReady = onPosterReady;
     }
 }
 
@@ -74,6 +76,20 @@ public class ProjectMediaThumbView : MonoBehaviour, IUIItemView<ProjectMediaThum
             _button.onClick.RemoveListener(HandleClick);
     }
 
+    internal void SetSize(float width, float height)
+    {
+        var tile = GetComponent<LayoutElement>();
+        tile.minWidth = 0f;
+        tile.preferredWidth = width;
+        tile.minHeight = tile.preferredHeight = height;
+        if (videoBadge != null)
+        {
+            var badge = (RectTransform)videoBadge.transform;
+            float diameter = Mathf.Max(1f, badge.rect.width);
+            badge.localScale = Vector3.one * Mathf.Min(1f, .72f * Mathf.Min(width, height) / diameter);
+        }
+    }
+
     public void Bind(ProjectMediaThumbModel model)
     {
         _model = model;
@@ -110,7 +126,10 @@ public class ProjectMediaThumbView : MonoBehaviour, IUIItemView<ProjectMediaThum
         ProjectMedia media = _model.Media;
         if (this != null && media != null && media.IsVideo && media.Image == null &&
             _model.PosterCache != null && _model.PosterCache.TryGet(media.VideoUrl, out VideoPoster current))
+        {
             SetPoster(current);
+            if (isActiveAndEnabled) _model.OnPosterReady?.Invoke();
+        }
     }
 
     private void SetPoster(VideoPoster poster)

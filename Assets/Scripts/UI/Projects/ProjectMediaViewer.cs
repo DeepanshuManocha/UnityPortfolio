@@ -229,6 +229,18 @@ public class ProjectMediaViewer : MonoBehaviour, IPointerEnterHandler, IPointerM
         RefreshTimeText(time, length);
     }
 
+    // Inline media starts level with About Project. The enlarged viewer centers
+    // the same frame and gives the transport bar its full width back.
+    internal void SetPresentation(RectTransform inlineExpandButton)
+    {
+        var frame = (RectTransform)transform;
+        frame.pivot = inlineExpandButton != null ? new Vector2(.5f, 1f) : new Vector2(.5f, .5f);
+        if (controlsRoot == null) return;
+        var bar = (RectTransform)controlsRoot.transform;
+        float rightEdge = inlineExpandButton != null ? inlineExpandButton.offsetMin.x : 0f;
+        bar.offsetMax = new Vector2(rightEdge - bar.offsetMin.x, bar.offsetMax.y);
+    }
+
     public void Show(ProjectMedia media)
     {
         StopVideo();

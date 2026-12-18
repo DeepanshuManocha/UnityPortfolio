@@ -8,8 +8,7 @@ using UnityEngine.Events;
 using UnityEngine.UI;
 
 /// <summary>
-/// First-visit tour panel. Each step belongs to a camera: when the camera changes the panel hides, and once the
-/// camera transition settles it shows that camera's step. The X button hides the panel until the next transition.
+/// The chapter header stays visible while the camera travels. The X button hides the panel until the next transition.
 /// Moving on from the last step ends the tour and remembers it in PlayerPrefs (IndexedDB on WebGL).
 /// The panel also steps aside while any modal (see <see cref="UIModalTracker"/>) is open.
 /// </summary>
@@ -28,6 +27,8 @@ public class OnboardingTourView : MonoBehaviour
 
     [Header("Header")]
     [SerializeField] private TMP_Text eyebrowText;
+    [SerializeField] private OnboardingTrailView visibleTrail;
+    [SerializeField] private OnboardingChapterRoll chapterRoll;
     [SerializeField] private UIItemViewList<UIOptionModel, UIOptionButtonView> stepDashes;
     [SerializeField] private Color dashColor = new(0.55f, 0.4f, 1f, 1f);
     [SerializeField] private TMP_Text currentStepText;
@@ -66,6 +67,8 @@ public class OnboardingTourView : MonoBehaviour
     private Vector2 _panelRestingPosition;
     private string _highlightHex;
     private int _stepIndex = -1;
+    private int _rollDestination = -1;
+    private bool _bodySwapped;
     private int _pendingCameraIndex = -1;
     private bool _isRunning;
     private bool _isDismissed;
@@ -73,6 +76,18 @@ public class OnboardingTourView : MonoBehaviour
     private bool _isPanelVisible = true;
 
     public bool IsRunning => _isRunning;
+
+    // The Inspector and the Hierarchy share one saved setting. Deactivating the
+    // route also removes its checkpoint buttons from UI raycasts.
+    public bool ShowCheckpointTrail
+    {
+        get => visibleTrail != null && visibleTrail.gameObject.activeSelf;
+        set
+        {
+            if (visibleTrail != null && visibleTrail.gameObject.activeSelf != value)
+                visibleTrail.gameObject.SetActive(value);
+        }
+    }
 
     /// <summary>Raised when the tour starts (true) and when it ends (false).</summary>
     public event Action<bool> RunningChanged;
@@ -84,6 +99,18 @@ public class OnboardingTourView : MonoBehaviour
         _modalChanged = HandleModalChanged;
         _clearPanelTween = ClearPanelTween;
         _deactivate = Deactivate;
+        if (visibleTrail != null)
+        {
+            // The legacy dashes are a fallback for a missing setup only.
+            bool hasGuide = data != null && visibleTrail.Supports(data.Steps.Count);
+            stepDashes.Container.gameObject.SetActive(!hasGuide);
+            if (hasGuide) visibleTrail.Initialise(this);
+            else
+            {
+                ShowCheckpointTrail = false;
+                visibleTrail = null;
+            }
+        }
         if (panel != null)
             _panelRestingPosition = panel.anchoredPosition;
         UIButtonHover.Attach(closeButton);
@@ -119,19 +146,24 @@ public class OnboardingTourView : MonoBehaviour
             return;
         }
 
-        if (cameraSwitcher != null && cameraSwitcher.IsTransitioning)
+        if ((cameraSwitcher != null && cameraSwitcher.IsTransitioning) ||
+            (_rollDestination >= 0 && _panelTween != null))
             return;
 
+        bool rolled = _rollDestination >= 0;
+        _rollDestination = -1;
         _isWaitingForTransition = false;
         enabled = false;
         // Finish only after arriving back home from Skills. Backtracking keeps the tour open.
         if (_stepIndex == data.Steps.Count - 1 && _pendingCameraIndex == data.Steps[0].CameraIndex)
         {
+            if (rolled) _isPanelVisible = false;
             Complete();
             return;
         }
 
         ShowStepForCamera(_pendingCameraIndex, 0f);
+        RefreshInput();
     }
 
     /// <summary>X button: hides the panel until the next camera transition finishes; on the last step it ends the tour.</summary>
@@ -193,6 +225,7 @@ public class OnboardingTourView : MonoBehaviour
         _isDismissed = false;
         _isWaitingForTransition = false;
         _stepIndex = -1;
+        _rollDestination = -1;
         if (completionNotice != null)
             completionNotice.gameObject.SetActive(false);
         _highlightHex = ColorUtility.ToHtmlStringRGB(data.InstructionHighlightColor);
@@ -239,15 +272,49 @@ public class OnboardingTourView : MonoBehaviour
 
     private void HandleCameraChanged(int cameraIndex, CinemachineCamera _)
     {
+        int destination = data.FindStepForCamera(cameraIndex);
+        _rollDestination = -1;
         _pendingCameraIndex = cameraIndex;
         _isDismissed = false;
         _isWaitingForTransition = true;
         enabled = true;
+        if (chapterRoll != null && _isPanelVisible && _stepIndex >= 0 && destination >= 0)
+        {
+            _panelTween?.Kill();
+            _rollDestination = destination;
+            _bodySwapped = false;
+            chapterRoll.Begin(data, _stepIndex, destination);
+            if (visibleTrail != null) visibleTrail.StartTravel(_stepIndex, destination);
+            float duration = FinishingRoll ? OnboardingChapterRoll.FinishDuration : OnboardingChapterRoll.Duration;
+            _panelTween = DOTween.Sequence().SetUpdate(useUnscaledTime).SetLink(gameObject)
+                .Append(DOVirtual.Float(0f, duration, duration, SampleRoll).SetEase(Ease.Linear))
+                .OnComplete(_clearPanelTween);
+            cameraSwitcher.HoldInputDuring(_panelTween);
+            RefreshInput();
+            return;
+        }
         RefreshVisibility(0f);
+    }
+
+    private bool FinishingRoll => _stepIndex == data.Steps.Count - 1 && _rollDestination == 0;
+
+    private void SampleRoll(float elapsed)
+    {
+        if (FinishingRoll)
+            panelGroup.alpha = 1f - Mathf.SmoothStep(0f, 1f, (elapsed - 1.74f) / .255f);
+        else if (!_bodySwapped && elapsed >= OnboardingChapterRoll.BodyHiddenAt)
+        {
+            BindBody(_rollDestination);
+            chapterRoll.MeasureBody();
+            _bodySwapped = true;
+        }
+        chapterRoll.Sample(elapsed);
+        if (ShowCheckpointTrail) visibleTrail.SampleTravel(elapsed);
     }
 
     private void HandleModalChanged(bool isAnyOpen)
     {
+        if (isAnyOpen) _rollDestination = -1;
         RefreshVisibility(0f);
     }
 
@@ -271,15 +338,9 @@ public class OnboardingTourView : MonoBehaviour
         RefreshVisibility(delay);
     }
 
-    private void BindStep()
+    private void BindBody(int index)
     {
-        IReadOnlyList<OnboardingStep> steps = data.Steps;
-        OnboardingStep step = steps[_stepIndex];
-
-        UIBinding.SetText(titleLeadText, step.TitleLead);
-        UIBinding.SetText(titleHighlightText, step.TitleHighlight);
-        if (titleHighlightGradient != null)
-            titleHighlightGradient.SetGradient(data.TitleHighlightGradient);
+        OnboardingStep step = data.Steps[index];
         UIBinding.SetText(descriptionText, step.Description);
 
         bool hasInstruction = step.HasInstruction;
@@ -289,9 +350,25 @@ public class OnboardingTourView : MonoBehaviour
             UIBinding.SetIcon(instructionIcon, step.InstructionIcon);
             UIBinding.SetText(instructionText, FormatInstruction(step));
         }
+    }
 
+    private void BindStep()
+    {
+        OnboardingStep step = data.Steps[_stepIndex];
+        UIBinding.SetText(titleLeadText, step.TitleLead);
+        UIBinding.SetText(titleHighlightText, step.TitleHighlight);
+        if (titleHighlightGradient != null)
+            titleHighlightGradient.SetGradient(data.TitleHighlightGradient);
         UIBinding.SetText(currentStepText, (_stepIndex + 1).ToString("00"));
+        BindBody(_stepIndex);
+        if (chapterRoll != null) chapterRoll.Show();
+        if (visibleTrail != null)
+        {
+            visibleTrail.Select(_stepIndex);
+            return;
+        }
 
+        IReadOnlyList<OnboardingStep> steps = data.Steps;
         _dashModels.Clear();
         for (int i = 0; i < steps.Count; i++)
             _dashModels.Add(new UIOptionModel(i, null, dashColor, i == _stepIndex, _dashClicked));
@@ -322,6 +399,7 @@ public class OnboardingTourView : MonoBehaviour
 
     private void RefreshInput()
     {
+        if (visibleTrail != null) visibleTrail.SetInput(CanInteract);
         if (panelGroup == null) return;
         panelGroup.interactable = CanInteract;
         panelGroup.blocksRaycasts = CanInteract;
@@ -425,7 +503,7 @@ public class OnboardingTourView : MonoBehaviour
 
     private void RefreshFromData()
     {
-        if (!_isRunning || data.Steps.Count == 0)
+        if (!_isRunning || _isWaitingForTransition || data.Steps.Count == 0)
             return;
 
         _highlightHex = ColorUtility.ToHtmlStringRGB(data.InstructionHighlightColor);

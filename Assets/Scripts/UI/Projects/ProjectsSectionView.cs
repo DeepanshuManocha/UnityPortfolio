@@ -4,6 +4,8 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
@@ -19,11 +21,8 @@ public class ProjectsSectionView : MonoBehaviour
     [SerializeField] private ProjectsSectionData data;
 
     [Header("Header")]
-    [SerializeField] private TMP_Text titleLeadText;
     [SerializeField] private TMP_Text titleHighlightText;
-    [Tooltip("Optional. Receives the title gradient from the data asset.")]
-    [SerializeField] private TMPTextGradient titleHighlightGradient;
-    [SerializeField] private TMP_Text subtitleText;
+    [SerializeField] private Color filterAccent = new Color32(98, 241, 228, 255);
 
     [Header("Filters")]
     [SerializeField] private UIItemViewList<UIOptionModel, UIOptionButtonView> filters;
@@ -65,6 +64,8 @@ public class ProjectsSectionView : MonoBehaviour
     private ProjectsSectionData _boundData;
     private Sequence _transition;
     private UISectionReveal _reveal;
+    private InputAction _moveFocus;
+    private readonly List<Button> _tabOrder = new();
     private static bool _projectOpened;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -92,6 +93,8 @@ public class ProjectsSectionView : MonoBehaviour
     private void Awake()
     {
         TryGetComponent(out _reveal);
+        _moveFocus = new InputAction("Browse projects", InputActionType.Button, "<Keyboard>/tab");
+        _moveFocus.performed += MoveFocus;
 #if UNITY_WEBGL && !UNITY_EDITOR
         _projectOpened |= PortfolioProjectHintDismissed() != 0;
 #endif
@@ -117,6 +120,7 @@ public class ProjectsSectionView : MonoBehaviour
 
     private void OnDestroy()
     {
+        _moveFocus?.Dispose();
         if (previousButton != null)
             previousButton.onClick.RemoveListener(PreviousPage);
         if (nextButton != null)
@@ -125,6 +129,7 @@ public class ProjectsSectionView : MonoBehaviour
 
     private void OnEnable()
     {
+        _moveFocus?.Enable();
         SubscribeToData();
         if (_boundData != data)
             Refresh();
@@ -132,9 +137,36 @@ public class ProjectsSectionView : MonoBehaviour
 
     private void OnDisable()
     {
+        _moveFocus?.Disable();
         UnsubscribeFromData();
         KillTransition();
         RefreshIntroCue();
+    }
+
+    // Start with a card so keyboard users can enter the gallery even with no initial selection.
+    private void MoveFocus(InputAction.CallbackContext context)
+    {
+        if (!CanInteract || EventSystem.current == null) return;
+        _tabOrder.Clear();
+        foreach (var card in cards.Views) AddIfAvailable(card);
+        AddIfAvailable(previousButton);
+        foreach (var page in pages.Views) AddIfAvailable(page);
+        AddIfAvailable(nextButton);
+        foreach (var filter in filters.Views) AddIfAvailable(filter);
+        int count = _tabOrder.Count;
+        if (count == 0) return;
+        var selected = EventSystem.current.currentSelectedGameObject;
+        bool reverse = Keyboard.current != null && Keyboard.current.shiftKey.isPressed;
+        int index = selected == null ? -1 : _tabOrder.IndexOf(selected.GetComponent<Button>());
+        if (index < 0 && reverse) index = 0;
+        _tabOrder[(index + count + (reverse ? -1 : 1)) % count].Select();
+    }
+
+    private void AddIfAvailable(Component item)
+    {
+        if (item != null && item.TryGetComponent(out Button button) &&
+            button.isActiveAndEnabled && button.IsInteractable())
+            _tabOrder.Add(button);
     }
 
     public void SetData(ProjectsSectionData newData)
@@ -163,11 +195,7 @@ public class ProjectsSectionView : MonoBehaviour
         EnsureCallbacks();
         KillTransition();
 
-        UIBinding.SetText(titleLeadText, data.TitleLead);
         UIBinding.SetText(titleHighlightText, data.TitleHighlight);
-        UIBinding.SetText(subtitleText, data.Subtitle);
-        if (titleHighlightGradient != null)
-            titleHighlightGradient.SetGradient(data.TitleGradient);
 
         if (!IsAvailableFilter(_filterIndex))
         {
@@ -219,28 +247,14 @@ public class ProjectsSectionView : MonoBehaviour
         int index = _filteredProjects.IndexOf(current);
         if (index < 0) return null;
 
+        int count = _filteredProjects.Count;
         int step = forward ? 1 : -1;
-        for (int i = index + step; i >= 0 && i < _filteredProjects.Count; i += step)
+        for (int offset = 1; offset < count; offset++)
         {
-            ProjectData candidate = _filteredProjects[i];
+            ProjectData candidate = _filteredProjects[(index + offset * step + count) % count];
             if (candidate != current && IsVisible(candidate)) return candidate;
         }
         return null;
-    }
-
-    // Keep the monitor on the page containing the project being viewed. User input
-    // stays locked behind the modal, so this deliberately bypasses ShowPage.
-    internal void RevealProject(ProjectData project)
-    {
-        if (!isActiveAndEnabled || data == null || _transition != null) return;
-        int index = _filteredProjects.IndexOf(project);
-        if (index < 0) return;
-        int page = index / Mathf.Max(1, data.ProjectsPerPage);
-        if (page == _pageIndex) return;
-
-        _pageIndex = page;
-        BindPagination();
-        BindCards();
     }
 
     private void EnsureCallbacks()
@@ -319,7 +333,7 @@ public class ProjectsSectionView : MonoBehaviour
     private void BindFilters()
     {
         _filterModels.Clear();
-        _filterModels.Add(CreateFilterModel(AllFilterIndex, data.AllLabel, data.AllColor, CountProjects(null)));
+        _filterModels.Add(CreateFilterModel(AllFilterIndex, data.AllLabel));
 
         IReadOnlyList<ProjectCategory> categories = data.Categories;
         for (int i = 0; i < categories.Count; i++)
@@ -329,16 +343,15 @@ public class ProjectsSectionView : MonoBehaviour
             int count = CountProjects(category);
             // Keep the original data index even when a category in the middle is empty.
             if (count > 0)
-                _filterModels.Add(CreateFilterModel(i + 1, category.DisplayName, category.Color, count));
+                _filterModels.Add(CreateFilterModel(i + 1, category.DisplayName));
         }
 
         filters.Bind(_filterModels);
     }
 
-    private UIOptionModel CreateFilterModel(int index, string label, Color color, int count)
+    private UIOptionModel CreateFilterModel(int index, string label)
     {
-        string text = string.Format(data.FilterLabelFormat, label, count);
-        return new UIOptionModel(index, text, color, index == _filterIndex, _filterClicked);
+        return new UIOptionModel(index, label, filterAccent, index == _filterIndex, _filterClicked);
     }
 
     private void BindCards()

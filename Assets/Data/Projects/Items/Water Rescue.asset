@@ -15,7 +15,9 @@ MonoBehaviour:
   isHidden: 0
   title: Water Rescue
   shortDescription: A two-player game about saving water
-  thumbnail: {fileID: 0}
+  roleTitle: Game Producer
+  organization: 
+  coverImage: {fileID: 2027098714, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
   - {fileID: 11400000, guid: cab6c937200124d4ebf36883ced82210, type: 2}
@@ -45,7 +47,11 @@ MonoBehaviour:
     url: https://drive.google.com/drive/folders/1_hCOP9CbLuvwHi7_9D6Kwrnls6nVA79o
   media:
   - image: {fileID: -367854591, guid: f252c9315134a28439f2b800c422047f, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: 
   - image: {fileID: 21859916, guid: f252c9315134a28439f2b800c422047f, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: 
   techStack: []

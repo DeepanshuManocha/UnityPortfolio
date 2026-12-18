@@ -15,7 +15,9 @@ MonoBehaviour:
   isHidden: 0
   title: Dive & Discover
   shortDescription: Explore the ocean in VR or a GeoDome
-  thumbnail: {fileID: 0}
+  roleTitle: Technical Lead
+  organization: OceanX Education
+  coverImage: {fileID: 1256105587, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
   - {fileID: 11400000, guid: cab6c937200124d4ebf36883ced82210, type: 2}
@@ -46,12 +48,20 @@ MonoBehaviour:
     url: https://www.elumenati.com/news/oceanx-educations-ocean-portal-events-in-singapore/
   media:
   - image: {fileID: -1604169301, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: 
   - image: {fileID: 21300000, guid: ccd447cecd74c7545b7230115fbfd6a0, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: Dive-And-Discover.mp4
   - image: {fileID: -1941874081, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: 
   - image: {fileID: 1881729312, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
+    streamedPhoto: 
+    streamedSize: {x: 0, y: 0}
     videoPath: 
   techStack:
   - {fileID: 11400000, guid: e81470a9a7897c445bdb82a53670261d, type: 2}
