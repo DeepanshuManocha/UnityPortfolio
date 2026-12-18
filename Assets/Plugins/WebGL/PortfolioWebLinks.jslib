@@ -1,4 +1,9 @@
 mergeInto(LibraryManager.library, {
+    PortfolioSetTextLinkHidden: function (hidden) {
+        var link = document.querySelector('.portfolio-link');
+        if (link) link.style.display = hidden ? 'none' : '';
+    },
+
     PortfolioRoomReady: function () {
         if (window.portfolioRoomReady) window.portfolioRoomReady();
     },

@@ -2,7 +2,7 @@
 <html lang="en-us">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 
     <meta
@@ -89,7 +89,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </nav>
-      <button type="button" id="fullscreen-btn" aria-label="Enter fullscreen">⛶</button>
+      <button type="button" id="fullscreen-btn" aria-label="Enter fullscreen" disabled>⛶</button>
     </div>
 
     <!-- Loading screen -->
@@ -100,15 +100,15 @@
         <p class="loading-role">Senior Unity Developer &amp;&nbsp;Team&nbsp;Lead</p>
         <p class="loading-experience"><strong>5+</strong> years in game development</p>
         <div class="loading-bar"><span id="loadingFill"></span></div>
-        <p id="loadingTip" class="loading-tip">Loading the room…</p>
+        <p id="loadingTip" class="loading-tip" role="status">Loading the room…</p>
         <noscript><p>The 3D room needs JavaScript. <a href="portfolio/">Read the text portfolio</a></p></noscript>
       </div>
     </div>
-    <a class="portfolio-link" href="portfolio/" aria-label="Read the text portfolio" title="Read the text portfolio">
+    <a class="portfolio-link" href="portfolio/" aria-label="View projects without 3D" title="View projects without 3D">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6ZM12 6V20"/>
       </svg>
-      <span>Text portfolio</span>
+      <span>View projects without 3D</span>
     </a>
 
     <script src="Build/{{{ LOADER_FILENAME }}}"></script>

@@ -18,6 +18,13 @@ MonoBehaviour:
   roleTitle: Game Developer
   organization: DBS
   coverImage: {fileID: 160930958, guid: f252c9315134a28439f2b800c422047f, type: 3}
+  coverRegion:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  streamedCover: 
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
   - {fileID: 11400000, guid: cab6c937200124d4ebf36883ced82210, type: 2}

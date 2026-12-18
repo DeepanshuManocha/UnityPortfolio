@@ -17,7 +17,14 @@ MonoBehaviour:
   shortDescription: Screen eight virtual patients in VR
   roleTitle: VR Developer
   organization: Tan Tock Seng Hospital
-  coverImage: {fileID: 1586615207, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
+  coverImage: {fileID: -1605256773, guid: 7ef543413daf9f248847b353988afe47, type: 3}
+  coverRegion:
+    serializedVersion: 2
+    x: 0
+    y: 0.013915344
+    width: 1
+    height: 0.7216931
+  streamedCover: 
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
   - {fileID: 11400000, guid: 3f388a2578df9ed42865eb65d44ebe11, type: 2}

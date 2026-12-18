@@ -17,7 +17,14 @@ MonoBehaviour:
   shortDescription: Breast cancer care between visits
   roleTitle: Project Lead
   organization: 
-  coverImage: {fileID: 386057660, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
+  coverImage: {fileID: 962428449, guid: 7ef543413daf9f248847b353988afe47, type: 3}
+  coverRegion:
+    serializedVersion: 2
+    x: 0
+    y: 0.35941675
+    width: 1
+    height: 0.5669678
+  streamedCover: 
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
   - {fileID: 11400000, guid: 57e49d37f7728e740974d39964887bd8, type: 2}

@@ -17,7 +17,14 @@ MonoBehaviour:
   shortDescription: A 3D learning campus for caregivers
   roleTitle: Unity Developer
   organization: 
-  coverImage: {fileID: -1191600252, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
+  coverImage: {fileID: 1528981256, guid: 7ef543413daf9f248847b353988afe47, type: 3}
+  coverRegion:
+    serializedVersion: 2
+    x: 0
+    y: 0.05580247
+    width: 1
+    height: 0.8759945
+  streamedCover: 
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
   - {fileID: 11400000, guid: 33490e2db5e612044a2e7c726d495b5f, type: 2}

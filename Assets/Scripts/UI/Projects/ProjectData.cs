@@ -72,8 +72,11 @@ public class ProjectData : ScriptableObject
     [SerializeField] private string roleTitle;
     [SerializeField] private string organization;
     [UnityEngine.Serialization.FormerlySerializedAs("thumbnail")]
-    [Tooltip("Small landscape cover for the monitor. Use a dedicated sprite so the full gallery can still stream on WebGL.")]
+    [Tooltip("Select a project photo or video poster. WebGL exports small previews from project photo sheets.")]
     [SerializeField] private Sprite coverImage;
+    [Tooltip("Crop inside the sprite, measured from the bottom left. For the full image use X 0, Y 0, W 1, H 1.")]
+    [SerializeField] private Rect coverRegion = new(0f, 0f, 1f, 1f);
+    [SerializeField, HideInInspector] private string streamedCover;
     [SerializeField] private Color outlineColor = new(0.098f, 0.251f, 0.4f, 0.698f);
 
     [Header("Filtering")]
@@ -98,6 +101,16 @@ public class ProjectData : ScriptableObject
     public string ShortDescription => shortDescription;
     public Sprite Thumbnail => coverImage;
     public Sprite CoverImage => coverImage;
+    public string StreamedCover => streamedCover;
+    public Rect CoverRegion
+    {
+        get
+        {
+            var r = Rect.MinMaxRect(Mathf.Clamp01(coverRegion.xMin), Mathf.Clamp01(coverRegion.yMin),
+                Mathf.Clamp01(coverRegion.xMax), Mathf.Clamp01(coverRegion.yMax));
+            return r.width > 0f && r.height > 0f ? r : new Rect(0f, 0f, 1f, 1f);
+        }
+    }
     public string RoleTitle => roleTitle;
     public string Organization => organization;
     public Color OutlineColor => outlineColor;

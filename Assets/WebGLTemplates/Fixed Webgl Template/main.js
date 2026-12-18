@@ -99,7 +99,7 @@ function updateFullscreen() {
 // Unity reports ~0-0.9 while downloading and the rest while starting up.
 function setProgress(progress) {
   loadingFill.style.width = `${Math.round(progress * 100)}%`;
-  if (progress >= 0.9) {
+  if (progress >= 0.9 && loadingTip.textContent !== "Setting up the room…") {
     loadingTip.textContent = "Setting up the room…";
   }
 }
@@ -120,6 +120,11 @@ function revealExperience() {
   requestAnimationFrame(() => {
     canvas.classList.add("loaded");
     loadingEl.classList.add("done");
+    fullscreenBtn.disabled = false;
+    const link = document.querySelector(".portfolio-link");
+    link.querySelector("span").textContent = "Text portfolio";
+    link.setAttribute("aria-label", "Text portfolio");
+    link.title = "Text portfolio";
     fullscreenBtn.classList.add("show");
   });
 }

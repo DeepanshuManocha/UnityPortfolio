@@ -8,15 +8,17 @@ using UnityEngine.UI;
 public sealed class ProjectCoverGraphic : MaskableGraphic
 {
     [SerializeField] private Sprite cover;
+    [SerializeField, HideInInspector] private Rect coverRegion;
     [SerializeField] private bool shade;
     [SerializeField, Min(0f)] private float radius = 26f;
 
     public override Texture mainTexture => cover != null ? cover.texture : base.mainTexture;
 
-    public void SetCover(Sprite sprite)
+    public void SetCover(Sprite sprite, Rect region = default)
     {
-        if (cover == sprite) return;
+        if (cover == sprite && coverRegion == region) return;
         cover = sprite;
+        coverRegion = region;
         SetVerticesDirty();
         SetMaterialDirty();
     }
@@ -31,7 +33,15 @@ public sealed class ProjectCoverGraphic : MaskableGraphic
         if (cover != null)
         {
             uv = DataUtility.GetOuterUV(cover);
-            float scale = (rect.width / rect.height) / (cover.rect.width / cover.rect.height);
+            float aspect = cover.rect.width / cover.rect.height;
+            if (coverRegion.width > 0f && coverRegion.height > 0f)
+            {
+                float du = uv.z - uv.x, dv = uv.w - uv.y;
+                uv = new Vector4(uv.x + du * coverRegion.xMin, uv.y + dv * coverRegion.yMin,
+                    uv.x + du * coverRegion.xMax, uv.y + dv * coverRegion.yMax);
+                aspect *= coverRegion.width / coverRegion.height;
+            }
+            float scale = (rect.width / rect.height) / aspect;
             float x = Mathf.Max(0f, 1f - scale) * (uv.z - uv.x) * .5f;
             float y = Mathf.Max(0f, 1f - 1f / scale) * (uv.w - uv.y) * .5f;
             uv += new Vector4(x, y, -x, -y);

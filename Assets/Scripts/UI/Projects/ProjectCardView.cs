@@ -60,6 +60,7 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
     [SerializeField] private Image cardGlow;
     [SerializeField] private Color pulseOutline = new Color32(115, 255, 238, 255);
 
+    private readonly ProjectPhotoSlot _photo = new();
     private ProjectCardModel _model;
     private Button _button;
     private Tween _reveal;
@@ -91,16 +92,21 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
         if (_button != null) _button.onClick.RemoveListener(HandleClick);
     }
 
+    private void OnEnable()
+    {
+        if (Project != null) _photo.BindCover(this, cover, Project);
+    }
+
     public void Bind(ProjectCardModel model)
     {
         if (model.Project != Project) ResetCard();
         _model = model;
         ProjectData project = model.Project;
+        _photo.BindCover(this, cover, project);
         if (project == null) return;
 
         UIBinding.SetText(titleText, project.Title);
         UIBinding.SetText(roleText, project.RoleTitle);
-        if (cover != null) cover.SetCover(project.CoverImage);
         if (border != null) border.color = HasFeedback ? hoverOutline : RestingBorder;
         if (titleArrow != null && titleText != null)
         {
@@ -267,7 +273,11 @@ public class ProjectCardView : MonoBehaviour, IUIItemView<ProjectCardModel>, IPo
         else _reveal = DOVirtual.Float(_progress, target, hoverDuration, ApplyReveal).SetEase(Ease.OutSine).SetUpdate(true);
     }
 
-    private void OnDisable() => ResetCard();
+    private void OnDisable()
+    {
+        _photo.Release(cover);
+        ResetCard();
+    }
 
     private void OnApplicationFocus(bool focused)
     {

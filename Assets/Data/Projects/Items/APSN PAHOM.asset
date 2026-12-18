@@ -17,7 +17,14 @@ MonoBehaviour:
   shortDescription: Hotel housekeeping in four missions
   roleTitle: Game Developer
   organization: APSN
-  coverImage: {fileID: 584307473, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
+  coverImage: {fileID: -1052176512, guid: f252c9315134a28439f2b800c422047f, type: 3}
+  coverRegion:
+    serializedVersion: 2
+    x: 0
+    y: 0.23087092
+    width: 1
+    height: 0.65541655
+  streamedCover: 
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
   - {fileID: 11400000, guid: cab6c937200124d4ebf36883ced82210, type: 2}

@@ -25440,7 +25440,23 @@ PrefabInstance:
     - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: cover
       value: 
-      objectReference: {fileID: -2027216345, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
+      objectReference: {fileID: 21300000, guid: bda4712ca6a9da849a3b2b217f301b56, type: 3}
+    - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
+      propertyPath: coverRegion.x
+      value: 0.22139437
+      objectReference: {fileID: 0}
+    - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
+      propertyPath: coverRegion.y
+      value: 0.106451616
+      objectReference: {fileID: 0}
+    - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
+      propertyPath: coverRegion.width
+      value: 0.5900104
+      objectReference: {fileID: 0}
+    - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
+      propertyPath: coverRegion.height
+      value: 0.6451613
+      objectReference: {fileID: 0}
     - target: {fileID: 7530975373218305649, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -28324,7 +28340,19 @@ PrefabInstance:
     - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: cover
       value: 
-      objectReference: {fileID: 1256105587, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
+      objectReference: {fileID: -1604169301, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
+    - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
+      propertyPath: coverRegion.y
+      value: 0.06025081
+      objectReference: {fileID: 0}
+    - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
+      propertyPath: coverRegion.width
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
+      propertyPath: coverRegion.height
+      value: 0.8744775
+      objectReference: {fileID: 0}
     - target: {fileID: 7530975373218305649, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -31640,7 +31668,19 @@ PrefabInstance:
     - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: cover
       value: 
-      objectReference: {fileID: 486291708, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
+      objectReference: {fileID: 1624076489, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
+    - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
+      propertyPath: coverRegion.y
+      value: 0.17183864
+      objectReference: {fileID: 0}
+    - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
+      propertyPath: coverRegion.width
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
+      propertyPath: coverRegion.height
+      value: 0.6563227
+      objectReference: {fileID: 0}
     - target: {fileID: 7530975373218305649, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -43467,7 +43507,19 @@ PrefabInstance:
     - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: cover
       value: 
-      objectReference: {fileID: 906447793, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
+      objectReference: {fileID: 21300000, guid: 3ec8f118a4ba02d42981e8c60f42c7ec, type: 3}
+    - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
+      propertyPath: coverRegion.y
+      value: 0.0813933
+      objectReference: {fileID: 0}
+    - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
+      propertyPath: coverRegion.width
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7365668814067643191, guid: 9645542647d66c84996b5de76b229550, type: 3}
+      propertyPath: coverRegion.height
+      value: 0.8747795
+      objectReference: {fileID: 0}
     - target: {fileID: 7530975373218305649, guid: 9645542647d66c84996b5de76b229550, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -45921,7 +45973,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1872549038
 RectTransform:
   m_ObjectHideFlags: 0

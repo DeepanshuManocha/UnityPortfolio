@@ -17,7 +17,14 @@ MonoBehaviour:
   shortDescription: Portable simulator with custom controls
   roleTitle: Lead Developer
   organization: KKH
-  coverImage: {fileID: 486291708, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
+  coverImage: {fileID: 1624076489, guid: 552f4827575ce9c4891439fed34b3d49, type: 3}
+  coverRegion:
+    serializedVersion: 2
+    x: 0
+    y: 0.17183864
+    width: 1
+    height: 0.6563227
+  streamedCover: 
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
   - {fileID: 11400000, guid: 57e49d37f7728e740974d39964887bd8, type: 2}

@@ -21,3 +21,7 @@
 
 /Build/Build.loader.js
   Content-Type: application/javascript
+
+# The gallery exporter changes the filename when the photo or crop changes.
+/StreamingAssets/ProjectPhotos/*
+  Cache-Control: public, max-age=31536000, immutable

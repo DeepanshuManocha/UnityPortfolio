@@ -15,13 +15,19 @@ public static class WebLinkOpener
 {
 #if UNITY_WEBGL && !UNITY_EDITOR
     [DllImport("__Internal")] private static extern void PortfolioInstallLinks();
+    [DllImport("__Internal")] private static extern void PortfolioSetTextLinkHidden(int hidden);
     [DllImport("__Internal")] private static extern void PortfolioCancelLink();
     [DllImport("__Internal")] private static extern void PortfolioSubmitLink(string url, string fileName, int mode);
     [DllImport("__Internal")] private static extern void PortfolioArmLink(string url, string fileName, int mode,
         float x, float y, float left, float bottom, float right, float top);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    private static void Initialize() => PortfolioInstallLinks();
+    private static void Initialize()
+    {
+        PortfolioInstallLinks();
+        // Keep the HTML shortcut clear of the expanded media viewer's Back button.
+        UIModalTracker.AnyOpenChanged += open => PortfolioSetTextLinkHidden(open ? 1 : 0);
+    }
 
     private static readonly Vector3[] Corners = new Vector3[4];
 

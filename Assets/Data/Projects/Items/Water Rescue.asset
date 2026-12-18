@@ -17,7 +17,14 @@ MonoBehaviour:
   shortDescription: A two-player game about saving water
   roleTitle: Game Producer
   organization: 
-  coverImage: {fileID: 2027098714, guid: 8f4d0339996c3554081e849f97e86143, type: 3}
+  coverImage: {fileID: -367854591, guid: f252c9315134a28439f2b800c422047f, type: 3}
+  coverRegion:
+    serializedVersion: 2
+    x: 0
+    y: 0.15731293
+    width: 1
+    height: 0.68537414
+  streamedCover: 
   outlineColor: {r: 0.098, g: 0.251, b: 0.4, a: 0.698}
   categories:
   - {fileID: 11400000, guid: cab6c937200124d4ebf36883ced82210, type: 2}
