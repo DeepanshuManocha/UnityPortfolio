@@ -64,6 +64,12 @@ public sealed class PortfolioSeoBuild : IPostprocessBuildWithReport
         home = Fill(home);
         page = Fill(page);
 
+        // Refreshing an existing deployment must also add the icon supplied by the template.
+        string favicon = Path.Combine(folder, "favicon.ico");
+        byte[] icon = File.ReadAllBytes(Template + "/favicon.ico");
+        if (!File.Exists(favicon) || !File.ReadAllBytes(favicon).SequenceEqual(icon))
+            File.WriteAllBytes(favicon, icon);
+
         WriteChanged(homePath, home);
         WriteChanged(pagePath, page);
         WriteChanged(Path.Combine(folder, "TemplateData/portfolio.css"),
