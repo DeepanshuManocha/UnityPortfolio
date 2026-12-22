@@ -125,10 +125,13 @@ article::before {
 h3 { font-size: clamp(1.25rem, 2.1vw, 1.5rem); }
 article div:first-child p { font-weight: 600; color: var(--aqua); margin: 6px 0; }
 small { display: block; font-size: .9rem; color: var(--muted); }
+article > div { min-width: 0; overflow-wrap: anywhere; }
+.tech { margin-top: 10px; color: var(--body); font-weight: 600; }
+.topics { margin-top: 4px; }
 article div:last-child { color: var(--body); max-width: 72ch; }
 article p + p { margin-top: 12px; }
 strong { color: var(--ink); }
-article a { display: inline-block; margin-top: 12px; font-size: .96rem; }
+article a { display: inline-block; margin: 12px 1rem 0 0; font-size: .96rem; }
 article a::after { content: " ↗"; display: inline-block; margin-left: .4em; }
 #empty { padding: 32px 0 52px; color: var(--body); }
 footer { justify-content: space-between; border-top: 1px solid var(--line); padding: 30px 0 48px; }
